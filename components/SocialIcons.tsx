@@ -7,20 +7,16 @@ export type SocialLink = {
   Icon: LucideIcon;
 };
 
-// Single source of truth for the social profiles — rendered compactly in the
-// footer below, and in a larger, labeled treatment on the contact page
-// (app/contact/page.tsx). Update links here only.
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", handle: "@marvel_14_code", href: "https://x.com/marvel_14_code", Icon: Twitter },
-  { label: "Instagram", handle: "@marvel_develops", href: "https://instagram.com/marvel_develops", Icon: Instagram },
-  { label: "LinkedIn", handle: "Marvellous Adepoju", href: "https://linkedin.com/in/marvellous-adepoju-a33a893a2", Icon: Linkedin },
+  { label: "X", handle: "@marveldevelops_", href: "https://x.com/marveldevelops_", Icon: Twitter },
+  { label: "Instagram", handle: "@marvel.develops", href: "https://instagram.com/marvel.develops", Icon: Instagram },
+  { label: "LinkedIn", handle: "Marvellous Adepoju", href: "https://www.linkedin.com/in/marveldevelops", Icon: Linkedin },
   { label: "GitHub", handle: "DevMarvellous", href: "https://github.com/DevMarvellous", Icon: Github },
 ];
 
-// Compact, de-emphasized row for the site footer.
 export default function SocialIcons() {
   return (
-    <div className="flex items-center gap-4 text-gray-500 dark:text-gray-400">
+    <div className="flex items-center gap-4 text-zinc-500 dark:text-zinc-400">
       {SOCIAL_LINKS.map(({ label, href, Icon }) => (
         <a
           key={label}

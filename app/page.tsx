@@ -1,311 +1,506 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import {
-  Sparkles,
-  ArrowRight,
-  Layers,
-  Globe,
-  Palette,
-  Loader2,
-} from "lucide-react";
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  Check,
+  X,
+  ShieldCheck,
+  Layers,
+  Gauge,
+  Compass,
+  Sparkles,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-// Structured Data for SEO
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Brandsor",
-  description:
-    "Generate AI brand names, build a complete brand workspace — logo, colors, fonts and guidelines — and publish a shareable public brand profile.",
-  url: "https://brandsor.xyz",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  creator: {
-    "@type": "Organization",
-    name: "Brandsor Team",
-  },
-  featureList: [
-    "AI-powered brand name generation",
-    "Brand workspace: logo, palette, typography, guidelines",
-    "Everything for one brand in a single place",
-    "Public, shareable brand profile pages",
-  ],
-};
-
-const STEPS = [
-  {
-    n: "1",
-    title: "Generate",
-    body: "Tell us your idea and get a list of brandable names with taglines in seconds.",
-  },
-  {
-    n: "2",
-    title: "Create a brand",
-    body: "Pick a name — or bring your own — and turn it into a brand workspace in one click. AI even drafts your starter colors and brand voice.",
-  },
-  {
-    n: "3",
-    title: "Make it yours",
-    body: "Add your logo, colors, fonts, and brand guidelines. Everything for your brand lives in one place.",
-  },
-  {
-    n: "4",
-    title: "Share",
-    body: "Publish a public page with your own link — something you can show clients, investors, or friends.",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: Layers,
-    title: "Everything in one place",
-    body: "Your logo, colors, fonts, and guidelines all live together in one tidy brand workspace — no more scattered files and screenshots.",
-  },
-  {
-    icon: Globe,
-    title: "A shareable brand page",
-    body: "A clean public page at your own link — proof of your work to show clients, investors, or just yourself.",
-  },
-  {
-    icon: Palette,
-    title: "AI brand starter",
-    body: "Skip the blank page. AI drafts your starter colors and a brand-voice guideline the moment you create a brand.",
-  },
-];
+import CaseStudyCard from "@/components/CaseStudyCard";
+import AgencyFaq from "@/components/AgencyFaq";
+import {
+  AGENCY_CASE_STUDIES,
+  AGENCY_PACKAGES,
+  AGENCY_PROCESS,
+} from "@/lib/agency-data";
 
 export default function HomePage() {
-  const [isAutoSigningIn, setIsAutoSigningIn] = useState(false);
-  // "Sign in" only renders once we've confirmed there's no session — otherwise
-  // a signed-in user who lands here (e.g. via the navbar logo) briefly sees a
-  // signed-out-looking page before the redirect below kicks in, which reads
-  // as "this logged me out."
-  const [showSignIn, setShowSignIn] = useState(false);
-
-  useEffect(() => {
-    // Show auto-signin indicator while we resolve the session.
-    const timer = setTimeout(() => setIsAutoSigningIn(true), 500);
-    let unsubscribe = () => {};
-
-    const resolve = (hasSession: boolean) => {
-      clearTimeout(timer);
-      if (hasSession) {
-        window.location.href = "/dashboard";
-      } else {
-        setIsAutoSigningIn(false);
-        setShowSignIn(true);
-      }
-    };
-
-    // Lazy-load Supabase so it stays out of the landing page's initial bundle.
-    import("@/lib/supabase/client").then(({ supabase }) => {
-      supabase.auth.getSession().then(({ data }) => resolve(!!data.session));
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) =>
-        resolve(!!session)
-      );
-      unsubscribe = () => subscription.unsubscribe();
-    });
-
-    return () => {
-      unsubscribe();
-      clearTimeout(timer);
-    };
-  }, []);
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      <main className="min-h-screen overflow-x-hidden bg-gradient-to-br from-primary/5 via-white to-primary/5 dark:from-primary/10 dark:via-[#0f0f0f] dark:to-primary/10">
-        {/* Decorative ambient glow — pure CSS, no images, hidden on small screens to save paint cost */}
-        <div className="hidden sm:block pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        </div>
+    <div className="min-h-screen flex flex-col bg-ivory dark:bg-ink text-ink dark:text-ivory">
+      <Navbar />
 
-        {/* Navigation */}
-        <nav className="w-full flex items-center justify-between gap-3 p-4 sm:p-6 px-4 sm:px-8">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-black">
-              B
-            </div>
-            <span className="font-bold text-xl tracking-tight">Brandsor</span>
-          </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            {isAutoSigningIn && (
-              <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                <Loader2 className="w-4 h-4 animate-spin text-blue-600 dark:text-blue-400" />
-                <span className="text-sm text-blue-700 dark:text-blue-300">
-                  Welcome back...
+      <main className="flex-1">
+        {/* 1. Outcome-Focused Hero */}
+        <section className="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80 bg-editorial-grid">
+          <div className="max-w-6xl mx-auto px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                Brand Identity &amp; Web Design Agency
+              </div>
+
+              <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-ink dark:text-ivory">
+                Brand identities and websites that make serious buyers trust you in{" "}
+                <span className="underline decoration-primary decoration-4 underline-offset-8">
+                  5 seconds.
                 </span>
-              </div>
-            )}
-            {showSignIn && (
-              <Link
-                href="/auth"
-                className="text-sm font-medium hover:text-primary transition-colors"
-              >
-                Sign in
-              </Link>
-            )}
-          </div>
-        </nav>
+              </h1>
 
-        {/* Hero Section */}
-        <section className="px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-          <div className="max-w-6xl mx-auto text-center animate-fade-in-up">
-            <div className="flex justify-center mb-8">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-primary text-black rounded-[2rem] flex items-center justify-center shadow-2xl shadow-primary/30 rotate-3 transition-transform hover:rotate-6 hover:scale-105 duration-300">
-                <span className="text-4xl sm:text-5xl font-black">B</span>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                <Sparkles className="w-4 h-4" />
-                Your whole brand, in one place
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.1]">
-              Build your brand.
-              <br />
-              <span className="text-primary relative inline-block">
-                Share it anywhere.
-                <Sparkles className="hidden sm:block absolute -top-6 -right-8 text-primary w-8 h-8 animate-pulse" />
-              </span>
-            </h1>
-
-            <p className="text-lg sm:text-2xl text-gray-600 dark:text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed">
-              Generate brandable names with AI, then build a complete brand
-              identity — logo, colors, fonts, and guidelines — and share it with
-              your own public link.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-              <Link
-                href="/auth"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-black px-8 py-4 rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/25"
-              >
-                Start Building — It's Free
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <a
-                href="#how-it-works"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl font-medium border border-gray-300 dark:border-gray-800 hover:border-primary transition-colors"
-              >
-                See how it works
-              </a>
-            </div>
-
-            {/* Understated try-before-sign-in path: a quiet link, not a headline.
-                Anonymous visitors get a couple of free generations on the dashboard
-                before being nudged to sign in (see lib/anonLimits.ts). */}
-            <p className="mt-6 text-sm text-gray-500 dark:text-gray-500">
-              or{" "}
-              <Link
-                href="/dashboard"
-                className="underline underline-offset-4 decoration-gray-300 dark:decoration-gray-700 hover:text-primary hover:decoration-primary transition-colors"
-              >
-                try generating a few names first
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* How It Works */}
-        <section id="how-it-works" className="px-4 sm:px-6 py-16 sm:py-20 bg-gray-50 dark:bg-[#1a1a1a]">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How it works</h2>
-              <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400">
-                From a one-line idea to a shareable brand profile
+              <p className="mt-6 text-base sm:text-xl leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
+                Most growing businesses lose high-ticket buyers before the first conversation because
+                their website looks thrown together or takes too long to explain what they do. We
+                build cohesive visual systems, fast conversion websites, and a permanent Live Brand
+                Portal your whole team can run with.
               </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-ink px-7 py-4 text-sm sm:text-base font-bold shadow-sm transition-colors"
+                >
+                  Book a Discovery Call
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/audit"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-ink dark:text-ivory px-7 py-4 text-sm sm:text-base font-bold transition-colors"
+                >
+                  Run Free 2-Min Brand Audit
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {STEPS.map((step, i) => (
+            {/* Honest Capability Strip */}
+            <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-8 border-t border-zinc-200/90 dark:border-zinc-800/90">
+              {[
+                { label: "Typical Turnaround", value: "2–6 Weeks" },
+                { label: "Handoff Standard", value: "Live Brand Portal" },
+                { label: "Web Engineering", value: "Mobile-First Speed" },
+                { label: "Asset Ownership", value: "100% Client-Owned" },
+              ].map((stat) => (
                 <div
-                  key={step.n}
-                  className="text-center animate-fade-in-up"
-                  style={{ animationDelay: `${i * 80}ms` }}
+                  key={stat.label}
+                  className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/70 p-4"
                 >
-                  <div className="w-14 h-14 bg-primary text-black rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
-                    {step.n}
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    {stat.label}
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold mb-2">{step.title}</h3>
-                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
-                    {step.body}
-                  </p>
+                  <div className="mt-1 font-display font-bold text-base sm:text-lg text-ink dark:text-ivory">
+                    {stat.value}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Features */}
-        <section className="px-4 sm:px-6 py-16 sm:py-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Why Brandsor?</h2>
-              <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400">
-                Not just a name generator — a home for your brand identity
-              </p>
+        {/* 2. Before vs After Trust Comparison */}
+        <section className="max-w-6xl mx-auto px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+              Why Visual Trust Matters
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Your quality might be world-class. Make your storefront prove it immediately.
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full bg-red-500/10 text-red-700 dark:text-red-400 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+                Before Brandsor
+              </div>
+              <ul className="mt-5 space-y-3.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
+                {[
+                  "Social feed, website, and proposals each use mismatched colors and random fonts",
+                  "Cold buyers hit 'DM for price' walls or generic forms and leave overnight",
+                  "Slow template websites stall on average mobile data before headlines load",
+                  "Logos and brand files sit lost inside expired email threads or messy Drive folders",
+                ].map((pt) => (
+                  <li key={pt} className="flex items-start gap-3">
+                    <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center">
+                      <X className="w-3.5 h-3.5" />
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-              {FEATURES.map(({ icon: Icon, title, body }, i) => (
-                <div
-                  key={title}
-                  className="bg-white dark:bg-[#1a1a1a] p-6 sm:p-8 rounded-2xl border border-gray-300 dark:border-gray-800 hover:border-primary/50 hover:-translate-y-1 transition-all animate-fade-in-up"
-                  style={{ animationDelay: `${i * 80}ms` }}
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold mb-3">{title}</h3>
-                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
-                    {body}
-                  </p>
-                </div>
-              ))}
+            <div className="rounded-3xl border-2 border-primary bg-ink text-ivory p-6 sm:p-8 shadow-lg">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary text-ink px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+                After Brandsor
+              </div>
+              <ul className="mt-5 space-y-3.5 text-sm sm:text-base text-zinc-200">
+                {[
+                  "One unmistakable visual identity applied consistently across web, decks, and social",
+                  "Clear above-the-fold promise, verifiable proof, and frictionless mobile inquiry flow",
+                  "Sub-second Next.js storefront engineered cleanly for mobile shoppers and search engines",
+                  "Every logo variation, hex code, and typography rule lives at one Live Brand Portal link",
+                ].map((pt) => (
+                  <li key={pt} className="flex items-start gap-3">
+                    <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-primary text-ink flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5" />
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="px-4 sm:px-6 py-16 sm:py-20">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="bg-primary text-black p-8 sm:p-12 rounded-3xl">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                Ready to build your brand?
+        {/* 3. Selected Work & Studio Case Studies */}
+        <section className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+                Selected Work
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Real client builds &amp; studio identity systems
               </h2>
-              <p className="text-lg sm:text-xl mb-8 opacity-90">
-                Free to start. No credit card, no waitlist.
+              <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                Every showcase is labeled honestly between shipped Client Projects and internal Studio
+                Concepts — focused on problem, strategy, and measurable execution.
               </p>
-              <Link
-                href="/auth"
-                className="inline-flex items-center justify-center gap-2 bg-black text-primary px-8 py-4 rounded-xl font-bold hover:scale-105 active:scale-95 transition-all"
-              >
-                Get Started Free
-                <ArrowRight className="w-5 h-5" />
-              </Link>
+            </div>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary hover:underline shrink-0"
+            >
+              Explore All Work
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {AGENCY_CASE_STUDIES.map((study) => (
+              <CaseStudyCard key={study.slug} study={study} />
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Signature Differentiator: Live Client Brand Portals */}
+        <section className="bg-ink text-ivory border-y border-zinc-800 py-16 sm:py-22">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 border border-primary/40 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+                <Layers className="w-3.5 h-3.5" />
+                Included With Every Brand Build
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Stop losing your logos in messy Google Drive links.
+              </h2>
+              <p className="text-base leading-relaxed text-zinc-300">
+                Typical design agencies hand over a giant zip folder nobody opens again. Every
+                Brandsor identity ships with a permanent, interactive{" "}
+                <strong className="text-white">Live Brand Portal</strong> (`brandsor.xyz/b/yourbrand`)
+                where your marketing team, designers, and printers copy exact hex codes, fonts, voice
+                rules, and approved marks in seconds.
+              </p>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href="/brand-portal"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-ink px-6 py-3.5 text-sm font-bold transition-colors"
+                >
+                  Inspect Live Client Portal Demo
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Interactive Preview Card */}
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl border border-zinc-800 bg-[#14141B] p-5 sm:p-6 shadow-2xl space-y-5">
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-red-500/75" />
+                    <span className="w-3 h-3 rounded-full bg-amber-400/75" />
+                    <span className="w-3 h-3 rounded-full bg-emerald-500/75" />
+                    <span className="ml-2 font-mono text-xs text-zinc-400">
+                      brandsor.xyz/b/solara-roasters
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-emerald-500/15 text-emerald-300 px-2.5 py-0.5 font-mono text-[10px] font-bold">
+                    LIVE KIT
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl bg-[#1F140E] p-4 border border-white/10">
+                    <div className="w-10 h-10 rounded-xl bg-[#E07A38] text-[#1F140E] font-display font-black flex items-center justify-center">
+                      S
+                    </div>
+                    <p className="mt-3 font-display font-bold text-sm text-[#FFF9F2]">
+                      Solara Roasters
+                    </p>
+                    <p className="text-xs text-zinc-400">Primary Dark Lockup</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#FFF9F2] p-4 text-[#1F140E]">
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {["#1F140E", "#E07A38", "#A88B73", "#FFF9F2"].map((hex) => (
+                        <div key={hex} className="flex items-center gap-1.5">
+                          <span
+                            className="w-4 h-4 rounded border border-black/15 shrink-0"
+                            style={{ backgroundColor: hex }}
+                          />
+                          <span className="font-mono text-[10px] font-bold">{hex}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 font-display font-bold text-xs">
+                      1-Click Color &amp; Font Specs
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-black/40 border border-zinc-800 p-4 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                      Team Alignment Built In
+                    </div>
+                    <div className="mt-0.5 text-xs text-zinc-300">
+                      Approved SVG logos, contrast Do&apos;s &amp; Don&apos;ts, and voice rules in one bookmark.
+                    </div>
+                  </div>
+                  <ShieldCheck className="w-6 h-6 text-primary shrink-0" />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <Footer />
+        {/* 5. Service Packages */}
+        <section className="max-w-6xl mx-auto px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+              Services &amp; Engagement Models
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Clear scopes. Clear starting tiers.
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+              No vague custom quotes before knowing roughly what things cost. Pick a starting fit or
+              configure your scope in our interactive estimator.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {AGENCY_PACKAGES.map((pkg) => (
+              <div
+                key={pkg.id}
+                className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
+                  pkg.badge
+                    ? "bg-ink text-ivory border-2 border-primary shadow-xl"
+                    : "bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                        pkg.badge ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
+                      }`}
+                    >
+                      {pkg.timeline}
+                    </span>
+                    {pkg.badge && (
+                      <span className="rounded-full bg-primary text-ink px-3 py-0.5 font-mono text-[11px] font-bold">
+                        {pkg.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 font-display text-2xl font-extrabold">{pkg.name}</h3>
+                  <div className="mt-3 flex items-baseline gap-2.5">
+                    <span className="font-display text-3xl font-extrabold text-primary">
+                      {pkg.priceUsd}
+                    </span>
+                    <span
+                      className={`font-mono text-xs ${
+                        pkg.badge ? "text-zinc-400" : "text-zinc-500"
+                      }`}
+                    >
+                      ({pkg.priceNgn})
+                    </span>
+                  </div>
+
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      pkg.badge ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"
+                    }`}
+                  >
+                    {pkg.summary}
+                  </p>
+
+                  <p
+                    className={`mt-4 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                      pkg.badge
+                        ? "bg-white/5 text-zinc-200 border border-white/10"
+                        : "bg-ivory dark:bg-ink/60 text-zinc-700 dark:text-zinc-300"
+                    }`}
+                  >
+                    <strong className={pkg.badge ? "text-white" : "text-ink dark:text-white"}>
+                      Best for:{" "}
+                    </strong>
+                    {pkg.bestFor}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 text-sm">
+                    {pkg.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
+                        <span className={pkg.badge ? "text-zinc-200" : "text-zinc-700 dark:text-zinc-300"}>
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 pt-5 border-t border-white/10 dark:border-zinc-800">
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(pkg.name)}`}
+                    className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors ${
+                      pkg.badge
+                        ? "bg-primary hover:bg-primary-dark text-ink"
+                        : "bg-ink dark:bg-ivory text-ivory dark:text-ink hover:opacity-90"
+                    }`}
+                  >
+                    Inquire About This Tier
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Interactive Client Tools Strip */}
+        <section className="max-w-6xl mx-auto px-4 py-12 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link
+              href="/audit"
+              className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 hover:border-primary transition-all"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-primary/15 text-primary-dark dark:text-primary flex items-center justify-center">
+                <Gauge className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-extrabold">
+                Free 2-Minute Brand &amp; Website Trust Audit
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Answer 10 honest questions to get your instant 0–100 trust score and pinpoint the top
+                3 conversion leaks costing you buyers right now.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary-dark dark:text-primary group-hover:translate-x-1 transition-transform">
+                Score Your Brand Now
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </Link>
+
+            <Link
+              href="/estimate"
+              className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 hover:border-primary transition-all"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-ink dark:bg-primary text-primary dark:text-ink flex items-center justify-center">
+                <Compass className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-extrabold">
+                Interactive Project Scope &amp; Budget Estimator
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Select what you need (identity, conversion site, or retainer), add optional extras,
+                and preview your realistic timeline and investment tier immediately.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary group-hover:translate-x-1 transition-transform">
+                Build Your Estimate
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
+        </section>
+
+        {/* 7. Process Roadmap */}
+        <section className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-20">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+              How We Work
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              No disappearing acts. Clear weekly progress.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {AGENCY_PROCESS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-3xl font-black text-primary">{item.step}</span>
+                  <span className="rounded-full bg-ivory dark:bg-ink px-3 py-1 font-mono text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                    {item.week}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 8. Honest FAQ */}
+        <section className="max-w-4xl mx-auto px-4 py-12 sm:px-6 sm:py-16">
+          <div className="text-center mb-8">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+              Honest Answers
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Common Questions Before Starting
+            </h2>
+          </div>
+
+          <AgencyFaq />
+        </section>
+
+        {/* 9. Final CTA Banner */}
+        <section className="max-w-6xl mx-auto px-4 pt-6 pb-8 sm:px-6">
+          <div className="rounded-3xl bg-ink text-ivory border border-zinc-800 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+                <Sparkles className="w-3.5 h-3.5" />
+                Ready To Look As Serious As Your Work?
+              </span>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Tell us what you are building — get an honest scope within 24 hours.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-zinc-300">
+                Not sure whether you need a full website or just an identity refresh first? Run the
+                2-minute Trust Audit or drop a quick note and we will tell you straight.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-ink px-7 py-4 text-sm font-bold transition-colors"
+              >
+                Start Your Project
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/estimate"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 hover:border-primary text-ivory px-7 py-3.5 text-sm font-bold transition-colors"
+              >
+                Calculate Scope First
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
-    </>
+
+      <Footer />
+    </div>
   );
 }

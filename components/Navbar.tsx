@@ -1,156 +1,123 @@
 "use client";
 
 import Link from "next/link";
-import { signOut } from "@/lib/auth";
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase/client";
-import type { User } from "@supabase/supabase-js";
-import { usePathname, useRouter } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import { getInitials } from "@/lib/initials";
+
+const NAV_LINKS = [
+  { href: "/work", label: "Work" },
+  { href: "/brand-portal", label: "Brand Portal" },
+  { href: "/audit", label: "Free Audit" },
+  { href: "/estimate", label: "Estimator" },
+];
 
 export default function Navbar() {
-  const [user, setUser] = useState<User | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const router = useRouter();
   const pathname = usePathname();
-
-  const handleSignOut = async () => {
-    await signOut();
-    router.push("/");
-  };
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const displayName =
-    (user?.user_metadata?.full_name as string | undefined) ||
-    (user?.user_metadata?.name as string | undefined) ||
-    user?.email;
-  const initials = getInitials(displayName, user?.email);
 
   return (
     <>
-      <nav className="w-full flex items-center justify-between p-4 px-4 sm:px-8 border-b border-gray-300 dark:border-gray-800 bg-white/50 dark:bg-[#0f0f0f]/50 backdrop-blur-md sticky top-0 z-50">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-black">B</div>
-          <span className="font-bold text-xl tracking-tight hidden sm:block">Brandsor</span>
-          <span className="font-bold text-lg tracking-tight sm:hidden">B</span>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden sm:flex items-center gap-6">
-          {pathname !== "/dashboard" && (
-            <Link href="/dashboard" className="text-sm font-medium hover:text-primary transition-colors">Dashboard</Link>
-          )}
-          {pathname !== "/credits" && (
-            <Link href="/credits" className="text-sm font-medium hover:text-primary transition-colors">Credits</Link>
-          )}
-
-          <ThemeToggle />
-
-          {user ? (
-            <div className="flex items-center gap-4">
-              <span className="text-sm hidden lg:inline-block max-w-[160px] truncate">{displayName}</span>
-              <div
-                className="w-8 h-8 shrink-0 bg-primary rounded-full flex items-center justify-center text-xs font-bold text-black"
-                title={displayName}
-              >
-                {initials}
-              </div>
-              <button 
-                onClick={handleSignOut}
-                className="text-sm bg-gray-100 dark:bg-gray-800 px-4 py-2 rounded-full hover:bg-red-500 hover:text-white transition-all font-medium"
-              >
-                Sign out
-              </button>
-            </div>
-          ) : (
-            <Link 
-              href="/auth"
-              className="text-sm bg-primary text-black px-4 py-2 rounded-full font-medium hover:scale-105 active:scale-95 transition-transform"
-            >
-              Continue with Google
-            </Link>
-          )}
-        </div>
-
-        {/* Mobile controls */}
-        <div className="sm:hidden flex items-center gap-1">
-          <ThemeToggle />
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      <header className="w-full sticky top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-ivory/90 dark:bg-ink/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 shrink-0 group"
+            onClick={() => setIsMobileMenuOpen(false)}
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <span className="w-9 h-9 rounded-xl bg-ink dark:bg-primary text-primary dark:text-ink flex items-center justify-center font-display font-extrabold text-lg tracking-tight border border-primary/30 transition-transform group-hover:scale-105">
+              B
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display font-extrabold text-lg tracking-tight text-ink dark:text-ivory">
+                Brandsor
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                Brand &amp; Web Studio
+              </span>
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-semibold transition-colors ${
+                    active
+                      ? "text-primary-dark dark:text-primary"
+                      : "text-zinc-700 dark:text-zinc-300 hover:text-ink dark:hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop Right Controls */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <ThemeToggle />
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-primary-dark text-ink px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
+            >
+              Book a Call
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-1.5">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="sm:hidden fixed inset-0 top-16 z-40 bg-white dark:bg-[#0f0f0f] border-t border-gray-300 dark:border-gray-800">
-          <div className="flex flex-col p-4 space-y-4">
-            {pathname !== "/dashboard" && (
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <span className="font-medium">Dashboard</span>
-              </Link>
-            )}
-            {pathname !== "/credits" && (
-              <Link
-                href="/credits"
-                className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <span className="font-medium">Credits</span>
-              </Link>
-            )}
+        <div className="md:hidden fixed inset-x-0 top-[65px] bottom-0 z-40 bg-ivory dark:bg-ink border-t border-zinc-200 dark:border-zinc-800 p-4 overflow-y-auto">
+          <div className="flex flex-col gap-2">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`rounded-2xl px-4 py-3.5 text-base font-semibold transition-colors ${
+                    active
+                      ? "bg-primary/15 text-ink dark:text-primary"
+                      : "hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
-            {user ? (
-              <>
-                <div className="border-t border-gray-300 dark:border-gray-800 pt-4">
-                  <div className="flex items-center gap-3 p-3">
-                    <div className="w-8 h-8 shrink-0 bg-primary rounded-full flex items-center justify-center text-xs font-bold text-black">
-                      {initials}
-                    </div>
-                    <span className="font-medium text-sm truncate min-w-0 flex-1">{displayName}</span>
-                  </div>
-                  <button 
-                    onClick={() => {
-                      handleSignOut();
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 transition-colors"
-                  >
-                    <span className="font-medium">Sign out</span>
-                  </button>
-                </div>
-              </>
-            ) : (
-              <Link 
-                href="/auth"
-                className="w-full flex items-center justify-center gap-2 bg-primary text-black px-4 py-3 rounded-full font-medium hover:scale-105 active:scale-95 transition-transform"
+            <div className="pt-4 mt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <Link
+                href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-ink px-5 py-3.5 text-sm font-bold"
               >
-                Continue with Google
+                Book Discovery Call
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
-            )}
+            </div>
           </div>
         </div>
       )}
