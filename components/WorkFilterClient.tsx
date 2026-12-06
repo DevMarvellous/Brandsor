@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import { AGENCY_CASE_STUDIES, type CaseStudyKind } from "@/lib/agency-data";
+import { AGENCY_CASE_STUDIES, type CapabilityKind } from "@/lib/agency-data";
 
 export default function WorkFilterClient() {
-  const [filter, setFilter] = useState<"All" | CaseStudyKind>("All");
+  const [filter, setFilter] = useState<"All" | CapabilityKind>("All");
 
   const filtered =
     filter === "All"
@@ -15,7 +15,7 @@ export default function WorkFilterClient() {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-2">
-        {(["All", "Client Project", "Studio Concept"] as const).map((tab) => {
+        {(["All", "Core Service", "Studio Concept"] as const).map((tab) => {
           const count =
             tab === "All"
               ? AGENCY_CASE_STUDIES.length
@@ -37,7 +37,7 @@ export default function WorkFilterClient() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((study) => (
           <CaseStudyCard key={study.slug} study={study} />
         ))}

@@ -7,10 +7,10 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "/work", label: "Work" },
-  { href: "/brand-portal", label: "Brand Portal" },
+  { href: "/#services", label: "Services" },
+  { href: "/work", label: "What We Build" },
   { href: "/audit", label: "Free Audit" },
-  { href: "/estimate", label: "Estimator" },
+  { href: "/estimate", label: "Scope Planner" },
 ];
 
 export default function Navbar() {
@@ -26,7 +26,8 @@ export default function Navbar() {
             className="flex items-center gap-2.5 shrink-0 group"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <span className="w-9 h-9 rounded-xl bg-ink dark:bg-primary text-primary dark:text-ink flex items-center justify-center font-display font-extrabold text-lg tracking-tight border border-primary/30 transition-transform group-hover:scale-105">
+            {/* Exact Former Brandsor Logo: #F2A900 Gold Background + Bold Black B */}
+            <span className="w-9 h-9 rounded-lg bg-primary text-black flex items-center justify-center font-sans font-extrabold text-xl leading-none transition-transform group-hover:scale-105">
               B
             </span>
             <span className="flex flex-col leading-none">
@@ -34,15 +35,17 @@ export default function Navbar() {
                 Brandsor
               </span>
               <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                Brand &amp; Web Studio
+                Digital Agency
               </span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
-              const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              const active =
+                item.href !== "/#services" &&
+                (pathname === item.href || pathname?.startsWith(`${item.href}/`));
               return (
                 <Link
                   key={item.href}
@@ -64,7 +67,7 @@ export default function Navbar() {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-primary-dark text-ink px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-primary-dark text-black px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
             >
               Book a Call
               <ArrowUpRight className="w-4 h-4" />
@@ -91,7 +94,9 @@ export default function Navbar() {
         <div className="md:hidden fixed inset-x-0 top-[65px] bottom-0 z-40 bg-ivory dark:bg-ink border-t border-zinc-200 dark:border-zinc-800 p-4 overflow-y-auto">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => {
-              const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              const active =
+                item.href !== "/#services" &&
+                (pathname === item.href || pathname?.startsWith(`${item.href}/`));
               return (
                 <Link
                   key={item.href}
@@ -112,7 +117,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-ink px-5 py-3.5 text-sm font-bold"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-black px-5 py-3.5 text-sm font-bold"
               >
                 Book Discovery Call
                 <ArrowUpRight className="w-4 h-4" />

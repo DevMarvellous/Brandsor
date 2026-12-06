@@ -50,8 +50,8 @@ export default function CaseStudyDetailPage({
               className="rounded-full px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider"
               style={{
                 backgroundColor:
-                  study.kind === "Client Project" ? study.heroAccent : "rgba(255,255,255,0.14)",
-                color: study.kind === "Client Project" ? "#0B0B0F" : study.heroInk,
+                  study.kind === "Core Service" ? study.heroAccent : "rgba(255,255,255,0.14)",
+                color: study.kind === "Core Service" ? "#0B0B0F" : study.heroInk,
               }}
             >
               {study.kind}

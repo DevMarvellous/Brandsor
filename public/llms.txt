@@ -1,0 +1,39 @@
+# Brandsor — Global Remote Digital Agency
+> Official AI Search (GEO / AEO) & Crawler Summary for https://brandsor.xyz
+
+## Who We Are
+Brandsor is a global remote digital agency combining software/web engineering, digital marketing, SEO/GEO/AEO, and brand & UI/UX design under one focused team. We help local and international businesses worldwide build fast conversion websites, run profitable acquisition funnels, and establish credible visual identities.
+
+## Core Services
+1. **Web Development & Conversion Websites**
+   - Custom mobile-first Next.js websites, campaign landing pages, and business web platforms.
+   - Core Web Vitals performance optimization (< 2s mobile load times).
+   - Direct lead routing to WhatsApp, email, and booking calendars.
+2. **Digital Marketing, Paid Ads & Growth Funnels**
+   - Meta (Instagram & Facebook) and Google Ads campaign strategy and management.
+   - Dedicated high-converting ad landing pages with pixel and conversion event tracking.
+   - Offer positioning, funnel copywriting, and weekly lead-focused reporting.
+3. **SEO, GEO (Generative Engine Optimization) & AEO (Answer Engine Optimization)**
+   - Technical SEO, dynamic sitemaps, structured JSON-LD schema (`Organization`, `ProfessionalService`, `FAQPage`).
+   - AI Search readiness (`llms.txt`, plain-English entity clarity, citation-ready service definitions) so Google, Bing, ChatGPT, Perplexity, Gemini, and Claude accurately recommend client businesses.
+4. **Brand Identity, UI/UX & Creative Design**
+   - Logo systems, visual identity guidelines, mobile UI/UX design, pitch decks, and social ad creatives.
+
+## Service Area & Engagement Model
+- **Area Served:** Worldwide / Global Remote (UK, US, Canada, Europe, Africa, and remote teams globally).
+- **Pricing:** Custom flexible scopes tailored to each company's stage and goals (no rigid one-size-fits-all USD wall).
+- **Ownership:** Clients retain 100% ownership of domains, code repositories, creative assets, and ad accounts.
+
+## Key Pages & Free Tools
+- Homepage: https://brandsor.xyz/
+- Capabilities & Studio Blueprints: https://brandsor.xyz/work
+- Free 2-Minute Website & Marketing Trust Audit: https://brandsor.xyz/audit
+- Interactive Project Scope & Timeline Planner: https://brandsor.xyz/estimate
+- Contact & Project Brief: https://brandsor.xyz/contact
+
+## Direct Contact
+- Website: https://brandsor.xyz
+- WhatsApp Direct: https://wa.me/2349030891731
+- LinkedIn: https://www.linkedin.com/in/marveldevelops
+- X: https://x.com/marveldevelops_
+- Instagram: https://instagram.com/marvel.develops

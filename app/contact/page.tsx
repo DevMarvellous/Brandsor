@@ -17,19 +17,19 @@ import Footer from "@/components/Footer";
 import { SOCIAL_LINKS } from "@/components/SocialIcons";
 
 const SERVICE_OPTIONS = [
-  "Brand + Conversion Website",
-  "Brand Foundation Sprint",
-  "Creative & Web Retainer",
-  "High-Converting Website Only",
+  "Web Development & Conversion Sites",
+  "Digital Marketing, Paid Ads & SEO / GEO",
+  "Brand Identity, UI/UX & Creative Design",
+  "Full Website + Marketing Growth Package",
   "Not sure yet — tell me what fits",
 ];
 
 const BUDGET_OPTIONS = [
-  "$1,200 – $2,000 (₦1.8M – ₦3M)",
-  "$2,000 – $3,500 (₦3M – ₦5.2M)",
-  "$3,500+ (₦5.2M+)",
-  "Monthly Retainer ($1k+/mo)",
-  "Prefer to scope on a quick call",
+  "Early-Stage / Lean Startup Budget",
+  "Growing Business Budget",
+  "Full Scale Website + Marketing Campaign",
+  "Monthly Marketing / Creative Retainer",
+  "Prefer to discuss budget on a quick call",
 ];
 
 function ContactFormClient() {
@@ -222,7 +222,7 @@ function ContactFormClient() {
 
               <div>
                 <label className="block font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                  Budget Comfort Zone
+                  Project Stage / Budget Comfort
                 </label>
                 <select
                   value={budget}

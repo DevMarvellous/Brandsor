@@ -13,7 +13,7 @@ import {
 export default function EstimatePage() {
   const [baseId, setBaseId] = useState<string>(ESTIMATOR_BASE_OPTIONS[2].id);
   const [addonIds, setAddonIds] = useState<string[]>([]);
-  const [timelineId, setTimelineId] = useState<string>(ESTIMATOR_TIMELINES[0].id);
+  const [timelineId, setTimelineId] = useState<string>(ESTIMATOR_TIMELINES[1].id);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,31 +28,23 @@ export default function EstimatePage() {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const calculation = useMemo(() => {
+  const plan = useMemo(() => {
     const base =
       ESTIMATOR_BASE_OPTIONS.find((b) => b.id === baseId) || ESTIMATOR_BASE_OPTIONS[0];
     const selectedAddons = ESTIMATOR_ADDONS.filter((a) => addonIds.includes(a.id));
-    const pace = ESTIMATOR_TIMELINES.find((t) => t.id === timelineId) || ESTIMATOR_TIMELINES[0];
+    const pace = ESTIMATOR_TIMELINES.find((t) => t.id === timelineId) || ESTIMATOR_TIMELINES[1];
 
-    const addonMin = selectedAddons.reduce((s, a) => s + a.addUsd, 0);
     const addonWeeks = selectedAddons.reduce((s, a) => s + a.addWeeks, 0);
-
-    const minUsd = Math.round(((base.minUsd + addonMin) * pace.multiplier) / 50) * 50;
-    const maxUsd = Math.round(((base.maxUsd + addonMin) * pace.multiplier) / 50) * 50;
-    const weeks = Math.max(2, base.weeks + addonWeeks + pace.weekDelta);
-
-    const minNgnM = ((minUsd * 1500) / 1_000_000).toFixed(1);
-    const maxNgnM = ((maxUsd * 1500) / 1_000_000).toFixed(1);
+    const weeks = Math.max(1, base.weeks + addonWeeks + pace.weekDelta);
 
     const scopeText = [
-      `Engagement: ${base.name}`,
-      `Add-ons: ${selectedAddons.length > 0 ? selectedAddons.map((a) => a.label).join(", ") : "None"}`,
-      `Timeline Pace: ${pace.label}`,
-      `Estimated Investment: $${minUsd.toLocaleString()} – $${maxUsd.toLocaleString()} (~₦${minNgnM}M – ₦${maxNgnM}M)`,
-      `Estimated Turnaround: ~${weeks} weeks`,
+      `Core Focus: ${base.name}`,
+      `Upgrades: ${selectedAddons.length > 0 ? selectedAddons.map((a) => a.label).join(", ") : "None"}`,
+      `Target Pace: ${pace.label}`,
+      `Estimated Timeline: ~${weeks} ${weeks === 1 ? "week" : "weeks"}`,
     ].join("\n");
 
-    return { base, selectedAddons, pace, minUsd, maxUsd, weeks, minNgnM, maxNgnM, scopeText };
+    return { base, selectedAddons, pace, weeks, scopeText };
   }, [baseId, addonIds, timelineId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -69,26 +61,26 @@ export default function EstimatePage() {
           email,
           company,
           whatsapp,
-          source: "Scope Estimator",
-          service: calculation.base.name,
-          budget: `$${calculation.minUsd.toLocaleString()} - $${calculation.maxUsd.toLocaleString()}`,
-          message: `${calculation.scopeText}\n\nNotes:\n${notes || "Requesting formal kickoff proposal."}`,
+          source: "Scope Planner",
+          service: plan.base.name,
+          budget: `Custom Quote (~${plan.weeks} wks)`,
+          message: `${plan.scopeText}\n\nNotes:\n${notes || "Requesting tailored proposal."}`,
           honeypot,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data?.error?.message || "Failed to send scope estimate.");
+        throw new Error(data?.error?.message || "Failed to send scope brief.");
       }
       setStatus("sent");
     } catch (err) {
-      setErrorText(err instanceof Error ? err.message : "Error sending estimate");
+      setErrorText(err instanceof Error ? err.message : "Error sending scope");
       setStatus("error");
     }
   };
 
   const whatsappHref = `https://wa.me/2349030891731?text=${encodeURIComponent(
-    `Hi Brandsor, I just ran the Scope Estimator:\n${calculation.scopeText}\n\nLet's discuss exact fit.`
+    `Hi Brandsor, I mapped out a project scope on brandsor.xyz:\n${plan.scopeText}\n\nCan we discuss a custom quote?`
   )}`;
 
   return (
@@ -98,24 +90,23 @@ export default function EstimatePage() {
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10 sm:px-6 sm:py-16 space-y-10">
         <div className="max-w-3xl">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-            Interactive Scope &amp; Budget Planner
+            Interactive Scope &amp; Timeline Planner
           </span>
           <h1 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Estimate your timeline &amp; investment in 60 seconds.
+            Map your project deliverables in 60 seconds.
           </h1>
           <p className="mt-3 text-base sm:text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-            Select your core need and optional deliverables below for an honest starting range
-            before hopping on a call.
+            Select what your business needs across web development, digital marketing, SEO/GEO, and
+            brand design — we will send a fair custom quote tailored to your exact stage.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Configurator */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Core Package */}
             <section className="space-y-3">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                01 · What Are We Building?
+                01 · Core Focus
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {ESTIMATOR_BASE_OPTIONS.map((opt) => {
@@ -134,7 +125,7 @@ export default function EstimatePage() {
                       <div className="flex items-start justify-between gap-2">
                         <span className="font-display font-bold text-base">{opt.name}</span>
                         {selected && (
-                          <span className="w-5 h-5 shrink-0 rounded-full bg-primary text-ink flex items-center justify-center">
+                          <span className="w-5 h-5 shrink-0 rounded-full bg-primary text-black flex items-center justify-center">
                             <Check className="w-3.5 h-3.5" />
                           </span>
                         )}
@@ -147,7 +138,7 @@ export default function EstimatePage() {
                         {opt.desc}
                       </p>
                       <div className="mt-3 font-mono text-xs font-bold text-primary">
-                        From ${opt.minUsd.toLocaleString()}
+                        Typical pace: ~{opt.weeks} weeks
                       </div>
                     </button>
                   );
@@ -155,10 +146,9 @@ export default function EstimatePage() {
               </div>
             </section>
 
-            {/* Step 2: Add-ons */}
             <section className="space-y-3">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                02 · Optional Scope Upgrades
+                02 · Optional Growth Add-Ons
               </h2>
               <div className="space-y-2.5">
                 {ESTIMATOR_ADDONS.map((addon) => {
@@ -178,7 +168,7 @@ export default function EstimatePage() {
                         <span
                           className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center ${
                             checked
-                              ? "bg-primary border-primary text-ink"
+                              ? "bg-primary border-primary text-black"
                               : "border-zinc-400 dark:border-zinc-600"
                           }`}
                         >
@@ -187,7 +177,7 @@ export default function EstimatePage() {
                         <span className="text-sm font-semibold">{addon.label}</span>
                       </div>
                       <span className="font-mono text-xs font-bold shrink-0 text-primary-dark dark:text-primary">
-                        +${addon.addUsd}
+                        +{addon.addWeeks} wk
                       </span>
                     </button>
                   );
@@ -195,10 +185,9 @@ export default function EstimatePage() {
               </div>
             </section>
 
-            {/* Step 3: Pace */}
             <section className="space-y-3">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                03 · Delivery Pace
+                03 · Target Timeline
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {ESTIMATOR_TIMELINES.map((pace) => {
@@ -222,30 +211,29 @@ export default function EstimatePage() {
             </section>
           </div>
 
-          {/* Right Live Summary & Lock-in Form */}
+          {/* Right Live Scope Card + Custom Quote Request */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl bg-ink text-ivory border border-zinc-800 p-6 sm:p-7 space-y-6 shadow-xl">
             <div className="border-b border-zinc-800 pb-5">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
-                Estimated Project Range
+                Estimated Delivery Window
               </span>
               <div className="mt-2 font-display text-3xl sm:text-4xl font-black text-white">
-                ${calculation.minUsd.toLocaleString()} – ${calculation.maxUsd.toLocaleString()}
+                ~{plan.weeks} {plan.weeks === 1 ? "Week" : "Weeks"}
               </div>
               <div className="mt-1 font-mono text-xs text-zinc-400">
-                Approx. ₦{calculation.minNgnM}M – ₦{calculation.maxNgnM}M · Est.{" "}
-                <strong className="text-primary">{calculation.weeks} weeks</strong> turnaround
+                Custom quote tailored to your business stage (local &amp; global clients welcome)
               </div>
             </div>
 
             <div className="space-y-2 text-xs text-zinc-300">
               <div className="font-mono font-bold uppercase tracking-wider text-zinc-400">
-                Included In Estimate
+                Your Selected Scope
               </div>
-              <p className="font-semibold text-white">• {calculation.base.name}</p>
-              {calculation.selectedAddons.map((a) => (
+              <p className="font-semibold text-white">• {plan.base.name}</p>
+              {plan.selectedAddons.map((a) => (
                 <p key={a.id}>• {a.label}</p>
               ))}
-              <p>• Dedicated Live Client Brand Portal handoff</p>
+              <p>• Full ownership of website, domain, and ad accounts</p>
             </div>
 
             <a
@@ -263,14 +251,14 @@ export default function EstimatePage() {
                 <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
                 <p className="font-display font-bold text-base text-white">Scope Brief Received</p>
                 <p className="text-xs text-zinc-300">
-                  We have logged your selections and will reply within 24 hours with a concrete
-                  roadmap.
+                  We logged your selections and will reply within 24 hours with a tailored custom
+                  proposal.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3 pt-4 border-t border-zinc-800">
                 <div className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Send This Scope For A Formal Quote
+                  Get Your Tailored Quote
                 </div>
                 <input
                   type="text"
@@ -317,7 +305,7 @@ export default function EstimatePage() {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Anything else we should know?"
+                  placeholder="Any quick goal or target budget comfort zone?"
                   className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-primary resize-none"
                 />
 
@@ -328,14 +316,14 @@ export default function EstimatePage() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-ink px-6 py-3.5 text-sm font-bold transition-colors disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-black px-6 py-3.5 text-sm font-bold transition-colors disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     <Send className="w-4 h-4" />
                   )}
-                  {status === "loading" ? "Sending Scope..." : "Request Fixed Proposal"}
+                  {status === "loading" ? "Sending Scope..." : "Request Tailored Proposal"}
                 </button>
               </form>
             )}

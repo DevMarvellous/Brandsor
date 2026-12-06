@@ -34,9 +34,9 @@ export default function AuditClient() {
   const categoryScores = useMemo(() => {
     const categories: AuditQuestion["category"][] = [
       "Clarity",
-      "Visual Consistency",
-      "Mobile UX",
-      "Proof & Trust",
+      "Visual Trust",
+      "Mobile Speed",
+      "SEO & Marketing",
       "Lead Capture",
     ];
     return categories.map((cat) => {

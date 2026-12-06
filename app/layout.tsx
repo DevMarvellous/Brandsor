@@ -27,21 +27,26 @@ const jbmono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brandsor — Brand Identity & High-Converting Web Design Agency",
+  title: {
+    default: "Brandsor — Global Remote Web Development, Digital Marketing & Brand Agency",
+    template: "%s | Brandsor",
+  },
   description:
-    "Brandsor designs cohesive brand identities, fast conversion websites, and live Client Brand Portals for ambitious businesses ready to win buyer trust.",
+    "Brandsor is a global remote digital agency combining fast web development, digital marketing (Meta & Google Ads), SEO, GEO & AI Search (AEO), and brand & UI/UX design.",
   keywords: [
-    "brand identity agency",
-    "web design agency",
-    "brand strategy",
-    "conversion web design",
-    "brand guidelines portal",
-    "rebrand agency",
+    "global remote digital agency",
+    "web development agency",
+    "digital marketing agency",
+    "brand identity and UI/UX design",
+    "SEO GEO AEO AI search agency",
+    "conversion website design",
+    "Meta and Google Ads funnel agency",
     "Brandsor",
   ],
   authors: [{ name: "Brandsor" }],
   creator: "Brandsor",
   publisher: "Brandsor",
+  category: "Digital Marketing & Web Development Agency",
   formatDetection: {
     email: false,
     address: false,
@@ -55,16 +60,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://brandsor.xyz",
-    title: "Brandsor — Brand Identity & High-Converting Web Design Agency",
+    title: "Brandsor — Web Development, Digital Marketing & Brand Design Agency",
     description:
-      "Cohesive visual identity systems, fast conversion websites, and permanent Live Brand Portals built for serious businesses.",
+      "Global remote digital agency building high-converting websites, paid growth funnels, SEO/GEO/AEO visibility, and cohesive brand identities.",
     siteName: "Brandsor",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Brandsor — Brand Identity & Web Design Agency",
+        alt: "Brandsor — Global Remote Digital Agency",
         type: "image/png",
       },
       {
@@ -78,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandsor — Brand Identity & Web Design Agency",
+    title: "Brandsor — Global Remote Digital Agency",
     description:
-      "Cohesive visual identity systems, fast conversion websites, and live Client Brand Portals.",
+      "Web development, digital marketing, SEO/GEO/AEO, and brand design built to convert serious buyers worldwide.",
     images: ["/og-image.png"],
     creator: "@marveldevelops_",
   },
@@ -105,6 +110,64 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
+const AGENCY_SCHEMA_JSONLD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://brandsor.xyz/#organization",
+      name: "Brandsor",
+      url: "https://brandsor.xyz",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://brandsor.xyz/icon-512.png",
+      },
+      sameAs: [
+        "https://x.com/marveldevelops_",
+        "https://instagram.com/marvel.develops",
+        "https://www.linkedin.com/in/marveldevelops",
+        "https://github.com/DevMarvellous",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          url: "https://brandsor.xyz/contact",
+          availableLanguage: ["English"],
+        },
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://brandsor.xyz/#service",
+      name: "Brandsor Digital Agency",
+      url: "https://brandsor.xyz",
+      image: "https://brandsor.xyz/og-image.png",
+      description:
+        "Global remote digital agency providing web development, digital marketing, Meta & Google Ads, SEO, GEO & AI Search optimization, and brand & UI/UX design.",
+      areaServed: "Worldwide",
+      serviceType: [
+        "Web Development",
+        "Conversion Website Design",
+        "Digital Marketing",
+        "Paid Ads & Funnel Strategy",
+        "Search Engine Optimization (SEO)",
+        "Generative Engine Optimization (GEO)",
+        "Answer Engine Optimization (AEO)",
+        "Brand Identity & UI/UX Design",
+      ],
+      provider: { "@id": "https://brandsor.xyz/#organization" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brandsor.xyz/#website",
+      url: "https://brandsor.xyz",
+      name: "Brandsor",
+      publisher: { "@id": "https://brandsor.xyz/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -121,6 +184,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(AGENCY_SCHEMA_JSONLD) }}
         />
         <meta property="og:site_name" content="Brandsor" />
         <meta name="theme-color" content="#F2A900" />
