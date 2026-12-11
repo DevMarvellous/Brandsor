@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, MessageSquare } from "lucide-react";
-import SocialIcons from "./SocialIcons";
 
 export default function Footer() {
   return (
@@ -97,7 +96,6 @@ export default function Footer() {
               </a>
             </p>
           </div>
-          <SocialIcons />
         </div>
       </div>
     </footer>
