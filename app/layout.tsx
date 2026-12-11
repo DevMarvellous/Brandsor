@@ -28,25 +28,25 @@ const jbmono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Brandsor — Global Remote Web Development, Digital Marketing & Brand Agency",
+    default: "Brandsor | Branding, Web Development & Digital Marketing Agency",
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a global remote digital agency combining fast web development, digital marketing (Meta & Google Ads), SEO, GEO & AI Search (AEO), and brand & UI/UX design.",
+    "Brandsor is a remote full-service digital agency helping businesses build stronger brands and grow online through brand identity, web development, digital marketing, SEO and AI search optimisation.",
   keywords: [
-    "global remote digital agency",
+    "Brandsor",
+    "digital agency",
+    "branding agency",
     "web development agency",
     "digital marketing agency",
-    "brand identity and UI/UX design",
-    "SEO GEO AEO AI search agency",
-    "conversion website design",
-    "Meta and Google Ads funnel agency",
-    "Brandsor",
+    "brand identity design",
+    "search engine optimisation",
+    "AI search optimisation",
   ],
   authors: [{ name: "Brandsor" }],
   creator: "Brandsor",
   publisher: "Brandsor",
-  category: "Digital Marketing & Web Development Agency",
+  category: "Full-Service Digital Agency",
   formatDetection: {
     email: false,
     address: false,
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://brandsor.xyz",
-    title: "Brandsor — Web Development, Digital Marketing & Brand Design Agency",
+    title: "Brandsor | Branding, Web Development & Digital Marketing",
     description:
-      "Global remote digital agency building high-converting websites, paid growth funnels, SEO/GEO/AEO visibility, and cohesive brand identities.",
+      "A remote digital agency for brand identity, web development, digital marketing, SEO and AI search optimisation.",
     siteName: "Brandsor",
     images: [
       {
@@ -83,11 +83,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandsor — Global Remote Digital Agency",
+    title: "Brandsor | Full-Service Digital Agency",
     description:
-      "Web development, digital marketing, SEO/GEO/AEO, and brand design built to convert serious buyers worldwide.",
+      "Branding, websites and digital marketing that help businesses build credibility and grow online.",
     images: ["/og-image.png"],
-    creator: "@marveldevelops_",
   },
   robots: {
     index: true,
@@ -122,12 +121,6 @@ const AGENCY_SCHEMA_JSONLD = {
         "@type": "ImageObject",
         url: "https://brandsor.xyz/icon-512.png",
       },
-      sameAs: [
-        "https://x.com/marveldevelops_",
-        "https://instagram.com/marvel.develops",
-        "https://www.linkedin.com/in/marveldevelops",
-        "https://github.com/DevMarvellous",
-      ],
       contactPoint: [
         {
           "@type": "ContactPoint",
@@ -144,7 +137,7 @@ const AGENCY_SCHEMA_JSONLD = {
       url: "https://brandsor.xyz",
       image: "https://brandsor.xyz/og-image.png",
       description:
-        "Global remote digital agency providing web development, digital marketing, Meta & Google Ads, SEO, GEO & AI Search optimization, and brand & UI/UX design.",
+        "Remote full-service digital agency providing brand identity, web development, digital marketing, search engine optimisation and AI search optimisation.",
       areaServed: "Worldwide",
       serviceType: [
         "Web Development",
