@@ -635,3 +635,27 @@ html.dark .service-index { color:#f2b51b; }
 @media(prefers-reduced-motion:reduce) {
   .site-nav-link::after { transition:none; }
 }
+
+
+/* FAQ accordion */
+.faq-item {
+  box-shadow:0 5px 22px rgba(20,18,12,.025);
+}
+.faq-item > button {
+  min-height:68px;
+  transition:background-color .2s ease;
+}
+.faq-item > button:hover { background:rgba(242,169,0,.045); }
+.faq-item > button:focus-visible {
+  position:relative;
+  z-index:1;
+  outline-offset:-3px;
+}
+.faq-answer { animation:faq-reveal .22s ease both; }
+@keyframes faq-reveal {
+  from { opacity:0; transform:translateY(-4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .faq-answer { animation:none; }
+}
