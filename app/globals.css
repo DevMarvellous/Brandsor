@@ -891,8 +891,6 @@ html.dark .brand-hero-step small { color:#c4c4cc; }
 main p.text-sm, main li.text-xs { font-size:15px; line-height:1.7; font-weight:500; }
 main p.text-sm.text-zinc-600, main p.text-sm.text-zinc-400, main p.text-sm.text-zinc-300 { font-weight:550; }
 main .font-mono.text-xs { font-size:12px; font-weight:750; letter-spacing:.09em; }
-main .text-\\[11px\\] { font-size:12px; }
-main .text-\\[10px\\] { font-size:11px; }
 @media(max-width:640px) {
   main p.text-sm, main li.text-xs { font-size:14.5px; line-height:1.68; }
   .brand-hero-step small { font-size:13px; }
