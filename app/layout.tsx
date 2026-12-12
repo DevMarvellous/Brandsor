@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata } from bnextw;
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from bnext/font/googleU;
 import "./globals.css";
 
 const inter = Inter({
@@ -28,11 +28,11 @@ const jbmono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Brandsor | Branding, Web Development & Digital Marketing Agency",
+    default: "Brandsor | Websites, Digital Marketing & Design",
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a remote full-service digital agency helping businesses build stronger brands and grow online through brand identity, web development, digital marketing, SEO and AI search optimisation.",
+    "Brandsor helps businesses build clear websites, improve online visibility and reach customers through web development, SEO, digital marketing and design.",
   keywords: [
     "Brandsor",
     "digital agency",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Brandsor" }],
   creator: "Brandsor",
   publisher: "Brandsor",
-  category: "Full-Service Digital Agency",
+  category: "Digital Agency",
   formatDetection: {
     email: false,
     address: false,
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://brandsor.xyz",
-    title: "Brandsor | Branding, Web Development & Digital Marketing",
+    title: "Brandsor | Websites, Digital Marketing & Design",
     description:
-      "A remote digital agency for brand identity, web development, digital marketing, SEO and AI search optimisation.",
+      "Websites, digital marketing, SEO and design to help businesses improve their online presence.",
     siteName: "Brandsor",
     images: [
       {
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandsor | Full-Service Digital Agency",
+    title: "Brandsor | Websites & Digital Marketing",
     description:
-      "Branding, websites and digital marketing that help businesses build credibility and grow online.",
+      "Websites, SEO, digital marketing and design that help businesses reach and serve customers online.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -139,7 +139,7 @@ const AGENCY_SCHEMA_JSONLD = {
       url: "https://brandsor.xyz",
       image: "https://brandsor.xyz/og-image.png",
       description:
-        "Remote full-service digital agency providing brand identity, web development, digital marketing, search engine optimisation and AI search optimisation.",
+        "Remote digital agency providing website development, digital marketing, search engine optimisation and design.",
       areaServed: "Worldwide",
       serviceType: [
         "Web Development",
@@ -149,7 +149,7 @@ const AGENCY_SCHEMA_JSONLD = {
         "Search Engine Optimization (SEO)",
         "Generative Engine Optimization (GEO)",
         "Answer Engine Optimization (AEO)",
-        "Brand Identity & UI/UX Design",
+        "Visual Design & UI/UX Design",
       ],
       provider: { "@id": "https://brandsor.xyz/#organization" },
     },
