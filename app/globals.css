@@ -765,3 +765,14 @@ html.dark .audit-results { box-shadow:0 24px 65px rgba(0,0,0,.24); }
 @media(prefers-reduced-motion:reduce) {
   .audit-question { transition:none; }
 }
+
+
+.mobile-menu-panel { animation:mobile-menu-in .2s ease both; }
+@keyframes mobile-menu-in {
+  from { opacity:0; transform:translateY(-8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.mobile-menu-panel a { min-height:48px; }
+@media(prefers-reduced-motion:reduce) {
+  .mobile-menu-panel { animation:none; }
+}
