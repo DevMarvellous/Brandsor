@@ -129,7 +129,7 @@ function ContactFormClient() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 shadow-sm space-y-5"
+            className="contact-form rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 shadow-sm space-y-5"
           >
             <input
               type="text"
@@ -274,7 +274,7 @@ function ContactFormClient() {
 
       {/* Right Direct Channels & Trust Notes */}
       <div className="lg:col-span-5 space-y-5">
-        <div className="rounded-3xl bg-ink text-ivory border border-zinc-800 p-6 space-y-4">
+        <div className="contact-direct-card rounded-3xl bg-ink text-ivory border border-zinc-800 p-6 space-y-4">
           <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
             <Clock className="w-4 h-4" />
             Direct Fast Response
