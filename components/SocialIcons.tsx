@@ -1,4 +1,4 @@
-import { Twitter, Instagram, Github, Linkedin, type LucideIcon } from "lucide-react";
+import { Linkedin, type LucideIcon } from "lucide-react";
 
 export type SocialLink = {
   label: string;
