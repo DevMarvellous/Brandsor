@@ -52,7 +52,7 @@ export default function HomePage() {
         {/* Editorial hero — typography and motion, no synthetic artwork */}
         <section className="brand-hero relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="brand-hero-grain" aria-hidden="true" />
-          <div className="brand-hero-grid" aria-hidden="true" />
+          
           <div className="brand-hero-light" aria-hidden="true" />
           <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24 lg:px-10 lg:pt-28">
             <div className="brand-hero-main">
@@ -74,9 +74,16 @@ export default function HomePage() {
                 <div className="brand-hero-aside-foot"><span>GOOD WORK STARTS WITH A GOOD QUESTION.</span><span className="brand-hero-pulse" /></div>
               </div>
             </div>
-            <div className="brand-marquee" aria-label="Web development, search visibility, digital marketing and design">
-              <div className="brand-marquee-track" aria-hidden="true">
-                {[0,1].map((copy) => <div className="brand-marquee-group" key={copy}><span>WEB DEVELOPMENT</span><i>✳</i><span>SEARCH VISIBILITY</span><i>✳</i><span>DIGITAL MARKETING</span><i>✳</i><span>DESIGN & EXPERIENCE</span><i>✳</i></div>)}
+            <div className="brand-stack-marquee" aria-label="Technology used to build this website">
+              <div className="brand-stack-heading"><span>THE STACK BEHIND THIS SITE</span><span>TOOLS WE BUILD WITH</span></div>
+              <div className="brand-stack-window">
+                <div className="brand-stack-track">
+                  {[0,1].map((copy) => <div className="brand-stack-group" key={copy} aria-hidden={copy===1}>
+                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/nextdotjs/171717" alt="" /><b>Next.js</b></span>
+                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/vercel/171717" alt="" /><b>Vercel</b></span>
+                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/github/171717" alt="" /><b>GitHub</b></span>
+                  </div>)}
+                </div>
               </div>
             </div>
           </div>
