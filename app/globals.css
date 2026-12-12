@@ -830,7 +830,7 @@ html.dark .brand-stack-marquee { border-color:rgba(255,255,255,.16); }
 .brand-stack-heading { display:flex; justify-content:space-between; gap:1rem; padding:0 max(1.25rem, calc((100vw - 80rem)/2)) .85rem; color:#858078; font:700 9px/1.4 var(--font-jbmono),monospace; letter-spacing:.13em; }
 html.dark .brand-stack-heading { color:#aaa6a0; }
 .brand-stack-window { overflow:hidden; mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent); }
-.brand-stack-track { display:flex; width:max-content; animation:brand-stack-scroll 26s linear infinite; }
+.brand-stack-track { display:flex; width:max-content; animation:brand-stack-scroll 76s linear infinite; }
 .brand-stack-marquee:hover .brand-stack-track { animation-play-state:paused; }
 .brand-stack-group { display:flex; align-items:center; gap:clamp(3rem,8vw,7rem); padding:0 clamp(2rem,5vw,4rem); }
 .brand-stack-item { display:inline-flex; align-items:center; gap:.8rem; color:#393832; white-space:nowrap; }
