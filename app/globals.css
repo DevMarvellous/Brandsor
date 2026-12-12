@@ -909,3 +909,26 @@ html.dark .brand-hero-waves { opacity:.6; }
 @keyframes brand-wave-drift { to { stroke-dashoffset:-460; } }
 @media(max-width:760px) { .brand-hero-waves { opacity:.32; } .brand-hero-main { padding:2.6rem 0 2.7rem; } }
 @media(prefers-reduced-motion:reduce) { .brand-hero-waves path { animation:none!important; } }
+
+
+/* Homepage correction: compact hero, solid canvas, animated linework. */
+.brand-hero { min-height: auto; }
+.brand-hero-light { display: none !important; }
+.brand-hero-grain { opacity: .11; }
+.brand-hero-main { padding: clamp(1.2rem, 2.2vw, 2rem) 0 clamp(1.5rem, 2.5vw, 2.2rem); gap: clamp(2rem, 5vw, 5rem); }
+.brand-hero-title { font-size: clamp(3.6rem, 8.2vw, 7.8rem); }
+.brand-hero-bottom { margin-top: clamp(1.4rem, 2.5vw, 2.2rem); }
+.brand-hero-waves { opacity: .72; }
+.brand-hero-waves path { stroke-width: 1.45; opacity: .62; }
+.brand-hero-waves path:nth-child(2) { opacity: .42; }
+.brand-hero-waves path:nth-child(3) { opacity: .32; }
+.brand-hero-waves path:nth-child(4), .brand-hero-waves path:nth-child(5) { opacity: .3; }
+html.dark .brand-hero-waves { opacity: .82; }
+.brand-stack-item img, html.dark .brand-stack-item img { width: 25px; height: 25px; opacity: 1; filter: none !important; }
+.brand-stack-item b { font-size: 13px; }
+@media(max-width:760px) {
+  .brand-hero-main { padding: 1.1rem 0 1.5rem; gap: 1.7rem; }
+  .brand-hero-title { font-size: clamp(3.35rem, 12.5vw, 5.8rem); }
+  .brand-hero-bottom { margin-top: 1.25rem; }
+}
+@media(max-width:420px) { .brand-hero-title { font-size: clamp(3rem, 12vw, 4rem); } }
