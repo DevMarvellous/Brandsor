@@ -1,5 +1,5 @@
-import type { Metadata } from bnextw;
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from bnext/font/googleU;
+import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
   keywords: [
     "Brandsor",
     "digital agency",
-    "branding agency",
+    "website design agency",
     "web development agency",
     "digital marketing agency",
-    "brand identity design",
+    "UI/UX design",
     "search engine optimisation",
     "AI search optimisation",
   ],
