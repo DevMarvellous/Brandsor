@@ -46,7 +46,7 @@ export default function Navbar() {
         </div>
       </header>
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[65px] bottom-0 z-40 bg-ivory dark:bg-ink border-t border-zinc-200 dark:border-zinc-800 p-4 overflow-y-auto">
+        <div className="mobile-menu-panel md:hidden fixed inset-x-0 top-[65px] bottom-0 z-40 bg-ivory dark:bg-ink border-t border-zinc-200 dark:border-zinc-800 p-4 overflow-y-auto">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => {
               const active = item.href !== "/#services" && (pathname === item.href || pathname?.startsWith(`${item.href}/`));
