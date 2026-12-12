@@ -17,10 +17,8 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CaseStudyCard from "@/components/CaseStudyCard";
 import AgencyFaq from "@/components/AgencyFaq";
 import {
-  AGENCY_CASE_STUDIES,
   AGENCY_FAQS,
   AGENCY_PROCESS,
   AGENCY_SERVICES,
@@ -192,17 +190,6 @@ export default function HomePage() {
                 <div className="mt-auto pt-7"><Link href={`/contact?service=${encodeURIComponent(svc.name)}`} className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-300 ${svc.badge?"bg-primary text-black hover:bg-primary-dark":"bg-ink text-white hover:bg-zinc-700 dark:bg-ivory dark:text-ink dark:hover:bg-white"}`}>Discuss this service <ArrowUpRight className="h-4 w-4"/></Link></div>
               </article>;
             })}
-          </div>
-        </section>
-
-        {/* Work: honest concepts and capability examples */}
-        <section className="border-y border-zinc-200/80 bg-white/60 py-16 dark:border-zinc-800/80 dark:bg-zinc-900/30 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl"><span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">Selected work</span><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">See how ideas become useful experiences.</h2><p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Explore real capabilities and clearly labelled studio concepts. Each project shows how we think through a business challenge.</p></div>
-              <Link href="/work" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold hover:text-primary-dark dark:hover:text-primary">Explore all projects <ArrowUpRight className="h-4 w-4"/></Link>
-            </div>
-            <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{AGENCY_CASE_STUDIES.map(study=><div key={study.slug} className="reveal-up"><CaseStudyCard study={study}/></div>)}</div>
           </div>
         </section>
 
