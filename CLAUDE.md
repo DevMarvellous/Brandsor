@@ -597,3 +597,13 @@ SQL migrations and hand off setup steps.
 - **Keep this file (CLAUDE.md) current after every meaningful change** — it's the recovery point
   if chat history is cleared. Update it in the same turn the change lands, not as a later cleanup
   pass.
+
+## Homepage refinement (2026-12-12)
+
+- The public homepage is the agency marketing surface. Its first refinement pass keeps the existing amber/ink/ivory palette and current logo.
+- The hero now leads with a plain-language promise about making a business easier to find and choose, followed by a clear project CTA and a simple three-stage customer journey: find, understand, contact.
+- The journey line is the hero's focal motion. The ambient wash is restrained, and both effects have a reduced-motion fallback.
+- No client logos, testimonials, performance metrics, or case studies were added. `AGENCY_CASE_STUDIES` remains empty until real work can be shown.
+- Homepage visual direction: avoid orbital rings, generic floating dashboard cards, repeated reveal animations as the main motion language, and invented proof. Keep copy concrete and supportable.
+- Current scope is the homepage hero and shared SEO metadata only. Remaining homepage sections can be refined in later passes after visual review.
+
