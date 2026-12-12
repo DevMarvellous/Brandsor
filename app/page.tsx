@@ -26,6 +26,18 @@ const problems = [
   "Your business is difficult to find when people search online.",
 ];
 
+const toolLogos = [
+  ["googleanalytics","Google Analytics","E37400"],["google","Google Search Console","4285F4"],
+  ["hubspot","HubSpot","FF7A59"],["meta","Meta Ads","0866FF"],["googleads","Google Ads","4285F4"],
+  ["semrush","Semrush","FF642D"],["figma","Figma","F24E1E"],["canva","Canva","00C4CC"],
+  ["wordpress","WordPress","21759B"],["shopify","Shopify","7AB55C"],["webflow","Webflow","4353FF"],
+  ["wix","Wix","0C6EFC"],["cloudflare","Cloudflare","F38020"],["hostinger","Hostinger","673DE6"],
+  ["zoho","Zoho Mail","E42527"],["n8n","n8n","EA4B71"],["zapier","Zapier","FF4A00"],
+  ["make","Make","6D00CC"],["googlegemini","Gemini","8E75B2"],["anthropic","Claude","D4A27F"],
+  ["adobe","Adobe","EB1000"],["framer","Framer","0055FF"],["mailchimp","Mailchimp","FFE01B"],
+  ["github","GitHub","181717"],["vercel","Vercel","000000"],
+] as const;
+
 const outcomes = [
   { icon: Code2, title: "A website that works harder", copy: "Clear messaging, fast pages and simple ways for customers to contact you." },
   { icon: TrendingUp, title: "More people finding you", copy: "Practical marketing that helps the right people discover your business." },
@@ -59,15 +71,15 @@ export default function HomePage() {
               <div className="brand-hero-copy">
                 <h1 className="brand-hero-title">Websites &<br /><span className="brand-hero-title-line"><em>marketing</em><span className="brand-hero-period">.</span></span></h1>
                 <div className="brand-hero-bottom reveal-up">
-                  <p>We build websites, improve search visibility and create digital marketing that helps businesses attract the right customers.</p>
+                  <p>We build business websites, help customers find you on Google, and run digital marketing that brings in enquiries.</p>
                   <div className="brand-hero-actions">
-                    <Link href="/contact" className="brand-hero-primary">Start a conversation <ArrowUpRight className="h-4 w-4" /></Link>
-                    <Link href="/work" className="brand-hero-secondary">Explore what we do <ArrowRight className="h-4 w-4" /></Link>
+                    <Link href="/contact" className="brand-hero-primary">Talk about your project <ArrowUpRight className="h-4 w-4" /></Link>
+                    <Link href="/work" className="brand-hero-secondary">See our services <ArrowRight className="h-4 w-4" /></Link>
                   </div>
                 </div>
               </div>
               <div className="brand-hero-aside" aria-label="Our approach">
-                <div className="brand-hero-aside-top"><span>THE WORK, IN ORDER</span><span>01 — 03</span></div>
+                <div className="brand-hero-aside-top"><span>HOW WE HELP</span><span>01 — 03</span></div>
                 <div className="brand-hero-step"><span className="brand-hero-step-no">01</span><div><b>Get clear</b><small>Strategy & direction</small></div><ArrowUpRight className="h-4 w-4" /></div>
                 <div className="brand-hero-step"><span className="brand-hero-step-no">02</span><div><b>Build it well</b><small>Websites & experience</small></div><ArrowUpRight className="h-4 w-4" /></div>
                 <div className="brand-hero-step"><span className="brand-hero-step-no">03</span><div><b>Keep growing</b><small>Search & marketing</small></div><ArrowUpRight className="h-4 w-4" /></div>
@@ -78,19 +90,17 @@ export default function HomePage() {
               <div className="brand-stack-heading"><span>TOOLS & PLATFORMS</span><span>FROM BUILD TO GROWTH</span></div>
               <div className="brand-stack-window">
                 <div className="brand-stack-track">
-                  {[0,1].map((copy) => <div className="brand-stack-group" key={copy} aria-hidden={copy===1}>
-                    {[
-                      ["googleanalytics","Google Analytics"],["google","Google Search Console"],["hubspot","HubSpot"],
-                      ["meta","Meta Ads"],["googleads","Google Ads"],["semrush","Semrush"],
-                      ["figma","Figma"],["canva","Canva"],["wordpress","WordPress"],
-                      ["shopify","Shopify"],["webflow","Webflow"],["wix","Wix"],
-                      ["cloudflare","Cloudflare"],["hostinger","Hostinger"],["zoho","Zoho Mail"],
-                      ["n8n","n8n"],["zapier","Zapier"],["make","Make"],
-                      ["googlegemini","Gemini"],["anthropic","Claude"],["adobe","Adobe"],
-                      ["framer","Framer"],["mailchimp","Mailchimp"],["github","GitHub"],
-                      ["vercel","Vercel"].map(([slug,label]) => <span className="brand-stack-item" key={slug}><img src={`https://cdn.simpleicons.org/${slug}`} alt="" loading="lazy" decoding="async" /><b>{label}</b></span>)}
-                  </div>)}
-                </div>
+                  {[0, 1].map((copy) => (
+                    <div className="brand-stack-group" key={copy} aria-hidden={copy === 1}>
+                      {toolLogos.map(([slug, label, color]) => (
+                        <span className="brand-stack-item" key={slug}>
+                          <img src={"https://cdn.simpleicons.org/" + slug + "/" + color} alt="" loading="lazy" decoding="async" />
+                          <b>{label}</b>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+</div>
               </div>
             </div>
           </div>
@@ -100,8 +110,8 @@ export default function HomePage() {
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div className="reveal-up">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">Sound familiar?</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Good businesses deserve to be easy to find.</h2>
-            <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400">A website should do more than sit online. It should explain what you offer, answer key questions and make the next step obvious.</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Get found. Build trust. Win customers.</h2>
+            <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Your website should explain what you do, build trust and make it easy for people to contact you.</p>
             <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-ink underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-dark dark:text-ivory">Let's talk about your goals <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
           <div className="grid gap-3">
@@ -114,8 +124,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl reveal-up">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How we help</span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">One connected online presence. One clear goal.</h2>
-              <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Your website, marketing and visuals should tell the same story and help customers feel confident taking the next step.</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Everything your business needs to grow online.</h2>
+              <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">We bring your website, search visibility and marketing together so customers know why to choose you.</p>
             </div>
             <div className="mt-9 grid gap-4 md:grid-cols-3">
               {outcomes.map(({icon:Icon,title,copy},i)=><article key={title} className="home-benefit-card reveal-up group rounded-3xl border border-zinc-200 bg-ivory p-6 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-zinc-900/5 dark:border-zinc-800 dark:bg-ink" style={{animationDelay:(i*100)+"ms"}}><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-dark transition duration-300 group-hover:rotate-[-5deg] group-hover:bg-primary group-hover:text-black dark:text-primary"><Icon className="h-5 w-5"/></span><h3 className="mt-5 font-display text-xl font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{copy}</p></article>)}
@@ -127,8 +137,8 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="max-w-2xl reveal-up">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">What we do</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Practical digital services for your next stage of growth.</h2>
-            <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Start with the problem you need to solve. We will help you choose the right service and a sensible plan.</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Websites, marketing and design. Done properly.</h2>
+            <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Choose what you need. We will handle the work and keep the process clear.</p>
           </div>
           <div className="home-service-track mt-9 grid gap-5 lg:grid-cols-3">
             {AGENCY_SERVICES.map((svc,idx)=>{
@@ -165,7 +175,7 @@ export default function HomePage() {
         {/* Simple, reassuring process */}
         <section className="border-y border-zinc-200/80 py-16 dark:border-zinc-800/80 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl"><span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How it works</span><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Know what happens next, at every stage.</h2><p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">We agree on the goal, explain the work and keep you informed from start to finish.</p></div>
+            <div className="max-w-2xl"><span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How it works</span><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">A clear process. No guesswork.</h2><p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">We agree on the scope, do the work, then review it with you before launch.</p></div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {AGENCY_PROCESS.map((item,i)=><article key={item.step} className="home-process-card reveal-up rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/60"><div className="flex items-center justify-between"><span className="font-display text-3xl font-black text-primary">{item.step}</span><span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{item.week}</span></div><h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{item.detail}</p></article>)}
             </div>
@@ -180,10 +190,10 @@ export default function HomePage() {
         {/* Conversion-focused closing */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
           <div className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-ink p-8 text-ivory sm:p-12 lg:p-14">
-            <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"/>
+
             <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl"><span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary"><Sparkles className="h-3.5 w-3.5"/> Let's make your next move count</span><h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">What would you like your business to do better online?</h2><p className="mt-4 text-sm leading-7 text-zinc-300">Tell us what is working, what is not and what you want to achieve. We will discuss the best next step with you.</p></div>
-              <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-primary-dark">Start a conversation <ArrowUpRight className="h-4 w-4"/></Link><Link href="/work" className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-600 px-7 py-3.5 text-sm font-bold text-ivory transition hover:border-primary">Explore our services</Link></div>
+              <div className="max-w-2xl"><span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary"><Sparkles className="h-3.5 w-3.5"/> LET’S IMPROVE YOUR ONLINE PRESENCE</span><h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Need a better website or more enquiries?</h2><p className="mt-4 text-sm leading-7 text-zinc-300">Tell us what your business needs. We’ll recommend a practical next step.</p></div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-primary-dark">Talk to us <ArrowUpRight className="h-4 w-4"/></Link><Link href="/work" className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-600 px-7 py-3.5 text-sm font-bold text-ivory transition hover:border-primary">Explore our services</Link></div>
             </div>
           </div>
         </section>
