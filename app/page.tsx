@@ -54,33 +54,35 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero: plain-language promise + visual proof of capability */}
-        <section className="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80 bg-editorial-grid">
-          <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+        <section className="hero-atmosphere relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80 bg-editorial-grid">
+          <div className="ambient-light ambient-light-one" aria-hidden="true" />
+          <div className="ambient-light ambient-light-two" aria-hidden="true" />
+          <div className="ambient-grid-glow" aria-hidden="true" />
           <div className="max-w-6xl mx-auto px-4 pt-14 pb-12 sm:px-6 sm:pt-20 lg:pt-24 lg:pb-16">
             <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-10">
               <div className="relative z-10 max-w-2xl">
                 <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink dark:text-primary">
                   <Globe2 className="h-3.5 w-3.5 text-primary" />
-                  Digital agency · Working worldwide
+                  Websites and marketing for growing businesses
                 </div>
                 <h1 className="reveal-up delay-100 mt-6 font-display text-[2.65rem] leading-[1.04] tracking-[-0.045em] font-extrabold sm:text-5xl lg:text-[3.8rem]">
-                  Get noticed. Win trust. <span className="text-primary-dark dark:text-primary">Grow your business.</span>
+                  Get found. Earn trust. <span className="text-primary-dark dark:text-primary">Win more customers.</span>
                 </h1>
                 <p className="reveal-up delay-200 mt-6 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-300 sm:text-lg sm:leading-8">
-                  We build websites and run digital marketing that help businesses reach more people, get better enquiries and turn more visitors into customers.
+                  We build clear, fast websites and help businesses reach the people who need what they offer. From the first click to the first enquiry, every detail has a job to do.
                 </p>
                 <div className="reveal-up delay-300 mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link href="/contact" className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black shadow-lg shadow-primary/20 transition duration-300 hover:-translate-y-1 hover:bg-primary-dark">
-                    Tell us about your business <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    Talk to us about your goals <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                   <Link href="/work" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white/80 px-7 py-4 text-sm font-bold text-ink transition duration-300 hover:-translate-y-1 hover:border-primary dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-ivory">
-                    See what we can do <ArrowRight className="h-4 w-4" />
+                    Explore our services <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
                 <div className="reveal-up delay-300 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Clear project plans</span>
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Built around your goals</span>
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> No pressure consultation</span>
+                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> A clear plan before we start</span>
+                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Focused on your business</span>
+                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> A straightforward first conversation</span>
                 </div>
               </div>
 
@@ -90,47 +92,47 @@ export default function HomePage() {
                 <div className="relative rounded-[1.7rem] border border-zinc-300/80 bg-white/90 p-3 shadow-2xl shadow-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-900/95 dark:shadow-black/30 sm:p-4">
                   <div className="flex items-center justify-between border-b border-zinc-200 px-2 pb-3 dark:border-zinc-700">
                     <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-400"/><span className="h-2 w-2 rounded-full bg-yellow-400"/><span className="h-2 w-2 rounded-full bg-green-500"/></div>
-                    <span className="font-mono text-[9px] tracking-widest text-zinc-400">YOUR BUSINESS, ONLINE</span>
+                    <span className="font-mono text-[11px] tracking-widest text-zinc-400">A BETTER ONLINE EXPERIENCE</span>
                     <Globe2 className="h-3.5 w-3.5 text-zinc-400"/>
                   </div>
                   <div className="grid grid-cols-[1fr_82px] gap-3 p-2 sm:grid-cols-[1fr_112px] sm:gap-4 sm:p-3">
                     <div className="relative min-h-[250px] overflow-hidden rounded-2xl bg-[#17241F] p-5 text-white sm:min-h-[300px] sm:p-7">
                       <div className="absolute -right-10 -top-12 h-48 w-48 rounded-full border-[26px] border-white/10"/>
                       <div className="relative flex h-full flex-col justify-between">
-                        <div className="font-mono text-[9px] uppercase tracking-[.22em] text-white/60">A better first impression</div>
+                        <div className="font-mono text-[11px] uppercase tracking-[.22em] text-white/60">YOUR BUSINESS, MADE CLEAR</div>
                         <div>
-                          <div className="max-w-[260px] text-2xl font-semibold leading-[1.08] tracking-tight sm:text-3xl">Make it easy to choose you.</div>
-                          <p className="mt-3 max-w-[230px] text-[10px] leading-5 text-white/65 sm:text-xs">A clear message. A focused offer. A simple next step.</p>
-                          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[10px] font-bold text-black">Explore services <ArrowUpRight className="h-3 w-3"/></span>
+                          <div className="max-w-[260px] text-2xl font-semibold leading-[1.08] tracking-tight sm:text-3xl">Show customers why they should choose you.</div>
+                          <p className="mt-3 max-w-[230px] text-[10px] leading-5 text-white/65 sm:text-xs">Clear information. Useful details. An easy next step.</p>
+                          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[10px] font-bold text-black">See how we can help <ArrowUpRight className="h-3 w-3"/></span>
                         </div>
-                        <div className="flex items-center justify-between border-t border-white/20 pt-3 text-[9px] text-white/50"><span>DESIGN · DEVELOPMENT</span><span>01 / 03</span></div>
+                        <div className="flex items-center justify-between border-t border-white/20 pt-3 text-[11px] text-white/50"><span>DESIGN · DEVELOPMENT</span><span>01 / 03</span></div>
                       </div>
                     </div>
                     <div className="flex flex-col gap-3">
                       <div className="flex-1 rounded-2xl border border-zinc-200 bg-[#F7F5EF] p-3 dark:border-zinc-700 dark:bg-zinc-800">
-                        <div className="flex items-center justify-between"><Search className="h-3.5 w-3.5 text-primary-dark"/><span className="text-[8px] text-zinc-400">SEARCH</span></div>
+                        <div className="flex items-center justify-between"><Search className="h-3.5 w-3.5 text-primary-dark"/><span className="text-[10px] text-zinc-400">SEARCH</span></div>
                         <div className="mt-8 space-y-2"><div className="h-1.5 w-full rounded bg-zinc-300"/><div className="h-1.5 w-4/5 rounded bg-zinc-300"/><div className="h-1.5 w-2/3 rounded bg-primary"/></div>
                         <div className="mt-5 rounded-lg bg-white p-2 dark:bg-zinc-700"><div className="h-1 w-3/4 rounded bg-zinc-300"/><div className="mt-2 h-1 w-1/2 rounded bg-zinc-200"/></div>
                       </div>
                       <div className="flex-1 rounded-2xl bg-primary p-3 text-black">
                         <TrendingUp className="h-4 w-4"/>
                         <div className="mt-8 text-xl font-extrabold">More leads.</div>
-                        <div className="mt-1 text-[9px] leading-4 text-black/70">A clearer path from first click to enquiry.</div>
+                        <div className="mt-1 text-[11px] leading-4 text-black/70">A clearer path from first click to enquiry.</div>
                         <div className="mt-4 flex h-8 items-end gap-1">{[28,42,35,58,48,78,92].map((h,i)=><span key={i} className="flex-1 rounded-t bg-black/65" style={{height:h+"%"}}/>)}</div>
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-t border-zinc-200 px-2 pt-3 dark:border-zinc-700">
-                    <span className="text-[9px] font-semibold tracking-wide text-zinc-500">WEB DESIGN · MARKETING · GROWTH</span>
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-zinc-700 dark:text-zinc-200"><span className="h-1.5 w-1.5 rounded-full bg-green-500"/> READY FOR BUSINESS</span>
+                    <span className="text-[11px] font-semibold tracking-wide text-zinc-500">WEBSITES · MARKETING · DESIGN</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"><span className="h-1.5 w-1.5 rounded-full bg-green-500"/> DESIGNED FOR CUSTOMERS</span>
                   </div>
                 </div>
                 <div className="float-card absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 sm:flex">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary-dark"><MousePointerClick className="h-4 w-4"/></span>
-                  <span><span className="block text-xs font-bold">Built for action</span><span className="block text-[10px] text-zinc-500">Not just a pretty page</span></span>
+                  <span><span className="block text-xs font-bold">Made to be useful</span><span className="block text-[10px] text-zinc-500">Clear, useful and easy to use</span></span>
                 </div>
                 <div className="float-card delay-500 absolute -right-2 top-10 hidden rounded-xl border border-zinc-200 bg-white px-3 py-2 shadow-lg dark:border-zinc-700 dark:bg-zinc-800 sm:block">
-                  <span className="flex items-center gap-2 text-[10px] font-semibold"><span className="h-2 w-2 rounded-full bg-green-500"/> Mobile-ready experience</span>
+                  <span className="flex items-center gap-2 text-[10px] font-semibold"><span className="h-2 w-2 rounded-full bg-green-500"/> Works on mobile</span>
                 </div>
               </div>
             </div>
@@ -149,8 +151,8 @@ export default function HomePage() {
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div className="reveal-up">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">Sound familiar?</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Good businesses can still get overlooked online.</h2>
-            <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400">If your online presence is not bringing in the right customers, it may be time to fix the experience and the way people find you.</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Good businesses deserve to be easy to find.</h2>
+            <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400">A website should do more than sit online. It should explain what you offer, answer key questions and make the next step obvious.</p>
             <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-ink underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-dark dark:text-ivory">Let's talk about your goals <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
           <div className="grid gap-3">
@@ -163,8 +165,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl reveal-up">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How we help</span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Everything working together, with one clear goal.</h2>
-              <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Your website, marketing and design should support each other — and make it easier for customers to choose your business.</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">One connected online presence. One clear goal.</h2>
+              <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Your website, marketing and visuals should tell the same story and help customers feel confident taking the next step.</p>
             </div>
             <div className="mt-9 grid gap-4 md:grid-cols-3">
               {outcomes.map(({icon:Icon,title,copy},i)=><article key={title} className="reveal-up group rounded-3xl border border-zinc-200 bg-ivory p-6 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-zinc-900/5 dark:border-zinc-800 dark:bg-ink" style={{animationDelay:(i*100)+"ms"}}><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-dark transition duration-300 group-hover:rotate-[-5deg] group-hover:bg-primary group-hover:text-black dark:text-primary"><Icon className="h-5 w-5"/></span><h3 className="mt-5 font-display text-xl font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{copy}</p></article>)}
@@ -176,8 +178,8 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="max-w-2xl reveal-up">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">What we do</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">The services your business needs to grow.</h2>
-            <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Choose one service or bring us the bigger challenge. We will help you work out what makes sense.</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Practical digital services for your next stage of growth.</h2>
+            <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Start with the problem you need to solve. We will help you choose the right service and a sensible plan.</p>
           </div>
           <div className="mt-9 grid gap-5 lg:grid-cols-3">
             {AGENCY_SERVICES.map((svc,idx)=>{
@@ -185,7 +187,7 @@ export default function HomePage() {
               return <article key={svc.id} className={`reveal-up group flex flex-col rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${svc.badge ? "border-primary bg-ink text-ivory shadow-lg shadow-primary/10" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70"}`}>
                 <div className="flex items-center justify-between"><span className={`inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider ${svc.badge?"text-primary":"text-zinc-500 dark:text-zinc-400"}`}><Icon className="h-4 w-4 text-primary"/>{idx===0?"Websites":idx===1?"Marketing":"Design"}</span>{svc.badge&&<span className="rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-black">Popular</span>}</div>
                 <h3 className="mt-5 font-display text-xl font-extrabold leading-snug">{idx===0?"Websites & web applications":idx===1?"Digital marketing & SEO":"Design & user experience"}</h3>
-                <p className={`mt-3 text-sm leading-6 ${svc.badge?"text-zinc-300":"text-zinc-600 dark:text-zinc-300"}`}>{idx===0?"Fast, easy-to-use websites that explain what you offer and make it simple for customers to get in touch.":idx===1?"Reach more of the right people through search, useful content and well-managed advertising.":"Give your business a clear, professional look across your website, products and marketing."}</p>
+                <p className={`mt-3 text-sm leading-6 ${svc.badge?"text-zinc-300":"text-zinc-600 dark:text-zinc-300"}`}>{idx===0?"Websites that explain your offer clearly, work smoothly on phones and make it easy for customers to contact you.":idx===1?"Help the right people discover your business through search, useful content and carefully planned campaigns.":"Create a consistent, professional experience across your website and marketing materials."}</p>
                 <ul className="mt-5 space-y-2.5">{svc.features.slice(0,4).map(feature=><li key={feature} className={`flex gap-2.5 text-xs leading-5 ${svc.badge?"text-zinc-200":"text-zinc-600 dark:text-zinc-300"}`}><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"/>{feature}</li>)}</ul>
                 <div className="mt-auto pt-7"><Link href={`/contact?service=${encodeURIComponent(svc.name)}`} className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-300 ${svc.badge?"bg-primary text-black hover:bg-primary-dark":"bg-ink text-white hover:bg-zinc-700 dark:bg-ivory dark:text-ink dark:hover:bg-white"}`}>Discuss this service <ArrowUpRight className="h-4 w-4"/></Link></div>
               </article>;
@@ -214,7 +216,7 @@ export default function HomePage() {
         {/* Simple, reassuring process */}
         <section className="border-y border-zinc-200/80 py-16 dark:border-zinc-800/80 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl"><span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How it works</span><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">A clear process from first call to launch.</h2><p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">You will know what happens next, what we need from you and what we are working towards.</p></div>
+            <div className="max-w-2xl"><span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">How it works</span><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Know what happens next, at every stage.</h2><p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">We agree on the goal, explain the work and keep you informed from start to finish.</p></div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {AGENCY_PROCESS.map((item,i)=><article key={item.step} className="reveal-up rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/60"><div className="flex items-center justify-between"><span className="font-display text-3xl font-black text-primary">{item.step}</span><span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{item.week}</span></div><h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{item.detail}</p></article>)}
             </div>
@@ -231,7 +233,7 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-ink p-8 text-ivory sm:p-12 lg:p-14">
             <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"/>
             <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl"><span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary"><Sparkles className="h-3.5 w-3.5"/> Let's make your next move count</span><h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Tell us what you want to improve. We will help you plan the next step.</h2><p className="mt-4 text-sm leading-7 text-zinc-300">Share your goals, your current website or the challenge you are facing. We will review it and get back to you with practical next steps.</p></div>
+              <div className="max-w-2xl"><span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary"><Sparkles className="h-3.5 w-3.5"/> Let's make your next move count</span><h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">What would you like your business to do better online?</h2><p className="mt-4 text-sm leading-7 text-zinc-300">Tell us what is working, what is not and what you want to achieve. We will discuss the best next step with you.</p></div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-primary-dark">Start a conversation <ArrowUpRight className="h-4 w-4"/></Link><Link href="/work" className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-600 px-7 py-3.5 text-sm font-bold text-ivory transition hover:border-primary">View our work</Link></div>
             </div>
           </div>
