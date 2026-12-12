@@ -74,14 +74,21 @@ export default function HomePage() {
                 <div className="brand-hero-aside-foot"><span>GOOD WORK STARTS WITH A GOOD QUESTION.</span><span className="brand-hero-pulse" /></div>
               </div>
             </div>
-            <div className="brand-stack-marquee" aria-label="Technology used to build this website">
-              <div className="brand-stack-heading"><span>THE STACK BEHIND THIS SITE</span><span>OUR CURRENT BUILD STACK</span></div>
+            <div className="brand-stack-marquee" aria-label="Tools and platforms we work with">
+              <div className="brand-stack-heading"><span>TOOLS & PLATFORMS</span><span>FROM BUILD TO GROWTH</span></div>
               <div className="brand-stack-window">
                 <div className="brand-stack-track">
                   {[0,1].map((copy) => <div className="brand-stack-group" key={copy} aria-hidden={copy===1}>
-                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/nextdotjs/171717" alt="" /><b>Next.js</b></span>
-                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/vercel/171717" alt="" /><b>Vercel</b></span>
-                    <span className="brand-stack-item"><img src="https://cdn.simpleicons.org/github/171717" alt="" /><b>GitHub</b></span>
+                    {[
+                      ["nextdotjs","Next.js"],["vercel","Vercel"],["github","GitHub"],
+                      ["hubspot","HubSpot"],["semrush","Semrush"],["google","Search Console"],
+                      ["googleanalytics","Google Analytics"],["figma","Figma"],["adobe","Adobe"],
+                      ["wix","Wix"],["webflow","Webflow"],["googlegemini","Gemini"],
+                      ["anthropic","Claude"],["meta","Meta Ads"],["googleads","Google Ads"],
+                      ["canva","Canva"],["wordpress","WordPress"],["shopify","Shopify"],
+                      ["framer","Framer"],["mailchimp","Mailchimp"],["zapier","Zapier"],
+                      ["make","Make"],["openai","OpenAI"]
+                    ].map(([slug,label]) => <span className="brand-stack-item" key={slug}><img src={`https://cdn.simpleicons.org/${slug}/171717`} alt="" loading="lazy" /><b>{label}</b></span>)}
                   </div>)}
                 </div>
               </div>
