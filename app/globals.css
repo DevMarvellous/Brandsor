@@ -82,3 +82,64 @@ html.dark .bg-editorial-grid {
 @media print {
   header, nav, footer, .no-print { display: none !important; }
 }
+
+
+/* Brandsor motion system: restrained, low-distraction ambient movement. */
+.hero-atmosphere {
+  isolation: isolate;
+  background-color: #faf9f6;
+}
+html.dark .hero-atmosphere {
+  background-color: #0b0b0f;
+}
+.ambient-light {
+  position: absolute;
+  z-index: -1;
+  width: clamp(18rem, 38vw, 38rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(76px);
+  opacity: .19;
+  pointer-events: none;
+  will-change: transform;
+}
+.ambient-light-one {
+  top: -18%;
+  right: -7%;
+  background: radial-gradient(circle, rgba(242,169,0,.72) 0%, rgba(242,169,0,.18) 42%, transparent 72%);
+  animation: ambient-drift-one 22s ease-in-out infinite alternate;
+}
+.ambient-light-two {
+  bottom: -30%;
+  left: 12%;
+  width: clamp(16rem, 30vw, 30rem);
+  background: radial-gradient(circle, rgba(84,105,130,.34) 0%, rgba(84,105,130,.10) 44%, transparent 72%);
+  animation: ambient-drift-two 28s ease-in-out infinite alternate;
+}
+.ambient-grid-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .52;
+  background: linear-gradient(115deg, transparent 15%, rgba(242,169,0,.055) 48%, transparent 72%);
+  background-size: 220% 100%;
+  animation: grid-glow-pass 24s ease-in-out infinite;
+}
+@keyframes ambient-drift-one {
+  from { transform: translate3d(0, 0, 0) scale(.94); }
+  to { transform: translate3d(-8%, 10%, 0) scale(1.08); }
+}
+@keyframes ambient-drift-two {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(12%, -9%, 0) scale(1.12); }
+}
+@keyframes grid-glow-pass {
+  0%, 100% { background-position: 100% 50%; opacity: .25; }
+  50% { background-position: 0% 50%; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light-one, .ambient-light-two, .ambient-grid-glow {
+    animation: none !important;
+  }
+}
