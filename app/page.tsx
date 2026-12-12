@@ -56,7 +56,7 @@ export default function HomePage() {
         <section className="hero-atmosphere relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-signal-wash" aria-hidden="true" />
-          <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
             <div className="hero-copy max-w-5xl">
               <h1 className="hero-title font-display text-[clamp(2.8rem,6.5vw,5.6rem)] font-extrabold leading-[.98] tracking-[-.045em] text-ink dark:text-ivory">
                 Make your business easier to find and choose.
@@ -65,16 +65,16 @@ export default function HomePage() {
                 We build business websites and create digital marketing that help the right people find you, understand what you offer and get in touch.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-colors duration-200 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Link href="/contact" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-colors duration-200 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                   Discuss your project <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <Link href="/work" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-zinc-300 px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-white/70 dark:border-zinc-700 dark:text-ivory dark:hover:bg-zinc-900">
+                <Link href="/work" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-zinc-300 px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-white/70 dark:border-zinc-700 dark:text-ivory dark:hover:bg-zinc-900">
                   See what we do <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
 
-            <div className="hero-journey mt-16 sm:mt-20" aria-label="How customers move from discovering your business to contacting you">
+            <div className="hero-journey mt-16 sm:mt-20" role="group" aria-label="How customers move from discovering your business to contacting you">
               <div className="hero-journey-track" aria-hidden="true" />
               <div className="hero-journey-stages">
                 <div className="hero-journey-stage">
