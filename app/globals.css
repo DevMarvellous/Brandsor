@@ -795,7 +795,7 @@ html.dark .brand-hero-light { opacity:.58; background:radial-gradient(ellipse 34
 html.dark .brand-hero-meta { color:#a1a1aa; border-color:rgba(255,255,255,.16); }
 .brand-hero-meta-right { display:inline-flex; align-items:center; gap:.6rem; }
 .brand-hero-meta-right i,.brand-hero-pulse { width:7px; height:7px; display:inline-block; border-radius:50%; background:#c58b00; box-shadow:0 0 0 4px rgba(197,139,0,.13); }
-.brand-hero-main { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,.62fr); gap:clamp(2.5rem,7vw,7rem); align-items:end; padding:clamp(3.6rem,8vw,7.2rem) 0 clamp(3.2rem,6vw,5.5rem); }
+.brand-hero-main { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,.62fr); gap:clamp(2.5rem,7vw,7rem); align-items:end; padding:clamp(2.2rem,4.5vw,4.4rem) 0 clamp(2.6rem,5vw,4.5rem); }
 .brand-hero-copy { min-width:0; }
 .brand-hero-title { max-width:10ch; margin:0; font-family:var(--font-jakarta),sans-serif; font-size:clamp(4rem,9.6vw,9.4rem); line-height:.86; letter-spacing:-.095em; font-weight:800; text-wrap:balance; }
 .brand-hero-title-line { display:inline-block; white-space:nowrap; }
@@ -894,3 +894,18 @@ main .font-mono.text-xs { font-size:12px; font-weight:750; letter-spacing:.09em;
 
 @media(max-width:760px) { .brand-stack-marquee { margin-inline:-1.25rem; } .brand-stack-heading { padding-inline:1.25rem; font-size:8px; } .brand-stack-group { gap:2.7rem; } }
 @media(prefers-reduced-motion:reduce) { .brand-stack-track { animation:none!important; } }
+
+/* Branded motion: slow contour waves and fine connection paths. */
+.brand-hero-waves { position:absolute; z-index:1; inset:0; width:100%; height:100%; pointer-events:none; opacity:.48; overflow:visible; }
+.brand-hero-waves path { fill:none; stroke:#c58b00; stroke-width:1.15; stroke-linecap:round; stroke-dasharray:8 15; opacity:.46; animation:brand-wave-drift 24s linear infinite; }
+.brand-hero-waves path:nth-child(2) { opacity:.3; animation-duration:31s; animation-direction:reverse; }
+.brand-hero-waves path:nth-child(3) { opacity:.2; animation-duration:38s; }
+.brand-hero-waves path:nth-child(4),.brand-hero-waves path:nth-child(5) { stroke-width:.8; opacity:.22; stroke-dasharray:3 18; animation-duration:34s; }
+html.dark .brand-hero-waves { opacity:.6; }
+.brand-stack-item img { width:25px; height:25px; opacity:1; filter:none!important; }
+.brand-stack-group { gap:clamp(2rem,4.2vw,4.2rem); }
+.brand-stack-item { gap:.65rem; }
+.brand-stack-item b { font-size:13px; }
+@keyframes brand-wave-drift { to { stroke-dashoffset:-460; } }
+@media(max-width:760px) { .brand-hero-waves { opacity:.32; } .brand-hero-main { padding:2.6rem 0 2.7rem; } }
+@media(prefers-reduced-motion:reduce) { .brand-hero-waves path { animation:none!important; } }
