@@ -878,3 +878,23 @@ html.dark .brand-marquee-group { color:#a1a1aa; }
   .reveal-up { animation:section-arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 42%; }
   @keyframes section-arrive { from { opacity:.2; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
 }
+
+
+/* Supporting typography: improve legibility without enlarging display headings. */
+.brand-hero-aside-top { font-size:11px; font-weight:750; letter-spacing:.11em; }
+.brand-hero-step-no { font-size:12px; font-weight:700; }
+.brand-hero-step small { font-size:13px; line-height:1.55; font-weight:550; color:#65615a; }
+html.dark .brand-hero-step small { color:#c4c4cc; }
+.brand-hero-aside-foot { font-size:10px; font-weight:700; letter-spacing:.09em; }
+.brand-marquee-group { font-size:11px; font-weight:750; }
+/* Body/supporting copy only — display headings and primary CTA sizing stay unchanged. */
+main p.text-sm, main li.text-xs { font-size:15px; line-height:1.7; font-weight:500; }
+main p.text-sm.text-zinc-600, main p.text-sm.text-zinc-400, main p.text-sm.text-zinc-300 { font-weight:550; }
+main .font-mono.text-xs { font-size:12px; font-weight:750; letter-spacing:.09em; }
+main .text-\\[11px\\] { font-size:12px; }
+main .text-\\[10px\\] { font-size:11px; }
+@media(max-width:640px) {
+  main p.text-sm, main li.text-xs { font-size:14.5px; line-height:1.68; }
+  .brand-hero-step small { font-size:13px; }
+  .brand-hero-aside-foot { font-size:9px; }
+}
