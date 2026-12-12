@@ -4,8 +4,8 @@ import BrandsorLogo from "./BrandsorLogo";
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#08080B]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+    <footer className="site-footer w-full border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#08080B]">
+      <div className="footer-inner mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
             <Link href="/" className="inline-flex items-center" aria-label="Brandsor home">
