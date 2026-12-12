@@ -111,7 +111,7 @@ export default function AuditClient() {
   return (
     <div className="space-y-8">
       {/* Progress Banner */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-xs">
+      <div className="audit-progress rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">
@@ -155,7 +155,7 @@ export default function AuditClient() {
           return (
             <div
               key={item.id}
-              className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6"
+              className="audit-question rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full bg-primary/15 text-primary-dark dark:text-primary px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider">
@@ -183,7 +183,8 @@ export default function AuditClient() {
                       onClick={() =>
                         setAnswers((prev) => ({ ...prev, [item.id]: opt.score }))
                       }
-                      className={`rounded-2xl py-2.5 px-3 font-mono text-xs sm:text-sm font-bold border transition-all ${
+                      aria-pressed={selected}
+                      className={`audit-answer rounded-2xl py-2.5 px-3 font-mono text-xs sm:text-sm font-bold border transition-all ${
                         selected
                           ? "bg-ink dark:bg-primary text-ivory dark:text-ink border-ink dark:border-primary shadow-sm"
                           : "border-zinc-300 dark:border-zinc-700 bg-ivory dark:bg-ink/50 text-zinc-700 dark:text-zinc-300 hover:border-primary"
@@ -200,7 +201,7 @@ export default function AuditClient() {
       </div>
 
       {/* Results Breakdown Panel */}
-      <section className="rounded-3xl border-2 border-primary bg-white dark:bg-zinc-900/80 p-6 sm:p-8 shadow-lg space-y-6">
+      <section className="audit-results rounded-3xl border-2 border-primary bg-white dark:bg-zinc-900/80 p-6 sm:p-8 shadow-lg space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6">
           <div>
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-500">
