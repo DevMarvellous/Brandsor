@@ -20,7 +20,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="w-full sticky top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-ivory/90 dark:bg-ink/90 backdrop-blur-md">
+      <header className="site-header w-full sticky top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-ivory/90 dark:bg-ink/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <Link href="/" className="shrink-0 transition-transform duration-200 hover:scale-[1.02]" onClick={() => setIsMobileMenuOpen(false)} aria-label="Brandsor home">
             <BrandsorLogo size={42} />
@@ -28,7 +28,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const active = item.href !== "/#services" && (pathname === item.href || pathname?.startsWith(`${item.href}/`));
-              return <Link key={item.href} href={item.href} className={`text-sm font-semibold transition-colors ${active ? "text-primary-dark dark:text-primary" : "text-zinc-700 dark:text-zinc-300 hover:text-ink dark:hover:text-white"}`}>{item.label}</Link>;
+              return <Link key={item.href} href={item.href} className={`site-nav-link text-sm font-semibold transition-colors ${active ? "is-active text-primary-dark dark:text-primary" : "text-zinc-700 dark:text-zinc-300 hover:text-ink dark:hover:text-white"}`}>{item.label}</Link>;
             })}
           </nav>
           <div className="hidden md:flex items-center gap-3 shrink-0">
