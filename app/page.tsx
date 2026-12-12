@@ -55,7 +55,6 @@ export default function HomePage() {
           <div className="brand-hero-grid" aria-hidden="true" />
           <div className="brand-hero-light" aria-hidden="true" />
           <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24 lg:px-10 lg:pt-28">
-            <div className="brand-hero-meta reveal-up"><span>INDEPENDENT DIGITAL PARTNER</span><span className="brand-hero-meta-right"><i /> WORKING ACROSS BORDERS</span></div>
             <div className="brand-hero-main">
               <div className="brand-hero-copy">
                 <h1 className="brand-hero-title">Make your next<br /><span className="brand-hero-title-line"><em>move</em> count<span className="brand-hero-period">.</span></span></h1>
