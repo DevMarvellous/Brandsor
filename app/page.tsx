@@ -6,13 +6,10 @@ import {
   Gauge,
   Compass,
   Sparkles,
-  MousePointerClick,
   Search,
-  Smartphone,
   TrendingUp,
   Code2,
   Palette,
-  Megaphone,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
