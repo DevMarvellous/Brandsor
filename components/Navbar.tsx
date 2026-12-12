@@ -8,7 +8,6 @@ import ThemeToggle from "./ThemeToggle";
 import BrandsorLogo from "./BrandsorLogo";
 
 const NAV_LINKS = [
-  { href: "/#services", label: "Services" },
   { href: "/work", label: "Services" },
   { href: "/audit", label: "Free Audit" },
   { href: "/estimate", label: "Scope Planner" },
