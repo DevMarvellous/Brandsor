@@ -117,7 +117,7 @@ export default function HomePage() {
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Practical digital services for your next stage of growth.</h2>
             <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">Start with the problem you need to solve. We will help you choose the right service and a sensible plan.</p>
           </div>
-          <div className="mt-9 grid gap-5 lg:grid-cols-3">
+          <div className="home-service-track mt-9 grid gap-5 lg:grid-cols-3">
             {AGENCY_SERVICES.map((svc,idx)=>{
               const Icon = idx===0 ? Code2 : idx===1 ? TrendingUp : Palette;
               return <article key={svc.id} className={`home-service-card reveal-up group flex flex-col rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${svc.badge ? "border-primary bg-ink text-ivory shadow-lg shadow-primary/10" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70"}`}>
