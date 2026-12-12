@@ -54,7 +54,7 @@ export default function Navbar() {
             })}
             <div className="pt-4 mt-2 border-t border-zinc-200 dark:border-zinc-800">
               <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-black px-5 py-3.5 text-sm font-bold">
-                Book Discovery Call <ArrowUpRight className="w-4 h-4" />
+                Start a Project <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
