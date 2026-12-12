@@ -6,7 +6,6 @@ import {
   Gauge,
   Compass,
   Sparkles,
-  Globe2,
   MousePointerClick,
   Search,
   Smartphone,
@@ -53,96 +52,47 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero: plain-language promise + visual proof of capability */}
-        <section className="hero-atmosphere relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80 bg-editorial-grid">
-          <div className="ambient-light ambient-light-one" aria-hidden="true" />
-          <div className="ambient-light ambient-light-two" aria-hidden="true" />
-          <div className="ambient-grid-glow" aria-hidden="true" />
-          <div className="max-w-6xl mx-auto px-4 pt-14 pb-12 sm:px-6 sm:pt-20 lg:pt-24 lg:pb-16">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-10">
-              <div className="relative z-10 max-w-2xl">
-                <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink dark:text-primary">
-                  <Globe2 className="h-3.5 w-3.5 text-primary" />
-                  Websites and marketing for growing businesses
-                </div>
-                <h1 className="reveal-up delay-100 mt-6 font-display text-[2.65rem] leading-[1.04] tracking-[-0.045em] font-extrabold sm:text-5xl lg:text-[3.8rem]">
-                  Get found. Earn trust. <span className="text-primary-dark dark:text-primary">Win more customers.</span>
-                </h1>
-                <p className="reveal-up delay-200 mt-6 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-300 sm:text-lg sm:leading-8">
-                  We build clear, fast websites and help businesses reach the people who need what they offer. From the first click to the first enquiry, every detail has a job to do.
-                </p>
-                <div className="reveal-up delay-300 mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/contact" className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black shadow-lg shadow-primary/20 transition duration-300 hover:-translate-y-1 hover:bg-primary-dark">
-                    Talk to us about your goals <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                  <Link href="/work" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white/80 px-7 py-4 text-sm font-bold text-ink transition duration-300 hover:-translate-y-1 hover:border-primary dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-ivory">
-                    Explore our services <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-                <div className="reveal-up delay-300 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> A clear plan before we start</span>
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Focused on your business</span>
-                  <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> A straightforward first conversation</span>
-                </div>
-              </div>
-
-              {/* Custom interface composition; no new stock assets or logo changes */}
-              <div className="hero-showcase relative mx-auto w-full max-w-[540px] lg:ml-auto">
-                <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-zinc-400/10 blur-2xl" />
-                <div className="relative rounded-[1.7rem] border border-zinc-300/80 bg-white/90 p-3 shadow-2xl shadow-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-900/95 dark:shadow-black/30 sm:p-4">
-                  <div className="flex items-center justify-between border-b border-zinc-200 px-2 pb-3 dark:border-zinc-700">
-                    <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-400"/><span className="h-2 w-2 rounded-full bg-yellow-400"/><span className="h-2 w-2 rounded-full bg-green-500"/></div>
-                    <span className="font-mono text-[11px] tracking-widest text-zinc-400">A BETTER ONLINE EXPERIENCE</span>
-                    <Globe2 className="h-3.5 w-3.5 text-zinc-400"/>
-                  </div>
-                  <div className="grid grid-cols-[1fr_82px] gap-3 p-2 sm:grid-cols-[1fr_112px] sm:gap-4 sm:p-3">
-                    <div className="relative min-h-[250px] overflow-hidden rounded-2xl bg-[#17241F] p-5 text-white sm:min-h-[300px] sm:p-7">
-                      <div className="absolute -right-10 -top-12 h-48 w-48 rounded-full border-[26px] border-white/10"/>
-                      <div className="relative flex h-full flex-col justify-between">
-                        <div className="font-mono text-[11px] uppercase tracking-[.22em] text-white/60">YOUR BUSINESS, MADE CLEAR</div>
-                        <div>
-                          <div className="max-w-[260px] text-2xl font-semibold leading-[1.08] tracking-tight sm:text-3xl">Show customers why they should choose you.</div>
-                          <p className="mt-3 max-w-[230px] text-[10px] leading-5 text-white/65 sm:text-xs">Clear information. Useful details. An easy next step.</p>
-                          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[10px] font-bold text-black">See how we can help <ArrowUpRight className="h-3 w-3"/></span>
-                        </div>
-                        <div className="flex items-center justify-between border-t border-white/20 pt-3 text-[11px] text-white/50"><span>DESIGN · DEVELOPMENT</span><span>01 / 03</span></div>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-3">
-                      <div className="flex-1 rounded-2xl border border-zinc-200 bg-[#F7F5EF] p-3 dark:border-zinc-700 dark:bg-zinc-800">
-                        <div className="flex items-center justify-between"><Search className="h-3.5 w-3.5 text-primary-dark"/><span className="text-[10px] text-zinc-400">SEARCH</span></div>
-                        <div className="mt-8 space-y-2"><div className="h-1.5 w-full rounded bg-zinc-300"/><div className="h-1.5 w-4/5 rounded bg-zinc-300"/><div className="h-1.5 w-2/3 rounded bg-primary"/></div>
-                        <div className="mt-5 rounded-lg bg-white p-2 dark:bg-zinc-700"><div className="h-1 w-3/4 rounded bg-zinc-300"/><div className="mt-2 h-1 w-1/2 rounded bg-zinc-200"/></div>
-                      </div>
-                      <div className="flex-1 rounded-2xl bg-primary p-3 text-black">
-                        <TrendingUp className="h-4 w-4"/>
-                        <div className="mt-8 text-xl font-extrabold">More leads.</div>
-                        <div className="mt-1 text-[11px] leading-4 text-black/70">A clearer path from first click to enquiry.</div>
-                        <div className="mt-4 flex h-8 items-end gap-1">{[28,42,35,58,48,78,92].map((h,i)=><span key={i} className="flex-1 rounded-t bg-black/65" style={{height:h+"%"}}/>)}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between border-t border-zinc-200 px-2 pt-3 dark:border-zinc-700">
-                    <span className="text-[11px] font-semibold tracking-wide text-zinc-500">WEBSITES · MARKETING · DESIGN</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-200"><span className="h-1.5 w-1.5 rounded-full bg-green-500"/> DESIGNED FOR CUSTOMERS</span>
-                  </div>
-                </div>
-                <div className="float-card absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 sm:flex">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary-dark"><MousePointerClick className="h-4 w-4"/></span>
-                  <span><span className="block text-xs font-bold">Made to be useful</span><span className="block text-[10px] text-zinc-500">Clear, useful and easy to use</span></span>
-                </div>
-                <div className="float-card delay-500 absolute -right-2 top-10 hidden rounded-xl border border-zinc-200 bg-white px-3 py-2 shadow-lg dark:border-zinc-700 dark:bg-zinc-800 sm:block">
-                  <span className="flex items-center gap-2 text-[10px] font-semibold"><span className="h-2 w-2 rounded-full bg-green-500"/> Works on mobile</span>
-                </div>
+        {/* Hero: a clear offer and one visual explanation of the customer journey */}
+        <section className="hero-atmosphere relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-signal-wash" aria-hidden="true" />
+          <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
+            <div className="hero-copy max-w-5xl">
+              <h1 className="hero-title font-display text-[clamp(2.8rem,6.5vw,5.6rem)] font-extrabold leading-[.98] tracking-[-.045em] text-ink dark:text-ivory">
+                Make your business easier to find and choose.
+              </h1>
+              <p className="mt-7 max-w-[58ch] text-base leading-7 text-zinc-600 dark:text-zinc-300 sm:text-lg sm:leading-8">
+                We build business websites and create digital marketing that help the right people find you, understand what you offer and get in touch.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-colors duration-200 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                  Discuss your project <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link href="/work" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-zinc-300 px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-white/70 dark:border-zinc-700 dark:text-ivory dark:hover:bg-zinc-900">
+                  See what we do <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
-            <div className="mt-16 grid grid-cols-2 gap-3 border-t border-zinc-200 pt-7 dark:border-zinc-800 sm:grid-cols-4 sm:gap-5">
-              {[
-                { icon: Smartphone, label: "Works on every screen", note: "Mobile-first builds" },
-                { icon: Search, label: "Easier to find", note: "Search-ready foundations" },
-                { icon: MousePointerClick, label: "Clear next steps", note: "Built to convert" },
-                { icon: Megaphone, label: "Reach the right people", note: "Practical marketing" },
-              ].map(({icon: Icon,label,note}) => <div key={label} className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary-dark dark:text-primary"><Icon className="h-4 w-4"/></span><span><span className="block text-xs font-bold sm:text-sm">{label}</span><span className="mt-1 block text-[10px] text-zinc-500 sm:text-xs">{note}</span></span></div>)}
+
+            <div className="hero-journey mt-16 sm:mt-20" aria-label="How customers move from discovering your business to contacting you">
+              <div className="hero-journey-track" aria-hidden="true" />
+              <div className="hero-journey-stages">
+                <div className="hero-journey-stage">
+                  <span className="hero-journey-dot" aria-hidden="true" />
+                  <span className="hero-journey-title">Find you</span>
+                  <span className="hero-journey-detail">Search and marketing</span>
+                </div>
+                <div className="hero-journey-stage">
+                  <span className="hero-journey-dot" aria-hidden="true" />
+                  <span className="hero-journey-title">Understand you</span>
+                  <span className="hero-journey-detail">Website and content</span>
+                </div>
+                <div className="hero-journey-stage">
+                  <span className="hero-journey-dot" aria-hidden="true" />
+                  <span className="hero-journey-title">Contact you</span>
+                  <span className="hero-journey-detail">Clear next steps</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
