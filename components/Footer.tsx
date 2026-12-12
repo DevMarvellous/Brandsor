@@ -22,7 +22,7 @@ export default function Footer() {
             <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Explore</h3>
             <ul className="space-y-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
               <li><Link href="/#services" className="transition-colors hover:text-primary">Our services</Link></li>
-              <li><Link href="/work" className="transition-colors hover:text-primary">Our work</Link></li>
+              <li><Link href="/work" className="transition-colors hover:text-primary">What we do</Link></li>
               <li><Link href="/contact" className="transition-colors hover:text-primary">Start a project</Link></li>
             </ul>
           </div>
