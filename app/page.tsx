@@ -53,13 +53,13 @@ export default function HomePage() {
         <section className="brand-hero relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="brand-hero-grain" aria-hidden="true" />
           
-          <div className="brand-hero-light" aria-hidden="true" />
-          <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24 lg:px-10 lg:pt-28">
+          <div className="brand-hero-light" aria-hidden="true" /><svg className="brand-hero-waves" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 430 C180 300 270 560 520 420 S850 260 1080 390 S1320 500 1520 300" /><path d="M-80 470 C180 340 300 590 540 460 S860 300 1100 430 S1320 540 1520 340" /><path d="M-80 510 C190 390 310 620 560 500 S890 340 1120 470 S1340 580 1520 380" /><path d="M180 0 C300 120 210 210 360 300 S620 420 760 620" /><path d="M1320 -40 C1190 100 1280 220 1140 310 S900 440 820 650" /></svg>
+          <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-7 sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
             <div className="brand-hero-main">
               <div className="brand-hero-copy">
-                <h1 className="brand-hero-title">Make your next<br /><span className="brand-hero-title-line"><em>move</em> count<span className="brand-hero-period">.</span></span></h1>
+                <h1 className="brand-hero-title">Websites &<br /><span className="brand-hero-title-line"><em>marketing</em><span className="brand-hero-period">.</span></span></h1>
                 <div className="brand-hero-bottom reveal-up">
-                  <p>We build the digital foundations behind better business: thoughtful websites, clearer positioning and marketing that helps the right people find you.</p>
+                  <p>We build websites, improve search visibility and create digital marketing that helps businesses attract the right customers.</p>
                   <div className="brand-hero-actions">
                     <Link href="/contact" className="brand-hero-primary">Start a conversation <ArrowUpRight className="h-4 w-4" /></Link>
                     <Link href="/work" className="brand-hero-secondary">Explore what we do <ArrowRight className="h-4 w-4" /></Link>
@@ -80,15 +80,15 @@ export default function HomePage() {
                 <div className="brand-stack-track">
                   {[0,1].map((copy) => <div className="brand-stack-group" key={copy} aria-hidden={copy===1}>
                     {[
-                      ["nextdotjs","Next.js"],["vercel","Vercel"],["github","GitHub"],
-                      ["hubspot","HubSpot"],["semrush","Semrush"],["google","Search Console"],
-                      ["googleanalytics","Google Analytics"],["figma","Figma"],["adobe","Adobe"],
-                      ["wix","Wix"],["webflow","Webflow"],["googlegemini","Gemini"],
-                      ["anthropic","Claude"],["meta","Meta Ads"],["googleads","Google Ads"],
-                      ["canva","Canva"],["wordpress","WordPress"],["shopify","Shopify"],
-                      ["framer","Framer"],["mailchimp","Mailchimp"],["zapier","Zapier"],
-                      ["make","Make"],["openai","OpenAI"]
-                    ].map(([slug,label]) => <span className="brand-stack-item" key={slug}><img src={`https://cdn.simpleicons.org/${slug}/171717`} alt="" loading="lazy" /><b>{label}</b></span>)}
+                      ["googleanalytics","Google Analytics"],["google","Google Search Console"],["hubspot","HubSpot"],
+                      ["meta","Meta Ads"],["googleads","Google Ads"],["semrush","Semrush"],
+                      ["figma","Figma"],["canva","Canva"],["wordpress","WordPress"],
+                      ["shopify","Shopify"],["webflow","Webflow"],["wix","Wix"],
+                      ["cloudflare","Cloudflare"],["hostinger","Hostinger"],["zoho","Zoho Mail"],
+                      ["n8n","n8n"],["zapier","Zapier"],["make","Make"],
+                      ["googlegemini","Gemini"],["anthropic","Claude"],["adobe","Adobe"],
+                      ["framer","Framer"],["mailchimp","Mailchimp"],["github","GitHub"],
+                      ["vercel","Vercel"].map(([slug,label]) => <span className="brand-stack-item" key={slug}><img src={`https://cdn.simpleicons.org/${slug}`} alt="" loading="lazy" decoding="async" /><b>{label}</b></span>)}
                   </div>)}
                 </div>
               </div>
