@@ -116,6 +116,7 @@ export default function EstimatePage() {
                       key={opt.id}
                       type="button"
                       onClick={() => setBaseId(opt.id)}
+                      aria-pressed={selected}
                       className={`scope-option text-left rounded-2xl p-5 border transition-all ${
                         selected
                           ? "border-2 border-primary bg-ink text-ivory shadow-md"
@@ -158,6 +159,7 @@ export default function EstimatePage() {
                       key={addon.id}
                       type="button"
                       onClick={() => toggleAddon(addon.id)}
+                      aria-pressed={checked}
                       className={`scope-addon w-full text-left rounded-2xl p-4 border flex items-center justify-between gap-4 transition-all ${
                         checked
                           ? "border-primary bg-primary/10 dark:bg-primary/15"
@@ -197,6 +199,7 @@ export default function EstimatePage() {
                       key={pace.id}
                       type="button"
                       onClick={() => setTimelineId(pace.id)}
+                      aria-pressed={active}
                       className={`scope-timeline rounded-2xl p-4 border text-left transition-all ${
                         active
                           ? "border-2 border-primary bg-ink text-ivory"
