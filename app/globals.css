@@ -605,3 +605,33 @@ html.dark .service-index { color:#f2b51b; }
   .service-page-card::after { transition:none; }
   .service-page-card:hover::after { transform:none; }
 }
+
+
+/* Navigation and footer finish */
+.site-header {
+  box-shadow:0 4px 24px rgba(15,15,15,.025);
+  transition:background-color .25s ease,border-color .25s ease;
+}
+.site-nav-link {
+  position:relative;
+  padding-block:.55rem;
+}
+.site-nav-link::after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:.1rem;
+  left:0;
+  height:2px;
+  background:#e0a000;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .25s ease;
+}
+.site-nav-link:hover::after,.site-nav-link.is-active::after { transform:scaleX(1); }
+.footer-inner { position:relative; }
+.site-footer a { text-underline-offset:4px; }
+.site-footer a:focus-visible { border-radius:4px; }
+@media(prefers-reduced-motion:reduce) {
+  .site-nav-link::after { transition:none; }
+}
