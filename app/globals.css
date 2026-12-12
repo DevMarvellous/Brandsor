@@ -659,3 +659,49 @@ html.dark .service-index { color:#f2b51b; }
 @media(prefers-reduced-motion:reduce) {
   .faq-answer { animation:none; }
 }
+
+
+/* Contact experience */
+.contact-form {
+  box-shadow:0 22px 70px rgba(22,18,10,.055);
+}
+html.dark .contact-form { box-shadow:0 22px 70px rgba(0,0,0,.2); }
+.contact-form label {
+  display:block;
+  margin-bottom:.55rem;
+  color:#52525b;
+  font-size:11px;
+  letter-spacing:.075em;
+}
+html.dark .contact-form label { color:#c4c4cc; }
+.contact-form input:not([type="checkbox"]),.contact-form select,.contact-form textarea {
+  min-height:48px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.5;
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.contact-form textarea { min-height:132px; }
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus {
+  border-color:#d99a00;
+  box-shadow:0 0 0 3px rgba(217,154,0,.13);
+}
+.contact-direct-card {
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 55px rgba(0,0,0,.13);
+}
+.contact-direct-card::after {
+  content:"";
+  position:absolute;
+  top:-95px;
+  right:-95px;
+  width:210px;
+  height:210px;
+  border:1px solid rgba(242,169,0,.25);
+  border-radius:50%;
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .contact-form input,.contact-form select,.contact-form textarea { transition:none; }
+}
