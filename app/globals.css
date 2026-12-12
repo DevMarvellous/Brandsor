@@ -521,3 +521,50 @@ html.dark .page-intro { color:#d4d4d8; }
 ::selection { background:rgba(242,169,0,.3); color:inherit; }
 :focus-visible { outline:2px solid #d99a00; outline-offset:3px; }
 
+
+/* Homepage section rhythm: subtle surfaces, stronger hierarchy */
+.home-benefit-card {
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 26px rgba(30,25,15,.025);
+}
+.home-benefit-card::after {
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  right:-95px;
+  bottom:-100px;
+  border:1px solid rgba(211,153,0,.24);
+  border-radius:50%;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.home-benefit-card:hover::after { transform:scale(1.8); }
+.home-service-card {
+  position:relative;
+  overflow:hidden;
+}
+.home-service-card:not(:has(.bg-primary))::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#e3a400,transparent);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.home-service-card:hover::before { opacity:1; }
+.home-process-card {
+  position:relative;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.home-process-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(217,154,0,.65);
+  box-shadow:0 16px 34px rgba(30,25,15,.06);
+}
+html.dark .home-process-card:hover { box-shadow:0 16px 34px rgba(0,0,0,.2); }
+@media(prefers-reduced-motion:reduce) {
+  .home-benefit-card::after,.home-process-card { transition:none; }
+  .home-process-card:hover { transform:none; }
+}
