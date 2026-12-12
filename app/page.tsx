@@ -52,47 +52,57 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero: a clear offer and one visual explanation of the customer journey */}
+        {/* Hero: editorial typography with a custom-built digital growth visual */}
         <section className="hero-atmosphere relative isolate overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="hero-grid" aria-hidden="true" />
-          <div className="hero-signal-wash" aria-hidden="true" />
-          <div className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
-            <div className="hero-copy max-w-5xl">
-              <h1 className="hero-title font-display text-[clamp(2.8rem,6.5vw,5.6rem)] font-extrabold leading-[.98] tracking-[-.045em] text-ink dark:text-ivory">
-                Make your business easier to find and choose.
+          <div className="hero-orb hero-orb-a" aria-hidden="true" />
+          <div className="hero-orb hero-orb-b" aria-hidden="true" />
+          <div className="hero-noise" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pb-24 lg:pt-24">
+            <div className="hero-copy">
+              <p className="mb-6 inline-flex items-center gap-3 text-xs font-semibold tracking-[.16em] text-zinc-600 dark:text-zinc-400">
+                <span className="h-px w-8 bg-primary" />
+                DIGITAL PARTNER FOR AMBITIOUS BUSINESSES
+              </p>
+              <h1 className="hero-title font-display text-[clamp(2.65rem,5.2vw,4.45rem)] font-extrabold leading-[1.02] tracking-[-.045em] text-ink dark:text-ivory">
+                Build a stronger <span className="hero-title-accent">presence.</span><br />
+                Grow with purpose.
               </h1>
-              <p className="mt-7 max-w-[58ch] text-base leading-7 text-zinc-600 dark:text-zinc-300 sm:text-lg sm:leading-8">
-                We build business websites and create digital marketing that help the right people find you, understand what you offer and get in touch.
+              <p className="mt-6 max-w-[54ch] text-base leading-7 text-zinc-700 dark:text-zinc-300 sm:text-[1.05rem] sm:leading-8">
+                We bring websites, search and digital marketing together to help people discover your business, understand its value and take action.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-colors duration-200 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Link href="/contact" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                   Discuss your project <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <Link href="/work" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-zinc-300 px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-white/70 dark:border-zinc-700 dark:text-ivory dark:hover:bg-zinc-900">
-                  See what we do <ArrowRight className="h-4 w-4" />
+                <Link href="/work" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-zinc-300/90 bg-white/45 px-7 py-4 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-primary dark:border-zinc-700 dark:bg-white/[.03] dark:text-ivory">
+                  Explore our services <ArrowRight className="h-4 w-4" />
                 </Link>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-zinc-300/70 pt-6 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Strategy before execution</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Built around your goals</span>
               </div>
             </div>
 
-            <div className="hero-journey mt-16 sm:mt-20" role="group" aria-label="How customers move from discovering your business to contacting you">
-              <div className="hero-journey-track" aria-hidden="true" />
-              <div className="hero-journey-stages">
-                <div className="hero-journey-stage">
-                  <span className="hero-journey-dot" aria-hidden="true" />
-                  <span className="hero-journey-title">Find you</span>
-                  <span className="hero-journey-detail">Search and marketing</span>
+            <div className="hero-visual" aria-label="A visual showing how strategy, digital presence and growth work together">
+              <div className="hero-visual-topline"><span>THE BIGGER PICTURE</span><span className="hero-live-dot">CONNECTED</span></div>
+              <div className="hero-visual-canvas">
+                <div className="hero-visual-glow" />
+                <div className="hero-visual-orbit hero-visual-orbit-one" />
+                <div className="hero-visual-orbit hero-visual-orbit-two" />
+                <div className="hero-core">
+                  <span className="hero-core-mark">B.</span>
+                  <span className="hero-core-label">YOUR BUSINESS</span>
                 </div>
-                <div className="hero-journey-stage">
-                  <span className="hero-journey-dot" aria-hidden="true" />
-                  <span className="hero-journey-title">Understand you</span>
-                  <span className="hero-journey-detail">Website and content</span>
-                </div>
-                <div className="hero-journey-stage">
-                  <span className="hero-journey-dot" aria-hidden="true" />
-                  <span className="hero-journey-title">Contact you</span>
-                  <span className="hero-journey-detail">Clear next steps</span>
-                </div>
+                <div className="hero-node hero-node-search"><span className="hero-node-icon"><Search className="h-4 w-4" /></span><span><b>Discovery</b><small>Search & visibility</small></span></div>
+                <div className="hero-node hero-node-web"><span className="hero-node-icon"><Code2 className="h-4 w-4" /></span><span><b>Experience</b><small>Websites & design</small></span></div>
+                <div className="hero-node hero-node-growth"><span className="hero-node-icon"><TrendingUp className="h-4 w-4" /></span><span><b>Growth</b><small>Marketing & insight</small></span></div>
+                <span className="hero-visual-spark hero-spark-one" />
+                <span className="hero-visual-spark hero-spark-two" />
+                <span className="hero-visual-spark hero-spark-three" />
               </div>
+              <div className="hero-visual-foot"><span>ONE CONNECTED DIGITAL PRESENCE</span><span>01 / 03</span></div>
             </div>
           </div>
         </section>
