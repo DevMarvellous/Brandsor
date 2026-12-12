@@ -101,9 +101,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
+    shortcut: [{ url: "/favicon.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
   manifest: "/manifest.json",
@@ -117,9 +118,10 @@ const AGENCY_SCHEMA_JSONLD = {
       "@id": "https://brandsor.xyz/#organization",
       name: "Brandsor",
       url: "https://brandsor.xyz",
+      sameAs: ["https://www.linkedin.com/company/brandsor"],
       logo: {
         "@type": "ImageObject",
-        url: "https://brandsor.xyz/icon-512.png",
+        url: "https://brandsor.xyz/icon.svg",
       },
       contactPoint: [
         {

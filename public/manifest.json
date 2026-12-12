@@ -1,7 +1,7 @@
 {
   "name": "Brandsor — Global Remote Digital Agency",
   "short_name": "Brandsor",
-  "description": "Web development, digital marketing, SEO/GEO/AEO, and brand & UI/UX design for businesses worldwide.",
+  "description": "Websites and digital marketing that help businesses reach more customers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,23 +9,8 @@
   "theme_color": "#F2A900",
   "orientation": "any",
   "icons": [
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

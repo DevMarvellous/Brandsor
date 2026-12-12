@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#F2A900"/>
-  <text x="50%" y="52%" dy="0.35em" text-anchor="middle"
-        font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="320" fill="#000000">B</text>
+  <title>Brandsor</title>
+  <desc>Slanted black B on the Brandsor orange background.</desc>
+  <rect width="512" height="512" rx="104" fill="#F2A900"/>
+  <g transform="translate(22 0) skewX(-8)" fill="#080808" fill-rule="evenodd">
+    <path d="M111 76H284C365 76 410 115 410 181C410 223 389 252 355 267C400 282 426 315 426 365C426 433 374 468 285 468H91L111 76Z M181 143L173 231H278C316 231 336 215 336 185C336 157 316 143 279 143H181Z M168 303L160 402H282C323 402 345 386 345 354C345 323 323 303 282 303H168Z"/>
+  </g>
 </svg>
