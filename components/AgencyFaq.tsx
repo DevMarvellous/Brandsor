@@ -20,7 +20,6 @@ export default function AgencyFaq() {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              aria-controls={`agency-faq-answer-${idx}`}
               className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left"
             >
               <span className="font-display font-bold text-base sm:text-lg text-ink dark:text-ivory">
