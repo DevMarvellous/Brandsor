@@ -1,67 +1,52 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Code2, Megaphone, Palette, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import WorkFilterClient from "@/components/WorkFilterClient";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { AGENCY_SERVICES } from "@/lib/agency-data";
 
 export const metadata: Metadata = {
-  title: "What We Build & Studio Concepts — Brandsor Global Digital Agency",
-  description:
-    "Honest capability blueprints and studio design concepts by Brandsor across web development, digital marketing funnels, SEO/GEO, and brand identity.",
+  title: "What We Build — Brandsor Digital Agency",
+  description: "Explore the websites, digital marketing and design services Brandsor provides to help businesses reach more customers.",
 };
+
+const serviceIcons = [Code2, Megaphone, Palette];
 
 export default function WorkPage() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory dark:bg-ink text-ink dark:text-ivory">
       <Navbar />
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12 sm:px-6 sm:py-16 space-y-10">
-        <div className="max-w-3xl">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-            Capabilities &amp; Studio Concepts
-          </span>
-          <h1 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
-            Honest blueprints of what we design, build &amp; grow.
-          </h1>
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-            We do not invent fake enterprise logos or fabricated testimonials. Below are transparent{" "}
-            <strong className="text-ink dark:text-white">Core Service Blueprints</strong> and{" "}
-            <strong className="text-ink dark:text-white">Studio Concepts</strong> showing our exact
-            standard of execution — while we onboard our founding agency clients.
-          </p>
-        </div>
-
-        <WorkFilterClient />
-
-        <div className="rounded-3xl bg-ink text-ivory border border-zinc-800 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
-              Founding Client Program
-            </span>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold">
-              Want to become one of Brandsor&apos;s featured founding clients?
-            </h2>
-            <p className="mt-1.5 text-sm text-zinc-300 max-w-xl">
-              We are partnering with select businesses globally on custom websites, digital
-              marketing, and brand overhauls with flexible founding-partner terms.
-            </p>
+      <main className="flex-1">
+        <section className="border-b border-zinc-200 dark:border-zinc-800 bg-editorial-grid">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">What We Do</span>
+            <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">The right digital tools to help your business grow.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">From your website to the way customers find you, we help make every part of your online presence work better.</p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/estimate"
-              className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-black px-6 py-3 text-sm font-bold transition-colors"
-            >
-              Scope Planner
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-700 hover:border-primary px-6 py-3 text-sm font-bold transition-colors"
-            >
-              Apply as Founding Client
-            </Link>
+        </section>
+        <section className="mx-auto grid max-w-6xl gap-5 px-4 py-14 sm:px-6 sm:py-18 md:grid-cols-2 lg:grid-cols-3">
+          {AGENCY_SERVICES.map((service, index) => {
+            const Icon = serviceIcons[index] || Code2;
+            return (
+              <article key={service.id} className="flex flex-col rounded-3xl border border-zinc-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/70 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-dark dark:text-primary"><Icon className="h-5 w-5" /></div>
+                <h2 className="mt-5 font-display text-2xl font-extrabold">{service.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{service.summary}</p>
+                <p className="mt-4 text-xs font-semibold text-zinc-500 dark:text-zinc-400">A good fit for: {service.bestFor}</p>
+                <ul className="mt-6 flex-1 space-y-3 border-t border-zinc-100 pt-5 text-sm dark:border-zinc-800">
+                  {service.features.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-zinc-700 dark:text-zinc-300"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{feature}</span></li>)}
+                </ul>
+                <Link href={`/contact?service=${encodeURIComponent(service.name)}`} className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-ink transition hover:text-primary-dark dark:text-ivory dark:hover:text-primary">Discuss this service <ArrowUpRight className="h-4 w-4" /></Link>
+              </article>
+            );
+          })}
+        </section>
+        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+          <div className="flex flex-col justify-between gap-5 rounded-3xl bg-ink p-7 text-ivory sm:flex-row sm:items-center sm:p-10">
+            <div><h2 className="font-display text-2xl font-extrabold sm:text-3xl">Have a project in mind?</h2><p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-300">Tell us what you want to achieve. We’ll help you work out the right next step.</p></div>
+            <Link href="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-black transition hover:-translate-y-0.5 hover:bg-primary-dark">Talk to Brandsor <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
     </div>
