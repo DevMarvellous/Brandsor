@@ -75,7 +75,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="brand-stack-marquee" aria-label="Technology used to build this website">
-              <div className="brand-stack-heading"><span>THE STACK BEHIND THIS SITE</span><span>TOOLS WE BUILD WITH</span></div>
+              <div className="brand-stack-heading"><span>THE STACK BEHIND THIS SITE</span><span>OUR CURRENT BUILD STACK</span></div>
               <div className="brand-stack-window">
                 <div className="brand-stack-track">
                   {[0,1].map((copy) => <div className="brand-stack-group" key={copy} aria-hidden={copy===1}>
