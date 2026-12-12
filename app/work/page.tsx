@@ -17,11 +17,11 @@ export default function WorkPage() {
     <div className="min-h-screen flex flex-col bg-ivory dark:bg-ink text-ink dark:text-ivory">
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-zinc-200 dark:border-zinc-800 bg-editorial-grid">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">What We Do</span>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">The right digital tools to help your business grow.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">From your website to the way customers find you, we help make every part of your online presence work better.</p>
+        <section className="page-hero border-b border-zinc-200 dark:border-zinc-800">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+            <span className="page-kicker">What We Do</span>
+            <h1 className="page-title mt-4 max-w-3xl font-display font-extrabold tracking-tight">The right digital tools to help your business grow.</h1>
+            <p className="page-intro mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">From your website to the way customers find you, we help make every part of your online presence work better.</p>
           </div>
         </section>
         <section className="mx-auto grid max-w-6xl gap-5 px-4 py-14 sm:px-6 sm:py-18 md:grid-cols-2 lg:grid-cols-3">
