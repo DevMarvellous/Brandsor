@@ -28,8 +28,8 @@ export default function WorkPage() {
           {AGENCY_SERVICES.map((service, index) => {
             const Icon = serviceIcons[index] || Code2;
             return (
-              <article key={service.id} className="flex flex-col rounded-3xl border border-zinc-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/70 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-7">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-dark dark:text-primary"><Icon className="h-5 w-5" /></div>
+              <article key={service.id} className="service-page-card flex flex-col rounded-3xl border border-zinc-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/70 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-7">
+                <div className="flex items-center justify-between"><span className="service-index">0{index+1} / 03</span><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-dark dark:text-primary"><Icon className="h-5 w-5" /></span></div>
                 <h2 className="mt-5 font-display text-2xl font-extrabold">{service.name}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{service.summary}</p>
                 <p className="mt-4 text-xs font-semibold text-zinc-500 dark:text-zinc-400">A good fit for: {service.bestFor}</p>
