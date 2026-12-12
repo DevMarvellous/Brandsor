@@ -116,7 +116,7 @@ export default function EstimatePage() {
                       key={opt.id}
                       type="button"
                       onClick={() => setBaseId(opt.id)}
-                      className={`text-left rounded-2xl p-5 border transition-all ${
+                      className={`scope-option text-left rounded-2xl p-5 border transition-all ${
                         selected
                           ? "border-2 border-primary bg-ink text-ivory shadow-md"
                           : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-primary"
@@ -158,7 +158,7 @@ export default function EstimatePage() {
                       key={addon.id}
                       type="button"
                       onClick={() => toggleAddon(addon.id)}
-                      className={`w-full text-left rounded-2xl p-4 border flex items-center justify-between gap-4 transition-all ${
+                      className={`scope-addon w-full text-left rounded-2xl p-4 border flex items-center justify-between gap-4 transition-all ${
                         checked
                           ? "border-primary bg-primary/10 dark:bg-primary/15"
                           : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-primary"
@@ -197,7 +197,7 @@ export default function EstimatePage() {
                       key={pace.id}
                       type="button"
                       onClick={() => setTimelineId(pace.id)}
-                      className={`rounded-2xl p-4 border text-left transition-all ${
+                      className={`scope-timeline rounded-2xl p-4 border text-left transition-all ${
                         active
                           ? "border-2 border-primary bg-ink text-ivory"
                           : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-primary"
@@ -212,7 +212,7 @@ export default function EstimatePage() {
           </div>
 
           {/* Right Live Scope Card + Custom Quote Request */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl bg-ink text-ivory border border-zinc-800 p-6 sm:p-7 space-y-6 shadow-xl">
+          <div className="scope-summary lg:col-span-5 lg:sticky lg:top-24 rounded-3xl bg-ink text-ivory border border-zinc-800 p-6 sm:p-7 space-y-6 shadow-xl">
             <div className="border-b border-zinc-800 pb-5">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
                 Estimated Delivery Window
