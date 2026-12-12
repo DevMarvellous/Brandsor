@@ -827,7 +827,7 @@ html.dark .brand-hero-step small { color:#a1a1aa; }
 .brand-hero-aside-foot { padding:1rem 0; color:#8a877f; font-size:8px; }
 .brand-stack-marquee { margin:0 calc(-1 * max(1.25rem, (100vw - 80rem)/2)); padding:1rem 0 .9rem; border-top:1px solid rgba(100,100,100,.24); border-bottom:1px solid rgba(100,100,100,.24); overflow:hidden; }
 html.dark .brand-stack-marquee { border-color:rgba(255,255,255,.16); }
-.brand-stack-heading { display:flex; justify-content:space-between; gap:1rem; padding:0 max(1.25rem, (100vw - 80rem)/2) .85rem; color:#858078; font:700 9px/1.4 var(--font-jbmono),monospace; letter-spacing:.13em; }
+.brand-stack-heading { display:flex; justify-content:space-between; gap:1rem; padding:0 max(1.25rem, calc((100vw - 80rem)/2)) .85rem; color:#858078; font:700 9px/1.4 var(--font-jbmono),monospace; letter-spacing:.13em; }
 html.dark .brand-stack-heading { color:#aaa6a0; }
 .brand-stack-window { overflow:hidden; mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent); }
 .brand-stack-track { display:flex; width:max-content; animation:brand-stack-scroll 26s linear infinite; }
@@ -841,15 +841,11 @@ html.dark .brand-stack-item img { filter:invert(1); }
 @keyframes brand-stack-scroll { to { transform:translateX(-50%); } }
 @keyframes brand-light-flow { 0% { background-position:0% 10%; transform:translate3d(-1%,0,0) scale(1); } 50% { background-position:48% 60%; } 100% { background-position:100% 20%; transform:translate3d(2%,1%,0) scale(1.06); } }
 @media(max-width:1050px) { .brand-hero-main { grid-template-columns:minmax(0,1fr) minmax(230px,.55fr); gap:2.5rem; } .brand-hero-bottom { display:block; } .brand-hero-actions { margin-top:1.5rem; } }
-@media(max-width:760px) { .brand-hero { min-height:auto; } .brand-hero-main { grid-template-columns:1fr; gap:2.5rem; padding:4rem 0 3rem; } .brand-hero-title { font-size:clamp(3.6rem,13.5vw,6.5rem); } .brand-hero-bottom { margin-top:2rem; } .brand-hero-aside { max-width:none; } .brand-hero-aside-foot { font-size:7px; } .brand-marquee { margin-inline:-1.25rem; } }
+@media(max-width:760px) { .brand-hero { min-height:auto; } .brand-hero-main { grid-template-columns:1fr; gap:2.5rem; padding:4rem 0 3rem; } .brand-hero-title { font-size:clamp(3.6rem,13.5vw,6.5rem); } .brand-hero-bottom { margin-top:2rem; } .brand-hero-aside { max-width:none; } .brand-hero-aside-foot { font-size:7px; } }
 @media(max-width:420px) { .brand-hero-meta { font-size:7px; } .brand-hero-meta-right { letter-spacing:.06em; } .brand-hero-title { font-size:clamp(3.25rem,13.2vw,4.3rem); } .brand-hero-actions { flex-direction:column; align-items:stretch; } .brand-hero-primary,.brand-hero-secondary { width:100%; } }
-@media(prefers-reduced-motion:reduce) { .brand-hero-light,.brand-hero-title em::after,.brand-marquee-track { animation:none!important; } .brand-hero-title em::after { transform:scaleX(1); } .brand-hero-primary:hover,.brand-hero-secondary:hover { transform:none; } }
+@media(prefers-reduced-motion:reduce) { .brand-hero-light,.brand-hero-title em::after,.brand-stack-track { animation:none!important; } .brand-hero-title em::after { transform:scaleX(1); } .brand-hero-primary:hover,.brand-hero-secondary:hover { transform:none; } }
 
-/* Cross-browser sizing correction for the editorial hero. */
-.brand-hero-grid { background-size:8.333333% 100%; }
-.brand-marquee { margin-inline:-1.25rem; }
-@media(min-width:640px) { .brand-marquee { margin-inline:-2rem; } }
-@media(min-width:1024px) { .brand-marquee { margin-inline:-2.5rem; } }
+/* The hero uses a soft, moving light wash rather than a static grid. */
 
 
 /* Service cards: editorial index, light-sweep detail, swipeable mobile rail. */
@@ -886,7 +882,6 @@ html.dark .brand-stack-item img { filter:invert(1); }
 .brand-hero-step small { font-size:13px; line-height:1.55; font-weight:550; color:#65615a; }
 html.dark .brand-hero-step small { color:#c4c4cc; }
 .brand-hero-aside-foot { font-size:10px; font-weight:700; letter-spacing:.09em; }
-.brand-marquee-group { font-size:11px; font-weight:750; }
 /* Body/supporting copy only — display headings and primary CTA sizing stay unchanged. */
 main p.text-sm, main li.text-xs { font-size:15px; line-height:1.7; font-weight:500; }
 main p.text-sm.text-zinc-600, main p.text-sm.text-zinc-400, main p.text-sm.text-zinc-300 { font-weight:550; }
