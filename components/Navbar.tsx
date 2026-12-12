@@ -34,7 +34,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3 shrink-0">
             <ThemeToggle />
             <Link href="/contact" className="inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-primary-dark text-black px-5 py-2.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5">
-              Book a Call <ArrowUpRight className="w-4 h-4" />
+              Start a Project <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="flex md:hidden items-center gap-1.5">
