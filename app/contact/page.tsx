@@ -344,14 +344,14 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col bg-ivory dark:bg-ink text-ink dark:text-ivory">
       <Navbar />
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10 sm:px-6 sm:py-16 space-y-10">
-        <div className="max-w-2xl">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
+        <div className="page-hero-copy max-w-3xl">
+          <span className="page-kicker">
             Start A Conversation
           </span>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+          <h1 className="page-title mt-4 font-display font-extrabold tracking-tight">
             Tell us what we are building together.
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-300">
+          <p className="page-intro mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
             Share a bit about your business and what feels weak right now. You will hear directly
             from us within 24 hours.
           </p>
