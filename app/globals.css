@@ -568,3 +568,40 @@ html.dark .home-process-card:hover { box-shadow:0 16px 34px rgba(0,0,0,.2); }
   .home-benefit-card::after,.home-process-card { transition:none; }
   .home-process-card:hover { transform:none; }
 }
+
+
+/* Services page */
+.service-page-card {
+  position:relative;
+  min-height:100%;
+  overflow:hidden;
+  box-shadow:0 14px 42px rgba(25,22,15,.035);
+}
+.service-page-card::after {
+  content:"";
+  position:absolute;
+  right:-72px;
+  top:105px;
+  width:190px;
+  height:190px;
+  border:1px solid rgba(211,153,0,.15);
+  border-radius:50%;
+  pointer-events:none;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .3s ease;
+}
+.service-page-card:hover::after {
+  transform:scale(1.22);
+  border-color:rgba(211,153,0,.38);
+}
+.service-index {
+  color:#9a6b00;
+  font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.14em;
+}
+html.dark .service-index { color:#f2b51b; }
+.service-page-card ul { position:relative; z-index:1; }
+.service-page-card li { line-height:1.65; }
+@media(prefers-reduced-motion:reduce) {
+  .service-page-card::after { transition:none; }
+  .service-page-card:hover::after { transform:none; }
+}
