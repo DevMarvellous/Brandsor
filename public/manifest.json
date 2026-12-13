@@ -1,12 +1,12 @@
 {
-  "name": "Brandsor — Global Remote Digital Agency",
+  "name": "Brandsor | Global Remote Digital Studio",
   "short_name": "Brandsor",
-  "description": "Web development, digital marketing, SEO/GEO/AEO, and brand & UI/UX design for businesses worldwide.",
+  "description": "Senior 3-person digital studio uniting web engineering, brand and UI/UX design, and paid growth marketing for businesses worldwide.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B0B0F",
-  "theme_color": "#F2A900",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "orientation": "any",
   "icons": [
     {

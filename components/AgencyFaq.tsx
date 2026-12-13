@@ -2,36 +2,45 @@
 
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-import { AGENCY_FAQS } from "@/lib/agency-data";
+import { STUDIO_FAQS } from "@/lib/agency-data";
 
 export default function AgencyFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="space-y-3">
-      {AGENCY_FAQS.map((item, idx) => {
+    <div className="divide-y divide-black/10 border-y border-black/10">
+      {STUDIO_FAQS.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div
-            key={item.q}
-            className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden transition-colors"
-          >
+          <div key={item.q} className="bg-transparent">
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left"
+              className="w-full flex items-center justify-between gap-4 py-5 sm:py-6 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-ink rounded-lg"
             >
-              <span className="font-display font-bold text-base sm:text-lg text-ink dark:text-ivory">
-                {item.q}
-              </span>
-              <span className="w-8 h-8 shrink-0 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-ink dark:text-ivory">
+              <div className="flex items-baseline gap-4 min-w-0">
+                <span className="font-mono text-xs font-semibold text-amber-ink shrink-0">
+                  0{idx + 1}
+                </span>
+                <span className="font-display font-bold text-base sm:text-lg tracking-tight text-obsidian group-hover:text-amber-ink transition-colors">
+                  {item.q}
+                </span>
+              </div>
+              <span
+                className={`w-9 h-9 shrink-0 rounded-full border flex items-center justify-center transition-colors ${
+                  isOpen
+                    ? "bg-obsidian border-obsidian text-white"
+                    : "border-black/15 text-obsidian group-hover:border-obsidian"
+                }`}
+              >
                 {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </button>
+
             {isOpen && (
-              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 border-t border-zinc-100 dark:border-zinc-800/80">
-                <p className="pt-4">{item.a}</p>
+              <div className="pb-6 pl-0 sm:pl-9 pr-2 sm:pr-12 text-sm sm:text-base leading-relaxed text-zinc-600">
+                <p>{item.a}</p>
               </div>
             )}
           </div>

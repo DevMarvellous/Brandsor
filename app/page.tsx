@@ -1,107 +1,641 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  ArrowRight,
   Check,
-  X,
-  Gauge,
-  Compass,
-  Sparkles,
-  Globe,
-  TrendingUp,
-  Code2,
   Palette,
+  Megaphone,
+  Code2,
+  TrendingUp,
+  PlayCircle,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CaseStudyCard from "@/components/CaseStudyCard";
 import AgencyFaq from "@/components/AgencyFaq";
+import { HeroStudioShowcase, ConceptMockupCanvas } from "@/components/StudioMockups";
 import {
-  AGENCY_CASE_STUDIES,
-  AGENCY_FAQS,
-  AGENCY_PROCESS,
-  AGENCY_SERVICES,
+  STUDIO_POD,
+  STUDIO_SPRINTS,
+  STUDIO_CONCEPTS,
+  STUDIO_PROCESS,
+  STUDIO_FAQS,
 } from "@/lib/agency-data";
 
+const FAQ_SCHEMA_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: STUDIO_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+const PIPELINE_NODES = [
+  {
+    step: "01",
+    role: "Designer",
+    title: "Visual Authority & UI",
+    detail: "Brand hierarchy, interface craft, and scroll-stopping ad creative.",
+    Icon: Palette,
+  },
+  {
+    step: "02",
+    role: "Marketer",
+    title: "Offer & Paid Demand",
+    detail: "Positioning, Meta & Google Ads angles, and message-matched funnels.",
+    Icon: Megaphone,
+  },
+  {
+    step: "03",
+    role: "Engineer",
+    title: "Speed, Code & Tracking",
+    detail: "Custom Next.js builds, sub-1.5s mobile load, SEO & verified CAPI.",
+    Icon: Code2,
+  },
+  {
+    step: "04",
+    role: "Outcome",
+    title: "Qualified Pipeline",
+    detail: "Measurable inbound inquiries and booked calls you can scale.",
+    Icon: TrendingUp,
+    highlight: true,
+  },
+];
+
 export default function HomePage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: AGENCY_FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
+  const [featuredConcept, ...secondaryConcepts] = STUDIO_CONCEPTS;
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory dark:bg-ink text-ink dark:text-ivory">
+    <div className="min-h-screen flex flex-col bg-alabaster text-obsidian">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA_JSONLD) }}
       />
+
       <Navbar />
 
       <main className="flex-1">
-        {/* 1. Outcome-Focused Global Remote Agency Hero */}
-        <section className="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800/80 bg-editorial-grid">
-          <div className="max-w-6xl mx-auto px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary shadow-xs">
-                <Globe className="w-3.5 h-3.5 text-primary" />
-                Global Remote Digital Agency
+        {/* 1. DARK OBSIDIAN SPLIT HERO */}
+        <section className="relative bg-obsidian bg-studio-grid-dark text-white overflow-hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian-glow" />
+
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+              {/* Left Value Proposition */}
+              <div className="lg:col-span-6 space-y-7">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-surface-dark/90 px-3.5 py-1.5">
+                  <span className="w-2 h-2 rounded-full bg-signal animate-pulse-dot" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-300">
+                    Global Remote · 3-Person Senior Pod
+                  </span>
+                </div>
+
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06] text-white">
+                  Brand craft, fast web engineering, and paid growth—
+                  <span className="text-signal">built as one.</span>
+                </h1>
+
+                <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
+                  Work directly with one senior Designer, Digital Marketer, and Lead Web Engineer.
+                  We build authoritative websites, visual systems, and measurable ad funnels that turn
+                  cold clicks into qualified pipeline worldwide.
+                </p>
+
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <Link
+                    href="/teardown"
+                    className="group min-h-[50px] inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-signal hover:bg-signal-hover text-obsidian px-5 py-3.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+                  >
+                    <PlayCircle className="w-4 h-4 shrink-0" />
+                    Free 3-Min Teardown
+                    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+
+                  <Link
+                    href="/work"
+                    className="min-h-[50px] inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/20 hover:border-white/45 bg-white/[0.03] hover:bg-white/[0.07] text-white px-5 py-3.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                  >
+                    See Selected Craft
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                </div>
+
+                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-signal" />
+                    Direct Senior Access
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    95+ Mobile Performance
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
+                    100% Code &amp; Ad Ownership
+                  </span>
+                </div>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-ink dark:text-ivory">
-                Websites, digital marketing &amp; brand design that turn visitors into{" "}
-                <span className="underline decoration-primary decoration-4 underline-offset-8">
-                  paying clients.
-                </span>
-              </h1>
-
-              <p className="mt-6 text-base sm:text-xl leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
-                A pretty website with zero traffic earns nothing. Paid ads pointing to a slow,
-                untrustworthy page burn cash. Brandsor combines fast web engineering, digital
-                marketing, SEO &amp; AI Search (GEO/AEO), and sharp brand design under one focused
-                remote team.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-black px-7 py-4 text-sm sm:text-base font-bold shadow-sm transition-colors"
-                >
-                  Book a Discovery Call
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/audit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-ink dark:text-ivory px-7 py-4 text-sm sm:text-base font-bold transition-colors"
-                >
-                  Run Free 2-Min Audit
-                </Link>
+              {/* Right Interactive Studio Showcase */}
+              <div className="lg:col-span-6">
+                <HeroStudioShowcase />
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Honest Capability Strip */}
-            <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-8 border-t border-zinc-200/90 dark:border-zinc-800/90">
-              {[
-                { label: "Coverage", value: "Global Remote" },
-                { label: "Core Stack", value: "Web + Marketing + Brand" },
-                { label: "Search Readiness", value: "SEO · GEO · AEO" },
-                { label: "Pricing Model", value: "Flexible Custom Scope" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/70 p-4"
-                >
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    {stat.label}
+        {/* 2. EDITORIAL CAPABILITY PIPELINE (DESIGNER -> MARKETER -> ENGINEER -> LEADS) */}
+        <section className="bg-white border-b border-black/[0.08]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-ink">
+                  Connected Pipeline
+                </p>
+                <h2 className="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian">
+                  How three disciplines compound into qualified leads.
+                </h2>
+              </div>
+              <p className="text-sm text-zinc-600 max-w-md leading-relaxed">
+                When design, marketing, and engineering share one sprint board, ad creative matches
+                landing pages and every click is tracked cleanly.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PIPELINE_NODES.map((node, index) => {
+                const Icon = node.Icon;
+                const isOutcome = Boolean(node.highlight);
+                return (
+                  <div
+                    key={node.step}
+                    className={`relative rounded-2xl p-5 sm:p-6 border transition-all duration-200 ${
+                      isOutcome
+                        ? "bg-obsidian text-white border-obsidian shadow-studio-md"
+                        : "bg-alabaster/70 text-obsidian border-black/[0.08] hover:border-black/20"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span
+                        className={`font-mono text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                          isOutcome ? "text-signal" : "text-amber-ink"
+                        }`}
+                      >
+                        {node.step} · {node.role}
+                      </span>
+                      <span
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                          isOutcome
+                            ? "bg-signal/15 text-signal border border-signal/30"
+                            : "bg-white text-obsidian border border-black/[0.08]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`font-display font-bold text-base tracking-tight ${
+                        isOutcome ? "text-white" : "text-obsidian"
+                      }`}
+                    >
+                      {node.title}
+                    </h3>
+                    <p
+                      className={`mt-2 text-sm leading-relaxed ${
+                        isOutcome ? "text-zinc-300" : "text-zinc-600"
+                      }`}
+                    >
+                      {node.detail}
+                    </p>
+
+                    {index < PIPELINE_NODES.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-black/15 items-center justify-center text-obsidian shadow-sm"
+                      >
+                        <ArrowRight className="w-3 h-3" />
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-1 font-display font-bold text-base sm:text-lg text-ink dark:text-ivory">
-                    {stat.value}
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. THREE FOCUSED SPRINTS */}
+        <section id="services" className="bg-alabaster bg-studio-grid-light py-20 sm:py-24 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-ink">
+                  01 · Focused Sprints
+                </p>
+                <h2 className="mt-2.5 font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian">
+                  Three ways to deploy our senior pod.
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
+                Every sprint ships with custom deliverables, realistic timelines, and fixed-scope
+                proposals tailored to your stage.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+              {STUDIO_SPRINTS.map((sprint) => {
+                const isFeatured = Boolean(sprint.badge);
+                return (
+                  <article
+                    key={sprint.id}
+                    className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
+                      isFeatured
+                        ? "bg-obsidian text-white border border-white/15 shadow-studio-dark"
+                        : "bg-white text-obsidian border border-black/[0.08] shadow-studio-sm hover:shadow-studio-md"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-6">
+                        <span
+                          className={`font-mono text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                            isFeatured ? "text-signal" : "text-amber-ink"
+                          }`}
+                        >
+                          {sprint.index} · {sprint.tag}
+                        </span>
+                        <span
+                          className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold ${
+                            isFeatured
+                              ? "bg-signal text-obsidian"
+                              : "bg-alabaster text-zinc-700 border border-black/[0.08]"
+                          }`}
+                        >
+                          {sprint.badge || sprint.timeline}
+                        </span>
+                      </div>
+
+                      <h3
+                        className={`font-display font-bold text-2xl tracking-tight leading-snug ${
+                          isFeatured ? "text-white" : "text-obsidian"
+                        }`}
+                      >
+                        {sprint.name}
+                      </h3>
+
+                      {isFeatured && (
+                        <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
+                          Typical timeline: {sprint.timeline}
+                        </p>
+                      )}
+
+                      <p
+                        className={`mt-4 text-sm leading-relaxed ${
+                          isFeatured ? "text-zinc-300" : "text-zinc-600"
+                        }`}
+                      >
+                        {sprint.summary}
+                      </p>
+
+                      <div
+                        className={`mt-6 pt-6 border-t ${
+                          isFeatured ? "border-white/10" : "border-black/[0.08]"
+                        }`}
+                      >
+                        <p
+                          className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-3.5 ${
+                            isFeatured ? "text-zinc-400" : "text-zinc-500"
+                          }`}
+                        >
+                          Included Deliverables
+                        </p>
+                        <ul className="space-y-2.5">
+                          {sprint.deliverables.map((item) => (
+                            <li
+                              key={item}
+                              className={`flex items-start gap-2.5 text-sm leading-snug ${
+                                isFeatured ? "text-zinc-200" : "text-zinc-700"
+                              }`}
+                            >
+                              <Check
+                                className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                  isFeatured ? "text-signal" : "text-amber-ink"
+                                }`}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="mt-8 pt-6 border-t border-current/10 space-y-4">
+                      <p
+                        className={`text-xs leading-relaxed ${
+                          isFeatured ? "text-zinc-400" : "text-zinc-500"
+                        }`}
+                      >
+                        <span
+                          className={`font-semibold ${
+                            isFeatured ? "text-zinc-200" : "text-obsidian"
+                          }`}
+                        >
+                          Ideal for:{" "}
+                        </span>
+                        {sprint.idealFor}
+                      </p>
+
+                      <Link
+                        href={sprint.ctaHref}
+                        className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all duration-200 ${
+                          isFeatured
+                            ? "bg-signal hover:bg-signal-hover text-obsidian"
+                            : "bg-obsidian hover:bg-zinc-800 text-white"
+                        }`}
+                      >
+                        {sprint.ctaLabel}
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. SELECTED CRAFT (CONCEPT MOCKUPS GALLERY) */}
+        <section id="craft" className="bg-white border-y border-black/[0.08] py-20 sm:py-24 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-ink">
+                  02 · Selected Craft
+                </p>
+                <h2 className="mt-2.5 font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian">
+                  Interfaces, funnels, and brand systems built to convert.
+                </h2>
+              </div>
+
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-ink hover:text-obsidian transition-colors shrink-0"
+              >
+                View All Studio Concepts
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="space-y-6">
+              {/* Featured Full-Width Showcase Card */}
+              {featuredConcept && (
+                <article className="group rounded-3xl border border-black/[0.08] bg-alabaster/75 p-5 sm:p-8 shadow-studio-sm hover:shadow-studio-md transition-all duration-200">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-7">
+                      <ConceptMockupCanvas variant={featuredConcept.mockupVariant} />
+                    </div>
+
+                    <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-obsidian text-white font-mono text-[10px] font-semibold uppercase tracking-wider px-3 py-1">
+                            {featuredConcept.badge}
+                          </span>
+                          <span className="font-mono text-[11px] text-amber-ink font-semibold">
+                            {featuredConcept.industry}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display font-bold text-2xl tracking-tight text-obsidian leading-snug">
+                          {featuredConcept.title}
+                        </h3>
+
+                        <p className="text-sm leading-relaxed text-zinc-600">
+                          {featuredConcept.summary}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        {featuredConcept.metrics.slice(0, 4).map((m) => (
+                          <div
+                            key={m.label}
+                            className="rounded-2xl bg-white border border-black/[0.08] px-3.5 py-3"
+                          >
+                            <p className="font-display font-extrabold text-lg text-obsidian leading-none">
+                              {m.value}
+                            </p>
+                            <p className="mt-1 text-[11px] text-zinc-600 leading-snug">
+                              {m.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2">
+                        <div className="flex items-center gap-1.5">
+                          {featuredConcept.palette.map((hex) => (
+                            <span
+                              key={hex}
+                              title={hex}
+                              className="w-4 h-4 rounded-full border border-black/15"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </div>
+
+                        <Link
+                          href={`/work/${featuredConcept.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-amber-ink transition-colors"
+                        >
+                          Inspect Blueprint
+                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              )}
+
+              {/* Secondary 2-Column Gallery Row */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {secondaryConcepts.map((concept) => (
+                  <article
+                    key={concept.slug}
+                    className="group rounded-3xl border border-black/[0.08] bg-alabaster/75 p-5 sm:p-6 flex flex-col justify-between gap-6 shadow-studio-sm hover:shadow-studio-md transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <div className="space-y-5">
+                      <ConceptMockupCanvas variant={concept.mockupVariant} compact />
+
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-obsidian text-white font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5">
+                            {concept.badge}
+                          </span>
+                          <span className="font-mono text-[11px] text-amber-ink font-semibold">
+                            {concept.industry}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display font-bold text-xl tracking-tight text-obsidian leading-snug">
+                          {concept.title}
+                        </h3>
+
+                        <p className="text-sm leading-relaxed text-zinc-600">
+                          {concept.tagline}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4 pt-4 border-t border-black/[0.08]">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {concept.metrics.slice(0, 2).map((m) => (
+                          <div
+                            key={m.label}
+                            className="rounded-xl bg-white border border-black/[0.08] px-3 py-2.5"
+                          >
+                            <p className="font-display font-bold text-base text-obsidian leading-none">
+                              {m.value}
+                            </p>
+                            <p className="mt-1 text-[11px] text-zinc-600 leading-tight">
+                              {m.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5">
+                          {concept.palette.map((hex) => (
+                            <span
+                              key={hex}
+                              title={hex}
+                              className="w-3.5 h-3.5 rounded-full border border-black/15"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </div>
+
+                        <Link
+                          href={`/work/${concept.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-amber-ink transition-colors"
+                        >
+                          Inspect Blueprint
+                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. MEET THE 3-PERSON SENIOR POD */}
+        <section id="pod" className="relative bg-obsidian bg-studio-grid-dark text-white py-20 sm:py-24 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-signal">
+                  03 · The 3-Person Pod
+                </p>
+                <h2 className="mt-2.5 font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
+                  Three senior leads. Zero agency layers.
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+                The specialists who audit your site on day one are the exact people designing your
+                interface, writing your code, and managing your campaigns.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {STUDIO_POD.map((member) => (
+                <article
+                  key={member.id}
+                  className="rounded-3xl bg-surface-dark border border-white/10 p-7 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
+                >
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-obsidian border border-signal/35 flex items-center justify-center font-mono text-sm font-bold text-signal">
+                        {member.monogram}
+                      </div>
+                      <span className="font-mono text-xs text-zinc-500">
+                        POD · {member.index}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="font-display font-bold text-xl text-white tracking-tight">
+                        {member.name}
+                      </h3>
+                      <p className="font-mono text-xs text-signal mt-1">
+                        {member.role}
+                      </p>
+                      <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
+                        {member.focus}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-5 border-t border-white/10 space-y-2.5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                      Owns Per Sprint
+                    </p>
+                    <ul className="space-y-2">
+                      {member.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-zinc-300"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-signal mt-1.5 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. 4-STEP PROCESS */}
+        <section className="bg-alabaster py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mb-12">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-ink">
+                04 · How We Work
+              </p>
+              <h2 className="mt-2.5 font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian">
+                From teardown to live pipeline in four clear stages.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {STUDIO_PROCESS.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl bg-white border border-black/[0.08] p-6 shadow-studio-sm flex flex-col justify-between gap-4"
+                >
+                  <div>
+                    <div className="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.08]">
+                      <span className="font-mono text-xs font-bold text-amber-ink">
+                        {item.step}
+                      </span>
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        {item.phase}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-lg text-obsidian tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
+                      {item.detail}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -109,327 +643,72 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. Three Core Agency Pillars (Real Team Capabilities — No Hardcoded USD Price Walls) */}
-        <section id="services" className="max-w-6xl mx-auto px-4 py-16 sm:px-6 sm:py-20">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-              Core Capabilities
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Engineering, marketing &amp; design working together.
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              No rigid one-size-fits-all dollar packages. Tell us your stage and goal — we scope
-              fair, custom engagements for both growing local businesses and global companies.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {AGENCY_SERVICES.map((svc, idx) => {
-              const Icon = idx === 0 ? Code2 : idx === 1 ? TrendingUp : Palette;
-              return (
-                <div
-                  key={svc.id}
-                  className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
-                    svc.badge
-                      ? "bg-ink text-ivory border-2 border-primary shadow-xl"
-                      : "bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800"
-                  }`}
+        {/* 7. 5-QUESTION FAQ */}
+        <section id="faq" className="bg-white border-t border-black/[0.08] py-20 sm:py-24 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div className="lg:col-span-4 space-y-4">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-ink">
+                  05 · Questions
+                </p>
+                <h2 className="font-display font-extrabold text-3xl tracking-tight text-obsidian leading-tight">
+                  Straight answers before we start.
+                </h2>
+                <p className="text-sm leading-relaxed text-zinc-600">
+                  Have a specific question about timeline, deliverables, or working across time zones?
+                </p>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-ink hover:text-obsidian transition-colors pt-1"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider ${
-                          svc.badge ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 text-primary" />
-                        {svc.tag}
-                      </span>
-                      {svc.badge && (
-                        <span className="rounded-full bg-primary text-black px-3 py-0.5 font-mono text-[11px] font-bold">
-                          {svc.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-4 font-display text-2xl font-extrabold leading-snug">
-                      {svc.name}
-                    </h3>
-                    <div
-                      className={`mt-2 font-mono text-xs font-bold ${
-                        svc.badge ? "text-primary" : "text-zinc-500"
-                      }`}
-                    >
-                      Typical pace: {svc.timeline} · Custom Quote
-                    </div>
-
-                    <p
-                      className={`mt-3 text-sm leading-relaxed ${
-                        svc.badge ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"
-                      }`}
-                    >
-                      {svc.summary}
-                    </p>
-
-                    <p
-                      className={`mt-4 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
-                        svc.badge
-                          ? "bg-white/5 text-zinc-200 border border-white/10"
-                          : "bg-ivory dark:bg-ink/60 text-zinc-700 dark:text-zinc-300"
-                      }`}
-                    >
-                      <strong className={svc.badge ? "text-white" : "text-ink dark:text-white"}>
-                        Best for:{" "}
-                      </strong>
-                      {svc.bestFor}
-                    </p>
-
-                    <ul className="mt-5 space-y-2.5 text-sm">
-                      {svc.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5">
-                          <Check className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
-                          <span
-                            className={
-                              svc.badge ? "text-zinc-200" : "text-zinc-700 dark:text-zinc-300"
-                            }
-                          >
-                            {feat}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7 pt-5 border-t border-white/10 dark:border-zinc-800">
-                    <Link
-                      href={`/contact?service=${encodeURIComponent(svc.name)}`}
-                      className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors ${
-                        svc.badge
-                          ? "bg-primary hover:bg-primary-dark text-black"
-                          : "bg-ink dark:bg-ivory text-ivory dark:text-ink hover:opacity-90"
-                      }`}
-                    >
-                      Request Custom Scope
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 3. Before vs After Growth Transformation */}
-        <section className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-              Why Businesses Lose Leads Online
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Fix the storefront and the traffic engine together.
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-red-500/10 text-red-700 dark:text-red-400 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                The Usual Leak
+                  Send us a quick brief
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
-              <ul className="mt-5 space-y-3.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
-                {[
-                  "One freelancer builds a slow site, another runs ads with zero tracking, and neither talks",
-                  "Invisible on Google and AI Search (ChatGPT, Perplexity, Gemini) when buyers ask who to hire",
-                  "Cold visitors bounce on mobile because the headline is vague or forms break silently",
-                  "Mismatched social graphics and landing pages make strong businesses look amateur",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-3">
-                    <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center">
-                      <X className="w-3.5 h-3.5" />
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            <div className="rounded-3xl border-2 border-primary bg-ink text-ivory p-6 sm:p-8 shadow-lg">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary text-black px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                The Brandsor System
+              <div className="lg:col-span-8">
+                <AgencyFaq />
               </div>
-              <ul className="mt-5 space-y-3.5 text-sm sm:text-base text-zinc-200">
-                {[
-                  "Developer + digital marketer aligned from day one on speed, copy, tracking, and lead flow",
-                  "Engineered with technical SEO, GEO, and AEO schema so both search engines and AI cite you",
-                  "Fast mobile-first pages with clear next steps routing straight to WhatsApp & inbox",
-                  "Cohesive brand & UI/UX polish that earns immediate trust from local and international buyers",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-3">
-                    <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-primary text-black flex items-center justify-center">
-                      <Check className="w-3.5 h-3.5" />
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
 
-        {/* 4. Honest Capabilities & Studio Concepts (Zero Fake Client Claims) */}
-        <section className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-                What We Build
-              </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Transparent blueprints &amp; studio concepts
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl">
-                No fake logos or inflated claims. Inspect how we structure conversion funnels, web
-                storefronts, and visual systems — and ask about our Founding Client slots.
-              </p>
-            </div>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary hover:underline shrink-0"
-            >
-              See All Blueprints
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
+        {/* 8. HIGH-CONTRAST FINAL TEARDOWN CTA BAND */}
+        <section className="relative bg-obsidian bg-studio-grid-dark text-white border-t border-white/10 overflow-hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian-glow" />
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {AGENCY_CASE_STUDIES.map((study) => (
-              <CaseStudyCard key={study.slug} study={study} />
-            ))}
-          </div>
-        </section>
-
-        {/* 5. Interactive Free Tools Strip */}
-        <section className="max-w-6xl mx-auto px-4 py-12 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link
-              href="/audit"
-              className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 hover:border-primary transition-all"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-primary/15 text-primary-dark dark:text-primary flex items-center justify-center">
-                <Gauge className="w-5 h-5" />
-              </div>
-              <h3 className="mt-4 font-display text-2xl font-extrabold">
-                Free 2-Minute Website &amp; Marketing Audit
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                Score your clarity, mobile speed, SEO/GEO readiness, and lead capture out of 100 —
-                and see the top 3 fixes to handle first.
-              </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary-dark dark:text-primary group-hover:translate-x-1 transition-transform">
-                Run Free Audit
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </Link>
-
-            <Link
-              href="/estimate"
-              className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 hover:border-primary transition-all"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-primary text-black flex items-center justify-center">
-                <Compass className="w-5 h-5" />
-              </div>
-              <h3 className="mt-4 font-display text-2xl font-extrabold">
-                Interactive Scope &amp; Timeline Planner
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                Pick the exact mix of web development, paid ads, SEO/GEO, and branding you need to
-                map out deliverables and get a tailored quote.
-              </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink dark:text-primary group-hover:translate-x-1 transition-transform">
-                Plan Your Scope
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </Link>
-          </div>
-        </section>
-
-        {/* 6. Process Roadmap */}
-        <section className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-20">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-              How We Work
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Clear weekly milestones. Zero guesswork.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {AGENCY_PROCESS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-3xl font-black text-primary">{item.step}</span>
-                  <span className="rounded-full bg-ivory dark:bg-ink px-3 py-1 font-mono text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
-                    {item.week}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {item.detail}
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+            <div className="rounded-[32px] border border-white/15 bg-surface-dark/90 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-studio-dark">
+              <div className="max-w-2xl space-y-4">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-signal">
+                  Free 3-Minute Video Teardown
+                </p>
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-white">
+                  See what is quietly costing your site qualified leads.
+                </h2>
+                <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                  Share your website or active ad link. Our Designer, Marketer, and Engineer will
+                  record a crisp 3-minute video showing the exact visual, messaging, and speed fixes
+                  we would prioritize first.
                 </p>
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* 7. Honest FAQ (AEO / Answer Engine Optimized) */}
-        <section className="max-w-4xl mx-auto px-4 py-12 sm:px-6 sm:py-16">
-          <div className="text-center mb-8">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark dark:text-primary">
-              Straight Answers
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <AgencyFaq />
-        </section>
-
-        {/* 8. Final Conversion CTA */}
-        <section className="max-w-6xl mx-auto px-4 pt-6 pb-8 sm:px-6">
-          <div className="rounded-3xl bg-ink text-ivory border border-zinc-800 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-                <Sparkles className="w-3.5 h-3.5" />
-                Founding Client Slots Open
-              </span>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Tell us what you want to grow — get an honest plan within 24 hours.
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-zinc-300">
-                Whether you are an early-stage business needing your first serious site or an
-                established brand scaling paid acquisition and AI Search, we will give you a direct
-                recommendation with zero pressure.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-black px-7 py-4 text-sm font-bold transition-colors"
-              >
-                Start Your Project
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/estimate"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 hover:border-primary text-ivory px-7 py-3.5 text-sm font-bold transition-colors"
-              >
-                Map Your Scope First
-              </Link>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <Link
+                  href="/teardown"
+                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                >
+                  Request Free 3-Min Teardown
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white/45 text-white px-7 py-3.5 text-sm font-semibold transition-colors whitespace-nowrap"
+                >
+                  Start a Project Instead
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>

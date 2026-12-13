@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#F2A900"/>
-  <text x="50%" y="52%" dy="0.35em" text-anchor="middle"
-        font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="320" fill="#000000">B</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#09090B"/>
+  <rect x="20" y="20" width="472" height="472" rx="92" stroke="#F2A900" stroke-opacity="0.28" stroke-width="4"/>
+  <path d="M148 124H272C322.81 124 364 162.504 364 210C364 236.5 351.2 260.2 331 275.8C358.5 290.8 377 319.2 377 352C377 401.706 334.467 442 282 442H148V124Z" fill="#121217" stroke="#F2A900" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M196 176H264C286.091 176 304 192.118 304 212C304 231.882 286.091 248 264 248H196V176Z" fill="#F2A900"/>
+  <path d="M196 296H274C298.301 296 318 313.909 318 336C318 358.091 298.301 376 274 376H196V296Z" fill="#F8F7F4"/>
 </svg>

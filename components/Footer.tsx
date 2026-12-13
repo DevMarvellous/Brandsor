@@ -1,90 +1,111 @@
 import Link from "next/link";
-import { ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Mail, Globe } from "lucide-react";
+import BrandMark from "./BrandMark";
 import SocialIcons from "./SocialIcons";
+import { STUDIO_CONTACT } from "@/lib/agency-data";
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#08080B] mt-16">
-      <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 sm:py-14">
+    <footer className="w-full bg-obsidian text-white border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-4 py-14 sm:px-6 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              {/* Exact Former Brandsor Logo: #F2A900 Gold Background + Bold Black B */}
-              <span className="w-8 h-8 rounded-lg bg-primary text-black flex items-center justify-center font-sans font-extrabold text-lg leading-none">
-                B
-              </span>
-              <span className="font-display font-extrabold text-xl tracking-tight text-ink dark:text-ivory">
-                Brandsor
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <BrandMark className="w-9 h-9" />
+              <span className="flex flex-col leading-none">
+                <span className="font-display font-bold text-lg tracking-tight text-white">
+                  Brandsor
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 mt-0.5">
+                  Digital Studio
+                </span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-sm">
-              Global remote digital agency helping businesses grow through fast web development,
-              digital marketing, SEO &amp; AI Search (GEO/AEO), and clean brand design.
+
+            <p className="text-sm leading-relaxed text-zinc-400 max-w-sm">
+              A senior 3-person global remote studio uniting Brand &amp; UI/UX Design,
+              Digital Marketing, and Custom Web Engineering into one focused growth sprint.
             </p>
-            <a
-              href="https://wa.me/2349030891731?text=Hi%20Brandsor%2C%20I%27d%20like%20to%20discuss%20a%20website%20or%20marketing%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-xs font-bold text-ink dark:text-ivory hover:border-primary hover:text-primary transition-colors"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-primary" />
-              Chat on WhatsApp (+234 903 089 1731)
-            </a>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={`mailto:${STUDIO_CONTACT.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-surface-dark px-4 py-2 text-xs font-medium text-zinc-200 hover:border-signal hover:text-signal transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-signal" />
+                {STUDIO_CONTACT.email}
+              </a>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+                <Globe className="w-3.5 h-3.5 text-zinc-500" />
+                Global Remote
+              </span>
+            </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Agency
+          {/* Studio Links */}
+          <div className="md:col-span-3 space-y-4">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              Studio
             </h3>
-            <ul className="space-y-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <ul className="space-y-3 text-sm text-zinc-300">
               <li>
-                <Link href="/#services" className="hover:text-primary transition-colors">
-                  Services &amp; Capabilities
+                <Link href="/#services" className="hover:text-signal transition-colors">
+                  Focused Sprints
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="hover:text-primary transition-colors">
-                  What We Build
+                <Link href="/work" className="hover:text-signal transition-colors">
+                  Selected Craft
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-primary transition-colors">
-                  Start a Project
+                <Link href="/#pod" className="hover:text-signal transition-colors">
+                  The 3-Person Pod
+                </Link>
+              </li>
+              <li>
+                <Link href="/#faq" className="hover:text-signal transition-colors">
+                  Questions
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Free Growth Tools
+          {/* Conversion Column */}
+          <div className="md:col-span-4 space-y-4">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              Start Here
             </h3>
-            <ul className="space-y-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <ul className="space-y-3 text-sm text-zinc-300">
               <li>
                 <Link
-                  href="/audit"
-                  className="inline-flex items-center gap-1 hover:text-primary transition-colors"
+                  href="/teardown"
+                  className="inline-flex items-center gap-1.5 text-signal hover:text-white font-medium transition-colors"
                 >
-                  2-Minute Website &amp; Marketing Audit
+                  Request a Free 3-Min Video Teardown
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/estimate"
-                  className="inline-flex items-center gap-1 hover:text-primary transition-colors"
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 hover:text-signal transition-colors"
                 >
-                  Interactive Scope &amp; Timeline Planner
+                  Start a Project (60-Second Brief)
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
+            <p className="text-xs text-zinc-500 leading-relaxed pt-1">
+              Direct senior responses {STUDIO_CONTACT.responseTime.toLowerCase()}.
+            </p>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            © {new Date().getFullYear()} Brandsor (brandsor.xyz) · Global Remote Digital Agency.
+        <div className="mt-12 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-zinc-500">
+            © {new Date().getFullYear()} Brandsor ({STUDIO_CONTACT.domain}). All rights reserved.
           </p>
           <SocialIcons />
         </div>

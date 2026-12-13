@@ -1,470 +1,355 @@
-export type CapabilityKind = "Core Service" | "Studio Concept";
+export type MockupVariant = "fintech" | "commerce" | "clinic";
 
-export interface CaseStudy {
+export interface PodMember {
+  id: "design" | "marketing" | "engineering";
+  index: string;
+  name: string;
+  role: string;
+  discipline: string;
+  monogram: string;
+  focus: string;
+  deliverables: string[];
+}
+
+export interface StudioSprint {
+  id: string;
+  index: string;
+  tag: string;
+  name: string;
+  badge?: string;
+  timeline: string;
+  summary: string;
+  idealFor: string;
+  deliverables: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface StudioConcept {
   slug: string;
+  badge: "Studio Concept";
   title: string;
-  client: string;
-  kind: CapabilityKind;
   category: string;
-  year: string;
+  industry: string;
   timeline: string;
   tagline: string;
-  heroBg: string;
-  heroAccent: string;
-  heroInk: string;
+  summary: string;
   challenge: string;
-  strategy: string;
-  execution: string;
-  outcomes: { metric: string; label: string }[];
+  approach: string;
+  disciplineBreakdown: {
+    design: string;
+    marketing: string;
+    engineering: string;
+  };
   deliverables: string[];
-  palette: { name: string; hex: string; role: string }[];
-  typography: { display: string; body: string; pairingNote: string };
-  beforePoints: string[];
-  afterPoints: string[];
+  metrics: { label: string; value: string }[];
+  mockupVariant: MockupVariant;
+  palette: string[];
 }
 
-export const AGENCY_SERVICES = [
-  {
-    id: "web-development",
-    tag: "01 · Engineering",
-    name: "Web Development & Conversion Sites",
-    timeline: "2–5 Weeks",
-    summary:
-      "Fast, mobile-first business websites, landing pages, and custom web apps engineered to load in under 2 seconds and turn visitors into real inquiries.",
-    bestFor: "Businesses tired of slow templates, broken forms, or sites that look unprofessional on phones.",
-    features: [
-      "Custom Next.js / modern web design built for mobile speed",
-      "Clear conversion copywriting & structured lead capture",
-      "Direct WhatsApp, booking calendar & email lead routing",
-      "Technical SEO, Core Web Vitals & clean analytics setup",
-      "100% ownership of your code, domain & hosting",
-    ],
-  },
-  {
-    id: "digital-marketing",
-    tag: "02 · Growth & Acquisition",
-    name: "Digital Marketing, Paid Ads & SEO / GEO",
-    badge: "Growth Engine",
-    timeline: "Ongoing or Campaign Sprint",
-    summary:
-      "Targeted Meta & Google Ads, conversion funnels, and modern SEO + AI Search (GEO / AEO) so qualified buyers actually find your business and book.",
-    bestFor: "Brands that already deliver great value but struggle with consistent traffic, leads, and visibility.",
-    features: [
-      "Meta (Instagram / Facebook) & Google Ads campaign strategy",
-      "Dedicated ad landing pages & conversion tracking setup",
-      "Search Engine Optimization (SEO) + AI Search (GEO / AEO)",
-      "Content direction, offer messaging & funnel optimization",
-      "Clear weekly reporting focused on real leads, not vanity likes",
-    ],
-  },
-  {
-    id: "brand-uiux",
-    tag: "03 · Visual Identity",
-    name: "Brand Identity, UI/UX & Creative Design",
-    timeline: "2–4 Weeks",
-    summary:
-      "Cohesive visual identity systems, UI/UX design, pitch decks, and social/motion creative so your business looks authoritative everywhere buyers see you.",
-    bestFor: "Growing companies replacing inconsistent DIY graphics with a clean, trustworthy visual standard.",
-    features: [
-      "Logo refinement, color hierarchy & typography systems",
-      "Website & app UI/UX design built for thumb-friendly reading",
-      "High-trust sales decks, social templates & ad creatives",
-      "Consistent visual rules your team can actually follow",
-      "Flexible custom scope for local & global remote teams",
-    ],
-  },
-];
-
-// Honest Studio Concepts & Capability Blueprints (zero fabricated client claims)
-export const AGENCY_CASE_STUDIES: CaseStudy[] = [
-  {
-    slug: "conversion-growth-funnel",
-    title: "High-Converting Service Website + Paid Ads Funnel",
-    client: "Service Growth Blueprint",
-    kind: "Core Service",
-    category: "Web Development + Digital Marketing",
-    year: "2026",
-    timeline: "3–4 Weeks",
-    tagline:
-      "How we combine a fast mobile landing page, clean Meta/Google ad tracking, and instant lead routing so ad spend produces booked calls instead of ghosted DMs.",
-    heroBg: "#0B192C",
-    heroAccent: "#F2A900",
-    heroInk: "#F8FAFC",
-    challenge:
-      "Many service businesses boost social posts or run ads straight to slow homepages or unmonitored inboxes. Buyers click, wait hours for a reply, and move on to a faster competitor.",
-    strategy:
-      "Pair dedicated campaign landing pages with clean pixel tracking, clear offer positioning, and automated instant lead confirmation so every qualified click gets an immediate path to book.",
-    execution:
-      "Custom mobile-first Next.js landing architecture, Meta/GA4 conversion events, plain-English objection handling, and direct WhatsApp + email lead routing.",
-    outcomes: [
-      { metric: "< 2.0s", label: "Target mobile page load speed for paid ad traffic" },
-      { metric: "1-Tap", label: "Direct qualification form + WhatsApp inquiry flow" },
-      { metric: "100%", label: "Full tracking visibility from ad click to real lead" },
-    ],
-    deliverables: [
-      "Conversion Landing Page Engineering",
-      "Meta & Google Ads Funnel Strategy",
-      "Pixel & Event Tracking Setup",
-      "SEO, GEO & AI Search Foundation",
-    ],
-    palette: [
-      { name: "Deep Slate", hex: "#0B192C", role: "Primary authority surface" },
-      { name: "Brandsor Gold", hex: "#F2A900", role: "Primary action highlight" },
-      { name: "Crisp White", hex: "#F8FAFC", role: "Readable conversion canvas" },
-      { name: "Steel Grey", hex: "#475569", role: "Supporting body copy" },
-    ],
-    typography: {
-      display: "Plus Jakarta Sans",
-      body: "Inter",
-      pairingNote: "Bold scannable headlines paired with crisp mobile-friendly paragraph sizing.",
-    },
-    beforePoints: [
-      "Paid traffic sent to cluttered homepages with 6 competing links",
-      "Zero conversion tracking to tell which ads actually bring buyers",
-      "Slow manual follow-up losing high-intent inquiries overnight",
-    ],
-    afterPoints: [
-      "Focused mobile landing page matched directly to ad promise",
-      "Clean conversion tracking across Meta, Google & email inquiries",
-      "Fast lead handoff directly to WhatsApp and inbox",
-    ],
-  },
-  {
-    slug: "solara-roasters",
-    title: "Specialty Coffee Identity & D2C Storefront Concept",
-    client: "Solara Roasters",
-    kind: "Studio Concept",
-    category: "Brand Direction + Storefront UX",
-    year: "2026",
-    timeline: "3 Weeks",
-    tagline:
-      "An internal Brandsor studio concept exploring warm packaging hierarchy, crisp mobile product cards, and direct subscription UX for consumer brands.",
-    heroBg: "#1F140E",
-    heroAccent: "#E07A38",
-    heroInk: "#FFF9F2",
-    challenge:
-      "Consumer and hospitality brands frequently struggle to stand out online when product pages look generic and packaging doesn't translate cleanly to phone screens.",
-    strategy:
-      "Build a bold typographic system with high-contrast flavor tags, warm editorial photography framing, and a repeatable layout grid across web and social ads.",
-    execution:
-      "Concept wordmark lockups, 4-color packaging palette, mobile D2C storefront hierarchy, and clean visual standards.",
-    outcomes: [
-      { metric: "Studio", label: "Transparent internal concept showcasing design craft" },
-      { metric: "AA+", label: "Accessible text contrast across packaging & mobile web" },
-      { metric: "Modular", label: "Repeatable layout grid ready for paid social campaigns" },
-    ],
-    deliverables: [
-      "Concept Wordmark & Monogram",
-      "Packaging & Social Creative Direction",
-      "Mobile D2C Storefront Wireframe",
-      "Typography & Color System",
-    ],
-    palette: [
-      { name: "Espresso Roast", hex: "#1F140E", role: "Primary dark surface" },
-      { name: "Oat Crema", hex: "#FFF9F2", role: "Editorial light canvas" },
-      { name: "Terracotta Bloom", hex: "#E07A38", role: "Accent & callouts" },
-      { name: "Warm Clay", hex: "#A88B73", role: "Supporting rules" },
-    ],
-    typography: {
-      display: "Plus Jakarta Sans",
-      body: "Inter",
-      pairingNote: "Heavy geometric titles balanced by calm, scannable product descriptions.",
-    },
-    beforePoints: [
-      "Generic product layouts indistinguishable from template stores",
-      "Inconsistent visuals between Instagram ads and checkout pages",
-      "Low mobile readability on flavor and shipping details",
-    ],
-    afterPoints: [
-      "Cohesive warm visual direction across ads, packaging & web",
-      "Clear thumb-friendly mobile product storytelling",
-      "High-contrast typography engineered for fast buyer trust",
-    ],
-  },
-  {
-    slug: "verve-estates",
-    title: "Property Advisory Brand & Lead Qualification Concept",
-    client: "Verve Estates",
-    kind: "Studio Concept",
-    category: "Brand Design + Lead Funnel Concept",
-    year: "2026",
-    timeline: "4 Weeks",
-    tagline:
-      "An internal studio concept demonstrating how real estate & advisory firms can replace noisy social flyers with architectural calm and pre-qualified leads.",
-    heroBg: "#0D1512",
-    heroAccent: "#C8A45D",
-    heroInk: "#F6F5F0",
-    challenge:
-      "High-ticket advisory and property brands often lose serious international buyers when their social flyers look loud and their inquiry process feels disorganized.",
-    strategy:
-      "Lead with architectural restraint, verified fact sheets, and a short 3-step qualification flow that gathers buyer timeline and preferences before scheduling a call.",
-    execution:
-      "Concept visual identity, clean property dossier cards, mobile inspection funnel, and SEO/GEO-friendly FAQ structure.",
-    outcomes: [
-      { metric: "Studio", label: "Transparent internal concept demonstrating B2B/property UX" },
-      { metric: "3-Step", label: "Guided buyer pre-qualification before booking" },
-      { metric: "Clean", label: "Structured fact sheets replacing cluttered promo flyers" },
-    ],
-    deliverables: [
-      "Advisory Brand Direction",
-      "Property Dossier & Web UI Concept",
-      "Lead Pre-Qualification Flow",
-      "Search & AI-Search Ready Copy Structure",
-    ],
-    palette: [
-      { name: "Deep Cypress", hex: "#0D1512", role: "Dark architectural canvas" },
-      { name: "Limestone", hex: "#F6F5F0", role: "Clean dossier surface" },
-      { name: "Brushed Brass", hex: "#C8A45D", role: "Prestige trim & buttons" },
-      { name: "Muted Sage", hex: "#5C6B63", role: "Property metadata" },
-    ],
-    typography: {
-      display: "Plus Jakarta Sans",
-      body: "Inter",
-      pairingNote: "Measured whitespace and hairline dividers communicate institutional credibility.",
-    },
-    beforePoints: [
-      "Loud promotional flyers lowering perceived deal quality",
-      "Unqualified inquiries draining sales team afternoons",
-      "Scattered brand colors across brokers and listings",
-    ],
-    afterPoints: [
-      "Calm architectural visual language built for serious buyers",
-      "Guided inquiry flow capturing intent and timeline upfront",
-      "Consistent identity across web, decks, and ad campaigns",
-    ],
-  },
-];
-
-export const AGENCY_PROCESS = [
-  {
-    step: "01",
-    week: "Week 1",
-    title: "Discovery, Audit & Strategy",
-    detail:
-      "We map your audience, find where your current website or marketing leaks trust, and agree on one clear roadmap before starting.",
-  },
-  {
-    step: "02",
-    week: "Week 2",
-    title: "Design, Copy & Direction",
-    detail:
-      "We align your visual identity, page structure, messaging, and marketing angle so everything feels consistent on mobile and desktop.",
-  },
-  {
-    step: "03",
-    week: "Weeks 3–4",
-    title: "Build, SEO / GEO & Tracking",
-    detail:
-      "We engineer your fast website, wire clean conversion tracking, set up SEO & AI Search (GEO/AEO) fundamentals, and test every form.",
-  },
-  {
-    step: "04",
-    week: "Launch+",
-    title: "Launch & Growth Optimization",
-    detail:
-      "We go live cleanly, hand over full ownership, and optionally run ongoing digital marketing, paid ads, and conversion improvements.",
-  },
-];
-
-export const AGENCY_FAQS = [
-  {
-    q: "What services does Brandsor offer?",
-    a: "Brandsor is a global remote digital agency combining Web Development, Digital Marketing (Meta & Google Ads, funnels, SEO, GEO & AI Search), and Brand / UI-UX Design. You can hire us for one focused sprint or a complete web-and-growth setup.",
-  },
-  {
-    q: "Where is Brandsor based, and do you work with international clients?",
-    a: "We operate fully remote and work with businesses globally across the UK, US, Canada, Europe, and Africa. All discovery calls, updates, and handoffs run smoothly across time zones.",
-  },
-  {
-    q: "How does pricing work?",
-    a: "Every business is at a different stage, so we do not force a rigid one-size-fits-all dollar tier. Tell us your goals and current stage via our Scope Planner or Contact form, and we will send a fair, transparent custom quote tailored to your exact deliverables.",
-  },
-  {
-    q: "Do you handle SEO and AI Search (GEO / AEO)?",
-    a: "Yes. Every website we engineer ships with clean technical SEO, fast mobile load times, structured schema markup (JSON-LD), and clear plain-English content structured so Google, Bing, ChatGPT, Perplexity, and Gemini can accurately read and recommend your business.",
-  },
-  {
-    q: "Do we keep full ownership of our website, domain, and ad accounts?",
-    a: "100% yes. Your domain, website repository, design assets, and ad accounts belong directly to your business — zero lock-in.",
-  },
-  {
-    q: "How fast can we launch?",
-    a: "Focused landing pages, audits, or marketing campaign setups typically launch in 1–2 weeks. Full custom websites and brand systems usually wrap in 3–5 weeks depending on scope.",
-  },
-];
-
-export interface AuditQuestion {
-  id: string;
-  category: "Clarity" | "Visual Trust" | "Mobile Speed" | "SEO & Marketing" | "Lead Capture";
-  question: string;
-  fixHint: string;
+export interface StudioFaq {
+  q: string;
+  a: string;
 }
 
-export const AUDIT_QUESTIONS: AuditQuestion[] = [
-  {
-    id: "q1",
-    category: "Clarity",
-    question: "Can a cold stranger tell what you sell and who it is for within 5 seconds of landing?",
-    fixHint: "Replace vague slogans at the top of your homepage with a plain 1-sentence outcome headline.",
-  },
-  {
-    id: "q2",
-    category: "Clarity",
-    question: "Does your copy explain clear business outcomes instead of confusing industry jargon?",
-    fixHint: "Rewrite service sections around the exact customer problems you solve in everyday language.",
-  },
-  {
-    id: "q3",
-    category: "Visual Trust",
-    question: "Do your website, social graphics, and ad creatives share consistent colors and typography?",
-    fixHint: "Standardize on one cohesive color palette and font pairing across web and social.",
-  },
-  {
-    id: "q4",
-    category: "Visual Trust",
-    question: "Does your website look credible enough to justify your prices to a first-time buyer?",
-    fixHint: "Clean up layout spacing, remove stock clutter, and display transparent process and FAQs.",
-  },
-  {
-    id: "q5",
-    category: "Mobile Speed",
-    question: "Does your homepage load cleanly in under 3 seconds on mobile data without office Wi-Fi?",
-    fixHint: "Compress heavy images, strip bloated scripts, and optimize mobile first paint.",
-  },
-  {
-    id: "q6",
-    category: "Mobile Speed",
-    question: "Are headlines, menus, and buttons effortless to read and tap with one thumb on a phone?",
-    fixHint: "Increase mobile button tap targets and eliminate awkward horizontal overflow.",
-  },
-  {
-    id: "q7",
-    category: "SEO & Marketing",
-    question: "Does your site show up clearly on Google and AI Search tools (ChatGPT, Gemini, Perplexity) when buyers search your service?",
-    fixHint: "Add structured metadata, FAQ schema, clear service pages, and an llms.txt summary.",
-  },
-  {
-    id: "q8",
-    category: "SEO & Marketing",
-    question: "If you run Meta or Google Ads, do clicks land on a dedicated page with conversion tracking?",
-    fixHint: "Route ad traffic to a focused campaign landing page with verified pixel & event tracking.",
-  },
-  {
-    id: "q9",
-    category: "Lead Capture",
-    question: "Do you guide visitors toward ONE obvious next step instead of 5 competing buttons?",
-    fixHint: "Pick one flagship CTA across your navbar and hero (Book Call, Free Audit, or WhatsApp).",
-  },
-  {
-    id: "q10",
-    category: "Lead Capture",
-    question: "Have you tested your own contact form this month and confirmed inquiries actually arrive fast?",
-    fixHint: "Verify your form database + email notifications so zero leads fail silently.",
-  },
-];
+export interface StudioProcessStep {
+  step: string;
+  phase: string;
+  title: string;
+  detail: string;
+}
 
-export const ESTIMATOR_BASE_OPTIONS = [
+// Placeholder studio email cleanly noted for global agency inquiries
+export const STUDIO_CONTACT = {
+  email: "hello@brandsor.xyz",
+  domain: "brandsor.xyz",
+  responseTime: "Within 24 business hours",
+  location: "Global Remote · Worldwide",
+} as const;
+
+export const STUDIO_POD: PodMember[] = [
   {
-    id: "website",
-    name: "Conversion Website / Landing Page",
-    desc: "Fast mobile-first website engineered with clean copy, SEO/GEO fundamentals & lead routing",
-    weeks: 3,
+    id: "design",
+    index: "01",
+    name: "Design Lead",
+    role: "Brand Identity & UI/UX Designer",
+    discipline: "Visual Direction & Interface Craft",
+    monogram: "DS",
+    focus:
+      "Shapes the visual authority of your brand—from typography, color architecture, and interface systems to high-converting ad creative that earns instant buyer trust.",
+    deliverables: [
+      "Brand identity systems & visual direction",
+      "Desktop & mobile-first UI/UX architecture",
+      "High-contrast ad creatives & pitch collateral",
+    ],
   },
   {
     id: "marketing",
-    name: "Digital Marketing, Paid Ads & Funnel",
-    desc: "Meta / Google Ads strategy, conversion landing page, tracking setup & lead generation",
-    weeks: 2,
+    index: "02",
+    name: "Growth Lead",
+    role: "Digital Marketer & Paid Acquisition",
+    discipline: "Offer Positioning & Demand Capture",
+    monogram: "MK",
+    focus:
+      "Translates your expertise into crisp positioning, high-intent Meta and Google Ads campaigns, and structured landing funnels built to turn cold clicks into qualified calls.",
+    deliverables: [
+      "Offer positioning & conversion messaging",
+      "Meta & Google Ads campaign architecture",
+      "Funnel analytics, testing & weekly lead reporting",
+    ],
   },
   {
-    id: "full-growth",
-    name: "Website + Digital Marketing + Branding",
-    desc: "Complete agency engagement combining visual direction, custom site, SEO/GEO & paid acquisition",
-    weeks: 5,
-  },
-  {
-    id: "brand-uiux",
-    name: "Brand Identity & UI/UX Design",
-    desc: "Cohesive visual identity, UI/UX design system, pitch decks & ad creative templates",
-    weeks: 3,
+    id: "engineering",
+    index: "03",
+    name: "Marvellous",
+    role: "Lead Web Engineer",
+    discipline: "Frontend Architecture, Speed & Search",
+    monogram: "MA",
+    focus:
+      "Engineers custom Next.js websites and campaign landing systems that load in around a second on mobile, wire pixel-perfect conversion tracking, and stay discoverable across Google and AI search.",
+    deliverables: [
+      "Custom Next.js & TypeScript web engineering",
+      "Sub-1.5s Core Web Vitals & clean conversion tracking",
+      "Technical SEO, structured schema & AI search readiness",
+    ],
   },
 ];
 
-export const ESTIMATOR_ADDONS = [
-  { id: "seo-geo", label: "Intense SEO, GEO & AI Search Optimization (Schema + llms.txt)", addWeeks: 1 },
-  { id: "paid-ads", label: "Meta / Google Ads Campaign Setup & Pixel Tracking", addWeeks: 1 },
-  { id: "interactive-tool", label: "Interactive Lead Magnet (Audit Quiz or Scope Tool)", addWeeks: 1 },
-  { id: "creative-kit", label: "Social Ad Creatives & Pitch Deck Design", addWeeks: 1 },
-];
-
-export const ESTIMATOR_TIMELINES = [
-  { id: "asap", label: "ASAP / Priority Sprint", weekDelta: -1 },
-  { id: "standard", label: "Standard 3–5 Week Pace", weekDelta: 0 },
-  { id: "flexible", label: "Flexible / Exploring Options", weekDelta: 1 },
-];
-
-export interface DemoBrandPortal {
-  slug: string;
-  brandName: string;
-  tagline: string;
-  industry: string;
-  updatedAt: string;
-  heroBg: string;
-  heroAccent: string;
-  heroInk: string;
-  markSvg: string;
-  summary: string;
-  colors: { name: string; hex: string; role: string; usage: string }[];
-  fonts: {
-    display: string;
-    body: string;
-    mono: string;
-    sampleHeadline: string;
-    sampleBody: string;
-  };
-  voiceRules: string[];
-  dos: string[];
-  donts: string[];
-}
-
-export const DEMO_BRAND_PORTALS: DemoBrandPortal[] = [
+export const STUDIO_SPRINTS: StudioSprint[] = [
   {
-    slug: "solara-roasters",
-    brandName: "Solara Roasters",
-    tagline: "Single-origin warmth, roasted daily.",
-    industry: "Specialty Coffee Concept",
-    updatedAt: "Studio Concept",
-    heroBg: "#1F140E",
-    heroAccent: "#E07A38",
-    heroInk: "#FFF9F2",
-    markSvg: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" rx="20" fill="#E07A38"/><circle cx="40" cy="40" r="21" stroke="#1F140E" stroke-width="5"/><path d="M40 19C34 29 34 51 40 61" stroke="#1F140E" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+    id: "brand-conversion-site",
+    index: "01",
+    tag: "Design + Engineering",
+    name: "Brand & High-Converting Website",
+    timeline: "3–4 Weeks",
     summary:
-      "Internal studio concept demonstrating how approved logos, color codes, and voice guidelines can live in one clean link.",
-    colors: [
-      { name: "Espresso Ink", hex: "#1F140E", role: "Primary", usage: "Primary text, dark backgrounds, headers" },
-      { name: "Oat Crema", hex: "#FFF9F2", role: "Canvas", usage: "Labels, light web sections, cards" },
-      { name: "Terracotta Bloom", hex: "#E07A38", role: "Accent", usage: "Buttons, badges, highlights" },
-      { name: "Warm Clay", hex: "#A88B73", role: "Muted", usage: "Borders and supporting copy" },
+      "A complete visual elevation and custom-engineered website built to command higher prices, load effortlessly on mobile, and turn serious visitors into booked inquiries.",
+    idealFor:
+      "Growing companies outgrowing dated templates or looking to elevate market credibility before scaling outreach.",
+    deliverables: [
+      "Visual identity refinement, typography & color system",
+      "Conversion-focused copy structure & page hierarchy",
+      "Custom Next.js build tuned for 95+ Lighthouse scores",
+      "Technical SEO, structured JSON-LD & AI search readiness",
+      "Direct CRM, email, and calendar lead routing",
     ],
-    fonts: {
-      display: "Plus Jakarta Sans (Bold 800)",
-      body: "Inter (Regular / Medium)",
-      mono: "JetBrains Mono",
-      sampleHeadline: "Bright citrus. Velvet cocoa finish.",
-      sampleBody: "Every product card leads with plain taste cues before origin specs.",
-    },
-    voiceRules: [
-      "Describe products in plain everyday language.",
-      "Keep mobile headlines under 6 words.",
-      "Maintain warm confidence without exclamation overload.",
+    ctaLabel: "Scope This Sprint",
+    ctaHref: "/contact?sprint=brand-website",
+  },
+  {
+    id: "paid-ads-landing-engine",
+    index: "02",
+    tag: "Marketing + Engineering",
+    name: "Paid Ads & Landing Page Engine",
+    badge: "Fastest Pipeline",
+    timeline: "2–3 Weeks",
+    summary:
+      "Focused Meta and Google acquisition paired with a purpose-built landing page and verified conversion tracking—so every ad dollar maps directly to real pipeline.",
+    idealFor:
+      "Teams with a proven offer who want predictable, measurable inbound leads instead of sending paid traffic to a slow homepage.",
+    deliverables: [
+      "Offer angle research & 3–5 ad creative concepts",
+      "Dedicated mobile-first campaign landing page",
+      "Meta Pixel, Conversions API & GA4 event verification",
+      "Campaign launch architecture across Meta or Google",
+      "Lead-focused performance dashboard & optimization",
     ],
-    dos: [
-      "Keep clear breathing room around the primary mark.",
-      "Maintain high contrast on dark and light cards.",
+    ctaLabel: "Build Your Funnel",
+    ctaHref: "/contact?sprint=paid-ads-engine",
+  },
+  {
+    id: "full-growth-pod",
+    index: "03",
+    tag: "All 3 Specialists",
+    name: "Full 3-Person Growth Pod",
+    timeline: "4–6 Weeks + Ongoing",
+    summary:
+      "Our flagship end-to-end engagement. Designer, Marketer, and Engineer collaborate from day one to align your brand perception, web platform, search visibility, and paid growth.",
+    idealFor:
+      "Ambitious founders launching a flagship product, entering new markets, or replacing three disconnected agencies with one senior team.",
+    deliverables: [
+      "Complete brand identity & modular web design system",
+      "Multi-page custom Next.js website + campaign landers",
+      "Full-funnel Meta & Google Ads strategy & creative kit",
+      "Search & AI-search architecture (schema, sitemap, llms.txt)",
+      "Direct async channel with all 3 senior leads—zero account managers",
     ],
-    donts: [
-      "Never stretch or add heavy drop shadows to the mark.",
-      "Never mix unrelated neon colors into campaigns.",
-    ],
+    ctaLabel: "Partner With the Pod",
+    ctaHref: "/contact?sprint=full-growth-pod",
   },
 ];
+
+export const STUDIO_CONCEPTS: StudioConcept[] = [
+  {
+    slug: "kestrel-treasury",
+    badge: "Studio Concept",
+    title: "Kestrel Treasury — B2B Liquidity Platform & Acquisition Funnel",
+    category: "Web Engineering + Brand UI + B2B Growth",
+    industry: "B2B Fintech & Treasury",
+    timeline: "4-Week Sprint Spec",
+    tagline:
+      "An institutional web presence and demo-qualification engine built for modern cross-border finance teams.",
+    summary:
+      "Designed and architected to demonstrate how high-trust B2B platforms replace dense feature tables with interactive product proof, crisp mobile speed, and frictionless demo qualification.",
+    challenge:
+      "B2B financial platforms routinely lose CFO and finance-lead buyers in the first ten seconds—either burying product value under abstract jargon or routing high-intent search clicks into bloated 12-field contact forms.",
+    approach:
+      "We paired restrained architectural dark-mode UI with live-feeling product telemetry above the fold, plain-English compliance cues, and a focused two-step demo booking flow aligned directly to LinkedIn and Search ad intent.",
+    disciplineBreakdown: {
+      design:
+        "Dark architectural interface language with tabular monospace numerals, restrained gold action cues, and interactive dashboard framing that proves product maturity on sight.",
+      marketing:
+        "Segmented ad messaging for CFOs versus Operations leads, paired with a dedicated high-intent search landing page and objection-handling proof strips.",
+      engineering:
+        "Static-first Next.js architecture with zero-layout-shift SVG charting, crisp sub-second first paint, and server-verified conversion event tracking.",
+    },
+    deliverables: [
+      "Institutional Visual Direction & Component System",
+      "Interactive Product Showcase & Marketing Site",
+      "LinkedIn & Search Ad Creative Angles",
+      "2-Step Demo Qualification & Event Tracking",
+    ],
+    metrics: [
+      { value: "99/100", label: "Target Lighthouse Performance" },
+      { value: "< 1.0s", label: "Mobile First Contentful Paint" },
+      { value: "2-Step", label: "Qualified Demo Booking Flow" },
+      { value: "3 Ad Angles", label: "CFO & Ops Paid Creative Variants" },
+    ],
+    mockupVariant: "fintech",
+    palette: ["#0A0F1A", "#141D2E", "#F2A900", "#F8FAFC"],
+  },
+  {
+    slug: "atelier-solara",
+    badge: "Studio Concept",
+    title: "Atelier Solara — Specialty Coffee D2C Flagship & Paid Social Kit",
+    category: "Brand Direction + Storefront UX + Paid Social",
+    industry: "Consumer Goods & Hospitality",
+    timeline: "3-Week Sprint Spec",
+    tagline:
+      "Tactile packaging hierarchy, thumb-first mobile product storytelling, and cohesive Meta ad creative for modern D2C brands.",
+    summary:
+      "A flagship consumer brand exploration aligning packaging typography, high-contrast mobile product cards, and scroll-stopping Reels creative into a single unified purchase journey.",
+    challenge:
+      "Direct-to-consumer brands frequently experience steep drop-offs between social ads and product pages when visual tone breaks, subscription benefits feel buried, and mobile product pages lag on cellular connections.",
+    approach:
+      "We designed a warm, high-contrast editorial system where the Meta ad visual language flows seamlessly into a fast mobile storefront—leading with clear tasting notes, transparent subscription savings, and one-thumb cart actions.",
+    disciplineBreakdown: {
+      design:
+        "Warm espresso and oat-alabaster palette, crisp editorial typography, custom tin/packaging visual hierarchy, and thumb-zone mobile commerce ergonomics.",
+      marketing:
+        "Three distinct Meta Reels & Stories creative hooks (origin craft, freshness guarantee, subscription savings) mapped directly to matching landing copy.",
+      engineering:
+        "Image-optimized storefront shell engineered for cellular speed, instant variant switching, and clean AddToCart + Purchase Conversions API instrumentation.",
+    },
+    deliverables: [
+      "Packaging & Editorial Brand System",
+      "Mobile-First Product & Subscription UX",
+      "Meta Reels & Carousel Ad Creative Kit",
+      "Conversions API & Checkout Event Spec",
+    ],
+    metrics: [
+      { value: "98/100", label: "Mobile Storefront Speed Target" },
+      { value: "< 1.1s", label: "Cellular Product Page Load" },
+      { value: "WCAG AA+", label: "Contrast Across Light & Dark UI" },
+      { value: "4 Formats", label: "Unified Web, Packaging & Ad Kit" },
+    ],
+    mockupVariant: "commerce",
+    palette: ["#1B130F", "#FAF6F0", "#D96B27", "#786457"],
+  },
+  {
+    slug: "meridian-health",
+    badge: "Studio Concept",
+    title: "Meridian Health — Private Clinic Brand & Patient Booking Engine",
+    category: "UI/UX Design + Conversion Site + Local & AI Search",
+    industry: "Private Healthcare & Diagnostics",
+    timeline: "3-Week Sprint Spec",
+    tagline:
+      "Calm clinical authority paired with a guided 3-step appointment booking experience and structured local discovery.",
+    summary:
+      "Built to illustrate how modern clinics and high-trust advisory practices replace cluttered directories and phone-only booking with serene visual clarity and measurable patient acquisition.",
+    challenge:
+      "Private healthcare and specialist practices often rely on outdated websites that fail to reassure first-time patients, hide appointment availability, and miss high-intent Google and AI-assistant searches.",
+    approach:
+      "We combined serene botanical-slate visual restraint with an immediate 3-step booking intake right in the hero, transparent clinician cues, and clean structured data so both search engines and patients get answers instantly.",
+    disciplineBreakdown: {
+      design:
+        "Calm porcelain and deep-slate palette with accessible typography, reassuring clinician profiles, and a zero-clutter patient intake card.",
+      marketing:
+        "High-intent Google Search campaign structure targeting treatment-ready queries, paired with clear trust signals and fast callback expectations.",
+      engineering:
+        "Accessible, keyboard-navigable booking flow with structured MedicalClinic & FAQ schema, fast mobile performance, and verified lead-source attribution.",
+    },
+    deliverables: [
+      "Calm Clinical Identity & Visual Hierarchy",
+      "3-Step Guided Patient Booking Interface",
+      "Google Search Campaign & Landing Architecture",
+      "Local SEO & AI Search Structured Schema",
+    ],
+    metrics: [
+      { value: "99/100", label: "Accessibility & Speed Target" },
+      { value: "< 1.1s", label: "Mobile First Paint Target" },
+      { value: "3-Step", label: "Guided Appointment Intake Flow" },
+      { value: "100%", label: "Tracked Call & Form Attribution" },
+    ],
+    mockupVariant: "clinic",
+    palette: ["#0E1715", "#F4F6F4", "#2A6F5B", "#C89B3C"],
+  },
+];
+
+export const STUDIO_PROCESS: StudioProcessStep[] = [
+  {
+    step: "01",
+    phase: "Days 1–4",
+    title: "Teardown & Growth Blueprint",
+    detail:
+      "All three leads audit your brand perception, website speed, and acquisition funnel together—delivering one clear sprint roadmap before any pixels or code move.",
+  },
+  {
+    step: "02",
+    phase: "Week 1–2",
+    title: "Visual Direction & Messaging",
+    detail:
+      "Our Designer and Marketer lock your interface hierarchy, visual system, conversion copy, and ad angles in parallel so design and demand reinforce each other.",
+  },
+  {
+    step: "03",
+    phase: "Weeks 2–4",
+    title: "Engineering, Tracking & Search",
+    detail:
+      "Our Engineer ships your custom Next.js build, optimizes mobile performance, wires verified pixel and analytics events, and structures technical SEO and AI search readiness.",
+  },
+  {
+    step: "04",
+    phase: "Launch & Scale",
+    title: "Go Live & Optimize Pipeline",
+    detail:
+      "We launch cleanly with full asset ownership in your hands—then optionally stay on to run paid acquisition, test creative angles, and compound conversion rate.",
+  },
+];
+
+export const STUDIO_FAQS: StudioFaq[] = [
+  {
+    q: "How is Brandsor different from a traditional agency or solo freelancers?",
+    a: "Instead of hiring three disconnected freelancers or paying an agency layer of account managers, you work directly with our 3-person senior pod: one Lead Engineer, one Brand & UI/UX Designer, and one Digital Marketer. Strategy, visual craft, code, and paid acquisition move in lockstep from day one.",
+  },
+  {
+    q: "What do I actually get in the Free 3-Minute Video Teardown?",
+    a: "Send us your website, landing page, or active ad link. Within 48 hours, our pod records a concise, custom video walking through the top three visual, messaging, and technical fixes that will immediately lift buyer trust and lead conversion—yours to keep with zero obligation.",
+  },
+  {
+    q: "Do you work with companies outside your time zone?",
+    a: "Yes. Brandsor is a global remote studio partnering with founders and teams across North America, the UK, Europe, and Africa. We run crisp async Loom updates alongside scheduled live milestones that fit cleanly into your calendar.",
+  },
+  {
+    q: "How are engagements scoped and priced?",
+    a: "Because a focused landing-page-and-ads engine requires a very different scope from a full brand and multi-page web build, we quote fixed sprint proposals after reviewing your goals. Share a quick brief on our Contact page and we will reply with clear deliverables, timeline, and investment within 24 hours.",
+  },
+  {
+    q: "Do we keep full ownership of our website, design files, and ad accounts?",
+    a: "Always. Upon completion, 100% of the source code repository, domain configuration, design assets, and advertising accounts live directly under your company's ownership.",
+  },
+];
+
+export function getConceptBySlug(slug: string): StudioConcept | undefined {
+  return STUDIO_CONCEPTS.find((c) => c.slug === slug);
+}

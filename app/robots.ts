@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot",
         ],
         allow: "/",
-        disallow: ["/api/", "/dashboard", "/auth", "/brands/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://brandsor.xyz/sitemap.xml",

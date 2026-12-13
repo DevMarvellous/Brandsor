@@ -1,32 +1,54 @@
-import { Twitter, Instagram, Github, Linkedin, type LucideIcon } from "lucide-react";
+import { Linkedin, Instagram, Mail, Globe, type LucideIcon } from "lucide-react";
+import { STUDIO_CONTACT } from "@/lib/agency-data";
 
 export type SocialLink = {
   label: string;
-  handle: string;
   href: string;
   Icon: LucideIcon;
+  external?: boolean;
 };
 
+// Dedicated Brandsor studio channels (placeholder social URLs ready for official handles)
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", handle: "@marveldevelops_", href: "https://x.com/marveldevelops_", Icon: Twitter },
-  { label: "Instagram", handle: "@marvel.develops", href: "https://instagram.com/marvel.develops", Icon: Instagram },
-  { label: "LinkedIn", handle: "Marvellous Adepoju", href: "https://www.linkedin.com/in/marveldevelops", Icon: Linkedin },
-  { label: "GitHub", handle: "DevMarvellous", href: "https://github.com/DevMarvellous", Icon: Github },
+  {
+    label: "Email Brandsor",
+    href: `mailto:${STUDIO_CONTACT.email}`,
+    Icon: Mail,
+    external: false,
+  },
+  {
+    label: "Brandsor on LinkedIn",
+    href: "https://www.linkedin.com/company/brandsor",
+    Icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "Brandsor on Instagram",
+    href: "https://instagram.com/brandsor.xyz",
+    Icon: Instagram,
+    external: true,
+  },
+  {
+    label: "Brandsor Website",
+    href: "https://brandsor.xyz",
+    Icon: Globe,
+    external: true,
+  },
 ];
 
 export default function SocialIcons() {
   return (
-    <div className="flex items-center gap-4 text-zinc-500 dark:text-zinc-400">
-      {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+    <div className="flex items-center gap-3">
+      {SOCIAL_LINKS.map(({ label, href, Icon, external }) => (
         <a
           key={label}
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
           aria-label={label}
-          className="hover:text-primary transition-colors"
+          className="w-9 h-9 rounded-full border border-white/10 bg-surface-dark text-zinc-400 hover:border-signal/60 hover:text-signal flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
         >
-          <Icon className="w-5 h-5" />
+          <Icon className="w-4 h-4" />
         </a>
       ))}
     </div>

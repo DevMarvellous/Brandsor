@@ -28,25 +28,24 @@ const jbmono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Brandsor — Global Remote Web Development, Digital Marketing & Brand Agency",
+    default: "Brandsor — Global Remote Web Engineering, Design & Growth Studio",
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a global remote digital agency combining fast web development, digital marketing (Meta & Google Ads), SEO, GEO & AI Search (AEO), and brand & UI/UX design.",
+    "Brandsor is a senior 3-person global remote digital agency uniting custom web engineering, brand and UI/UX design, and paid growth marketing into one focused sprint.",
   keywords: [
-    "global remote digital agency",
-    "web development agency",
-    "digital marketing agency",
-    "brand identity and UI/UX design",
-    "SEO GEO AEO AI search agency",
-    "conversion website design",
-    "Meta and Google Ads funnel agency",
     "Brandsor",
+    "global remote digital agency",
+    "boutique web design and development studio",
+    "conversion website engineering",
+    "brand identity and UI/UX design",
+    "paid ads and landing page agency",
+    "SEO and AI search optimization",
   ],
-  authors: [{ name: "Brandsor" }],
+  authors: [{ name: "Brandsor Studio" }],
   creator: "Brandsor",
   publisher: "Brandsor",
-  category: "Digital Marketing & Web Development Agency",
+  category: "Digital Agency & Web Engineering Studio",
   formatDetection: {
     email: false,
     address: false,
@@ -60,34 +59,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://brandsor.xyz",
-    title: "Brandsor — Web Development, Digital Marketing & Brand Design Agency",
+    title: "Brandsor — Senior Web Engineering, Brand Design & Paid Growth Studio",
     description:
-      "Global remote digital agency building high-converting websites, paid growth funnels, SEO/GEO/AEO visibility, and cohesive brand identities.",
+      "One senior 3-person pod—Engineer, Designer, and Digital Marketer—building high-converting websites, visual identities, and measurable acquisition funnels worldwide.",
     siteName: "Brandsor",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Brandsor — Global Remote Digital Agency",
-        type: "image/png",
-      },
-      {
-        url: "/og-whatsapp.png",
-        width: 400,
-        height: 400,
-        alt: "Brandsor Agency",
+        alt: "Brandsor — Global Remote Digital Studio",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandsor — Global Remote Digital Agency",
+    title: "Brandsor — Global Remote Web Engineering, Design & Growth Studio",
     description:
-      "Web development, digital marketing, SEO/GEO/AEO, and brand design built to convert serious buyers worldwide.",
+      "One senior 3-person pod building high-converting websites, visual identities, and paid growth funnels for ambitious teams worldwide.",
     images: ["/og-image.png"],
-    creator: "@marveldevelops_",
   },
   robots: {
     index: true,
@@ -102,6 +93,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.png", sizes: "32x32", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
@@ -110,7 +102,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-const AGENCY_SCHEMA_JSONLD = {
+// Placeholder Brandsor studio email (hello@brandsor.xyz) & clean studio entity schema
+const STUDIO_SCHEMA_JSONLD = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -118,20 +111,16 @@ const AGENCY_SCHEMA_JSONLD = {
       "@id": "https://brandsor.xyz/#organization",
       name: "Brandsor",
       url: "https://brandsor.xyz",
+      email: "hello@brandsor.xyz",
       logo: {
         "@type": "ImageObject",
         url: "https://brandsor.xyz/icon-512.png",
       },
-      sameAs: [
-        "https://x.com/marveldevelops_",
-        "https://instagram.com/marvel.develops",
-        "https://www.linkedin.com/in/marveldevelops",
-        "https://github.com/DevMarvellous",
-      ],
       contactPoint: [
         {
           "@type": "ContactPoint",
-          contactType: "sales",
+          contactType: "new business",
+          email: "hello@brandsor.xyz",
           url: "https://brandsor.xyz/contact",
           availableLanguage: ["English"],
         },
@@ -140,21 +129,18 @@ const AGENCY_SCHEMA_JSONLD = {
     {
       "@type": "ProfessionalService",
       "@id": "https://brandsor.xyz/#service",
-      name: "Brandsor Digital Agency",
+      name: "Brandsor Digital Studio",
       url: "https://brandsor.xyz",
       image: "https://brandsor.xyz/og-image.png",
       description:
-        "Global remote digital agency providing web development, digital marketing, Meta & Google Ads, SEO, GEO & AI Search optimization, and brand & UI/UX design.",
+        "Global remote digital agency combining senior web engineering, brand and UI/UX design, paid acquisition campaigns, and search discoverability under one 3-person pod.",
       areaServed: "Worldwide",
       serviceType: [
-        "Web Development",
-        "Conversion Website Design",
-        "Digital Marketing",
-        "Paid Ads & Funnel Strategy",
-        "Search Engine Optimization (SEO)",
-        "Generative Engine Optimization (GEO)",
-        "Answer Engine Optimization (AEO)",
+        "Web Engineering & Conversion Websites",
         "Brand Identity & UI/UX Design",
+        "Digital Marketing & Paid Growth",
+        "Campaign Landing Pages & Conversion Tracking",
+        "Technical SEO & AI Search Readiness",
       ],
       provider: { "@id": "https://brandsor.xyz/#organization" },
     },
@@ -176,23 +162,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${inter.variable} ${jakarta.variable} ${jbmono.variable}`}
     >
       <head>
         <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`,
-          }}
-        />
-        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(AGENCY_SCHEMA_JSONLD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STUDIO_SCHEMA_JSONLD) }}
         />
         <meta property="og:site_name" content="Brandsor" />
-        <meta name="theme-color" content="#F2A900" />
+        <meta name="theme-color" content="#09090B" />
       </head>
-      <body className="font-sans bg-ivory text-ink dark:bg-ink dark:text-ivory min-h-screen overflow-x-clip antialiased transition-colors duration-200">
+      <body className="font-sans bg-alabaster text-obsidian min-h-screen overflow-x-clip antialiased">
         {children}
       </body>
     </html>
