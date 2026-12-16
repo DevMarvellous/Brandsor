@@ -1,4 +1,4 @@
-"use client";
+  "use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -132,20 +132,15 @@ export default function TeardownForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-[24px] bg-alabaster border border-black/[0.08] p-6 sm:p-8 space-y-6"
+        className="rounded-[24px] bg-surface-light border border-black/[0.08] p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-start gap-3.5">
           <span className="w-11 h-11 rounded-2xl bg-obsidian text-signal flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </span>
-          <div className="space-y-1">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-              Teardown Queued
-            </p>
-            <h3 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
-              Your 3-minute video is on our pod&apos;s board.
-            </h3>
-          </div>
+          <h3 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
+            Your 3-minute video is on our pod&apos;s board.
+          </h3>
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
@@ -158,8 +153,8 @@ export default function TeardownForm() {
         </p>
 
         <div className="rounded-2xl bg-white border border-black/[0.08] p-4 space-y-2.5 text-xs text-zinc-600">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian">
-            What Happens Next
+          <p className="font-display text-sm font-bold text-obsidian">
+            What happens next
           </p>
           <p>1. All three leads audit your visual trust, offer funnel, and mobile speed.</p>
           <p>2. We record one focused 3-minute walkthrough with concrete next steps.</p>
@@ -204,9 +199,6 @@ export default function TeardownForm() {
       </div>
 
       <div className="space-y-1.5 pb-2 border-b border-black/[0.08]">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-          Request Your Video · Takes 30 Seconds
-        </p>
         <h2 className="font-display font-bold text-2xl tracking-tight text-obsidian">
           Where should we send your teardown?
         </h2>
@@ -227,9 +219,9 @@ export default function TeardownForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="teardown-name"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
-            Your Name <span className="text-amber-ink">*</span>
+            Your name *
           </label>
           <input
             id="teardown-name"
@@ -245,7 +237,7 @@ export default function TeardownForm() {
             placeholder="Alex Morgan"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "teardown-name-error" : undefined}
-            className={`w-full min-h-[46px] rounded-xl border bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
+            className={`w-full min-h-[46px] rounded-xl border bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
               errors.name ? "border-red-500" : "border-black/15 hover:border-black/30"
             }`}
           />
@@ -259,9 +251,9 @@ export default function TeardownForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="teardown-email"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
-            Work Email <span className="text-amber-ink">*</span>
+            Work email *
           </label>
           <input
             id="teardown-email"
@@ -277,7 +269,7 @@ export default function TeardownForm() {
             placeholder="alex@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "teardown-email-error" : undefined}
-            className={`w-full min-h-[46px] rounded-xl border bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
+            className={`w-full min-h-[46px] rounded-xl border bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
               errors.email ? "border-red-500" : "border-black/15 hover:border-black/30"
             }`}
           />
@@ -293,9 +285,9 @@ export default function TeardownForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="teardown-url"
-          className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+          className="block text-sm font-semibold text-obsidian"
         >
-          Website, Landing Page, or Social/Ad URL <span className="text-amber-ink">*</span>
+          Website, landing page, or social/ad URL *
         </label>
         <input
           id="teardown-url"
@@ -311,7 +303,7 @@ export default function TeardownForm() {
           placeholder="https://yourcompany.com"
           aria-invalid={Boolean(errors.url)}
           aria-describedby={errors.url ? "teardown-url-error" : "teardown-url-hint"}
-          className={`w-full min-h-[46px] rounded-xl border bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
+          className={`w-full min-h-[46px] rounded-xl border bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
             errors.url ? "border-red-500" : "border-black/15 hover:border-black/30"
           }`}
         />
@@ -320,7 +312,7 @@ export default function TeardownForm() {
             {errors.url}
           </p>
         ) : (
-          <p id="teardown-url-hint" className="text-xs text-zinc-500">
+          <p id="teardown-url-hint" className="text-xs text-zinc-600">
             Homepage, campaign lander, Instagram/LinkedIn profile, or active ad library link.
           </p>
         )}
@@ -328,8 +320,8 @@ export default function TeardownForm() {
 
       {/* Biggest Goal Selector Pills */}
       <fieldset className="space-y-2.5">
-        <legend className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
-          Biggest Goal Right Now
+        <legend className="text-sm font-semibold text-obsidian">
+          Biggest goal right now
         </legend>
         <div className="flex flex-wrap gap-2">
           {GOAL_OPTIONS.map((option) => {
@@ -340,10 +332,10 @@ export default function TeardownForm() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setGoal(option)}
-                className={`min-h-[44px] rounded-full px-4 py-2 text-xs font-semibold border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
+                className={`min-h-[44px] rounded-full px-4 py-2 text-xs font-semibold border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
                   selected
-                    ? "bg-obsidian text-white border-obsidian shadow-studio-sm"
-                    : "bg-alabaster text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
+                    ? "bg-obsidian text-white border-obsidian"
+                    : "bg-surface-light text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
                 }`}
               >
                 {option}
@@ -357,9 +349,9 @@ export default function TeardownForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="teardown-notes"
-          className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+          className="block text-sm font-semibold text-obsidian"
         >
-          Specific Context <span className="font-normal normal-case text-zinc-500">(Optional)</span>
+          Specific context <span className="font-normal text-zinc-600">(Optional)</span>
         </label>
         <textarea
           id="teardown-notes"
@@ -368,7 +360,7 @@ export default function TeardownForm() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Running Meta ads to a landing page? Launching a new offer? Tell us where to focus."
-          className="w-full rounded-xl border border-black/15 hover:border-black/30 bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian resize-y"
+          className="w-full rounded-xl border border-black/15 hover:border-black/30 bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian resize-y"
         />
       </div>
 
@@ -376,7 +368,7 @@ export default function TeardownForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover disabled:opacity-65 disabled:cursor-not-allowed text-obsidian px-6 py-3.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian focus-visible:ring-offset-2"
+        className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover disabled:opacity-65 disabled:cursor-not-allowed text-obsidian px-6 py-3.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian focus-visible:ring-offset-2"
       >
         {isSubmitting ? (
           <>
@@ -392,8 +384,8 @@ export default function TeardownForm() {
         )}
       </button>
 
-      <p className="text-[11px] text-center text-zinc-500 leading-relaxed">
-        Recorded privately by our 3-person pod · Delivered within 48 business hours · Zero spam.
+      <p className="text-xs text-center text-zinc-600 leading-relaxed">
+        Recorded privately by our 3-person pod and delivered within 48 business hours. Zero spam.
       </p>
     </form>
   );

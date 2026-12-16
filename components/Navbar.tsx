@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="w-full sticky top-0 z-50 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-xl">
+      <header className="w-full sticky top-0 z-50 border-b border-white/[0.08] bg-obsidian">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <Link
             href="/"
@@ -31,7 +31,7 @@ export default function Navbar() {
               <span className="font-display font-bold text-[17px] tracking-tight text-white">
                 Brandsor
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 mt-0.5">
+              <span className="font-mono text-[11px] text-zinc-400 mt-0.5">
                 Digital Studio
               </span>
             </span>
@@ -48,6 +48,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-md px-1 py-0.5 ${
                     active ? "text-signal" : "text-zinc-300 hover:text-white"
                   }`}
@@ -62,7 +63,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center shrink-0">
             <Link
               href="/teardown"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-5 py-2.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-5 py-2.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
             >
               Free 3-Min Teardown
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

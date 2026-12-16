@@ -5,9 +5,9 @@
 :root {
   --bg-obsidian: #09090b;
   --bg-surface-dark: #121217;
-  --bg-alabaster: #f8f7f4;
+  --bg-surface-light: #f4f5f7;
   --accent-signal: #f2a900;
-  --accent-amber-ink: #8a5a00;
+  --accent-ink: #18181b;
 }
 
 html {
@@ -17,35 +17,41 @@ html {
 
 body {
   color: #09090b;
-  background-color: #f8f7f4;
+  background-color: #f4f5f7;
   text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background-color: rgba(242, 169, 0, 0.25);
+  background-color: #f2a900;
   color: #09090b;
 }
 
-/* Subtle architectural coordinate grids */
-.bg-studio-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+:focus-visible {
+  outline: 2px solid #f2a900;
+  outline-offset: 2px;
 }
 
-.bg-studio-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Controlled dark-mode radial ambient light */
-.bg-obsidian-glow {
-  background:
-    radial-gradient(65% 55% at 75% 15%, rgba(242, 169, 0, 0.12) 0%, rgba(242, 169, 0, 0) 68%),
-    radial-gradient(50% 45% at 15% 85%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media print {

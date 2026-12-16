@@ -17,7 +17,7 @@ export default function Footer() {
                 <span className="font-display font-bold text-lg tracking-tight text-white">
                   Brandsor
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 mt-0.5">
+                <span className="font-mono text-[11px] text-zinc-400 mt-0.5">
                   Digital Studio
                 </span>
               </span>
@@ -45,7 +45,7 @@ export default function Footer() {
 
           {/* Studio Links */}
           <div className="md:col-span-3 space-y-4">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+            <h3 className="font-display text-sm font-semibold text-white">
               Studio
             </h3>
             <ul className="space-y-3 text-sm text-zinc-300">
@@ -74,7 +74,7 @@ export default function Footer() {
 
           {/* Conversion Column */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+            <h3 className="font-display text-sm font-semibold text-white">
               Start Here
             </h3>
             <ul className="space-y-3 text-sm text-zinc-300">

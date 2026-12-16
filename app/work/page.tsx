@@ -49,23 +49,14 @@ const CRAFT_STANDARDS = [
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-obsidian">
+    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
       <Navbar />
 
       <main className="flex-1">
         {/* 1. EDITORIAL DARK HEADER */}
-        <section className="relative bg-obsidian bg-studio-grid-dark text-white overflow-hidden border-b border-white/[0.08]">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian-glow" />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
-            <div className="max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-surface-dark/90 px-3.5 py-1.5">
-                <span className="w-2 h-2 rounded-full bg-signal" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-300">
-                  Selected Craft · Three Disciplines
-                </span>
-              </div>
-
+        <section className="bg-obsidian text-white border-b border-white/[0.08]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
+            <div className="max-w-3xl space-y-5">
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06] text-white">
                 Craft &amp; Studio Concepts
               </h1>
@@ -98,16 +89,15 @@ export default function WorkPage() {
         </section>
 
         {/* 2. GALLERY-GRADE STUDIO CONCEPT SHOWCASE */}
-        <section className="bg-alabaster bg-studio-grid-light py-16 sm:py-24">
+        <section className="bg-surface-light py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
             {STUDIO_CONCEPTS.map((concept, index) => {
-              const indexLabel = String(index + 1).padStart(2, "0");
               const isReversed = index % 2 === 1;
 
               return (
                 <article
                   key={concept.slug}
-                  className="group rounded-[32px] border border-black/[0.08] bg-white p-5 sm:p-8 lg:p-10 shadow-studio-sm hover:shadow-studio-md transition-all duration-300"
+                  className="group rounded-[28px] border border-black/[0.08] bg-white p-5 sm:p-8 lg:p-10 transition-colors duration-200 hover:border-black/25"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Framed Visual Showcase */}
@@ -123,7 +113,7 @@ export default function WorkPage() {
                       {/* Architectural Spec Caption Bar */}
                       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                          <span className="font-mono text-xs text-zinc-600">
                             Palette
                           </span>
                           <div className="flex items-center gap-1.5">
@@ -152,13 +142,10 @@ export default function WorkPage() {
                     >
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="font-mono text-xs font-bold text-amber-ink">
-                            {indexLabel}
-                          </span>
-                          <span className="rounded-full bg-obsidian text-white font-mono text-[10px] font-semibold uppercase tracking-wider px-3 py-1">
+                          <span className="rounded-full bg-obsidian text-white font-mono text-[11px] font-medium px-3 py-1">
                             {concept.badge}
                           </span>
-                          <span className="font-mono text-[11px] font-semibold text-amber-ink">
+                          <span className="font-mono text-xs font-medium text-zinc-600">
                             {concept.industry}
                           </span>
                         </div>
@@ -166,7 +153,7 @@ export default function WorkPage() {
                         <h2 className="font-display font-extrabold text-2xl sm:text-[28px] tracking-tight text-obsidian leading-tight">
                           <Link
                             href={`/work/${concept.slug}`}
-                            className="hover:text-amber-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-md"
+                            className="hover:text-zinc-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-md"
                           >
                             {concept.title}
                           </Link>
@@ -179,8 +166,8 @@ export default function WorkPage() {
 
                       {/* Concrete Deliverables */}
                       <div className="pt-5 border-t border-black/[0.08] space-y-3">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-                          Technical &amp; Marketing Deliverables
+                        <p className="font-mono text-xs font-medium text-zinc-600">
+                          Technical &amp; marketing deliverables
                         </p>
                         <ul className="space-y-2">
                           {concept.deliverables.map((item) => (
@@ -188,7 +175,7 @@ export default function WorkPage() {
                               key={item}
                               className="flex items-start gap-2.5 text-sm text-zinc-700 leading-snug"
                             >
-                              <Check className="w-4 h-4 text-amber-ink shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-obsidian shrink-0 mt-0.5" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -200,12 +187,12 @@ export default function WorkPage() {
                         {concept.metrics.slice(0, 2).map((metric) => (
                           <div
                             key={metric.label}
-                            className="rounded-2xl bg-alabaster border border-black/[0.07] px-3.5 py-3"
+                            className="rounded-2xl bg-surface-light border border-black/[0.07] px-3.5 py-3"
                           >
-                            <p className="font-display font-extrabold text-lg text-obsidian leading-none">
+                            <p className="font-display font-extrabold text-lg tabular-nums text-obsidian leading-none">
                               {metric.value}
                             </p>
-                            <p className="mt-1 text-[11px] text-zinc-600 leading-snug">
+                            <p className="mt-1 text-xs text-zinc-600 leading-snug">
                               {metric.label}
                             </p>
                           </div>
@@ -214,13 +201,13 @@ export default function WorkPage() {
 
                       {/* Card Footer Action */}
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <span className="font-mono text-[11px] text-zinc-500">
+                        <span className="font-mono text-xs text-zinc-600">
                           {concept.timeline}
                         </span>
 
                         <Link
                           href={`/work/${concept.slug}`}
-                          className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-5 py-2.5 text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2"
+                          className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-5 py-2.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2"
                         >
                           Inspect Full Teardown
                           <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -235,15 +222,10 @@ export default function WorkPage() {
         </section>
 
         {/* 3. BOTTOM FREE 3-MIN TEARDOWN CTA BAND */}
-        <section className="relative bg-obsidian bg-studio-grid-dark text-white border-t border-white/10 overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian-glow" />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-            <div className="rounded-[32px] border border-white/15 bg-surface-dark/90 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-studio-dark">
+        <section className="bg-obsidian text-white border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+            <div className="rounded-[28px] border border-white/15 bg-surface-dark p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-4">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-signal">
-                  Free 3-Minute Video Teardown
-                </p>
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-white">
                   Want this level of clarity applied to your own site and funnel?
                 </h2>
@@ -257,7 +239,7 @@ export default function WorkPage() {
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
                   href="/teardown"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
                 >
                   <PlayCircle className="w-4 h-4 shrink-0" />
                   Request Free 3-Min Teardown

@@ -30,19 +30,19 @@ export const metadata: Metadata = {
 
 const NEXT_STEPS = [
   {
-    step: "01",
+    step: "1",
     title: "All 3 Leads Review Your Brief",
     detail:
       "Our Designer, Marketer, and Lead Engineer inspect your current presence and goals together.",
   },
   {
-    step: "02",
+    step: "2",
     title: "Clear Scope & Sprint Proposal",
     detail:
       "Within 24 business hours, we reply with recommended deliverables, timeline, and fixed sprint pricing.",
   },
   {
-    step: "03",
+    step: "3",
     title: "Focused Alignment Call & Kickoff",
     detail:
       "If the plan feels right, we hop on one crisp 20-minute alignment call and start shipping.",
@@ -51,23 +51,14 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-obsidian">
+    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
       <Navbar />
 
       <main className="flex-1">
         {/* 1. DARK OBSIDIAN HEADER */}
-        <section className="relative bg-obsidian bg-studio-grid-dark text-white overflow-hidden border-b border-white/[0.08]">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian-glow" />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-14 sm:pt-20 sm:pb-16">
+        <section className="bg-obsidian text-white border-b border-white/[0.08]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-14 sm:pt-20 sm:pb-16">
             <div className="max-w-3xl space-y-5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-surface-dark/90 px-3.5 py-1.5">
-                <span className="w-2 h-2 rounded-full bg-signal animate-pulse-dot" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-300">
-                  Start a Project · Direct Senior Access
-                </span>
-              </div>
-
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] tracking-tight leading-[1.06] text-white">
                 Tell us what you are building.
               </h1>
@@ -82,12 +73,12 @@ export default function ContactPage() {
         </section>
 
         {/* 2. INTERACTIVE 60-SECOND BRIEF + DIRECT STUDIO INFO */}
-        <section className="bg-alabaster bg-studio-grid-light py-14 sm:py-20">
+        <section className="bg-surface-light py-14 sm:py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left 60-Second Brief Card */}
               <div className="lg:col-span-7">
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-8 lg:p-9 shadow-studio-md">
+                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-8 lg:p-9">
                   <ContactForm />
                 </div>
               </div>
@@ -95,11 +86,8 @@ export default function ContactPage() {
               {/* Right Direct Details & Process Sidebar */}
               <aside className="lg:col-span-5 space-y-6">
                 {/* Direct Contact Card */}
-                <div className="rounded-[28px] bg-obsidian text-white border border-white/10 p-6 sm:p-7 shadow-studio-dark space-y-6">
+                <div className="rounded-[28px] bg-obsidian text-white border border-white/10 p-6 sm:p-7 space-y-6">
                   <div className="space-y-1.5">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-signal">
-                      Direct Studio Desk
-                    </p>
                     <h2 className="font-display font-bold text-xl tracking-tight text-white">
                       Prefer email over a form?
                     </h2>
@@ -126,36 +114,30 @@ export default function ContactPage() {
                     </a>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
-                      <div className="rounded-2xl bg-surface-dark/80 border border-white/[0.08] px-4 py-3 flex items-center gap-3">
+                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
                         <Clock className="w-4 h-4 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                            Response Promise
-                          </p>
+                          <p className="font-mono text-xs text-zinc-400">Response promise</p>
                           <p className="text-xs font-semibold text-white">
                             {STUDIO_CONTACT.responseTime}
                           </p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-surface-dark/80 border border-white/[0.08] px-4 py-3 flex items-center gap-3">
+                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
                         <Globe className="w-4 h-4 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                            Operating Coverage
-                          </p>
+                          <p className="font-mono text-xs text-zinc-400">Operating coverage</p>
                           <p className="text-xs font-semibold text-white">
                             {STUDIO_CONTACT.location}
                           </p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-surface-dark/80 border border-white/[0.08] px-4 py-3 flex items-center gap-3">
+                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
                         <Users className="w-4 h-4 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                            Who Replies
-                          </p>
+                          <p className="font-mono text-xs text-zinc-400">Who replies</p>
                           <p className="text-xs font-semibold text-white">
                             Designer, Marketer &amp; Lead Engineer
                           </p>
@@ -166,14 +148,14 @@ export default function ContactPage() {
                 </div>
 
                 {/* What Happens Next Card */}
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-7 shadow-studio-sm space-y-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-                    What Happens Next
-                  </p>
+                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-7 space-y-5">
+                  <h2 className="font-display font-bold text-lg text-obsidian">
+                    What happens next
+                  </h2>
                   <ol className="space-y-4">
                     {NEXT_STEPS.map((item) => (
                       <li key={item.step} className="flex items-start gap-3.5">
-                        <span className="w-7 h-7 rounded-full bg-alabaster border border-black/10 font-mono text-[11px] font-bold text-amber-ink flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-7 h-7 rounded-full bg-surface-light border border-black/10 font-mono text-xs font-bold tabular-nums text-obsidian flex items-center justify-center shrink-0 mt-0.5">
                           {item.step}
                         </span>
                         <div className="space-y-0.5">
@@ -188,10 +170,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Free Teardown Nudge Card */}
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 shadow-studio-sm space-y-3">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-                    Want Proof First?
-                  </p>
+                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 space-y-3">
                   <p className="font-display font-bold text-base text-obsidian leading-snug">
                     Not ready to scope a full sprint yet?
                   </p>
@@ -201,7 +180,7 @@ export default function ContactPage() {
                   </p>
                   <Link
                     href="/teardown"
-                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-amber-ink hover:text-obsidian transition-colors pt-1"
+                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
                   >
                     <PlayCircle className="w-4 h-4 shrink-0" />
                     Request a Free 3-Min Teardown

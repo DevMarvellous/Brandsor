@@ -180,20 +180,15 @@ export default function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-[24px] bg-alabaster border border-black/[0.08] p-6 sm:p-8 space-y-6"
+        className="rounded-[24px] bg-surface-light border border-black/[0.08] p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-start gap-3.5">
           <span className="w-11 h-11 rounded-2xl bg-obsidian text-signal flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </span>
-          <div className="space-y-1">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-              Brief Received
-            </p>
-            <h2 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
-              Thank you, {name.trim().split(" ")[0]}. Our pod has your brief.
-            </h2>
-          </div>
+          <h2 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
+            Thank you, {name.trim().split(" ")[0]}. Our pod has your brief.
+          </h2>
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
@@ -205,15 +200,11 @@ export default function ContactForm() {
 
         <div className="rounded-2xl bg-white border border-black/[0.08] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-              Timeline Selected
-            </p>
+            <p className="font-mono text-xs text-zinc-600">Timeline selected</p>
             <p className="mt-1 font-semibold text-obsidian">{timeline}</p>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-              Response Guarantee
-            </p>
+            <p className="font-mono text-xs text-zinc-600">Response guarantee</p>
             <p className="mt-1 font-semibold text-obsidian">Within 24 business hours</p>
           </div>
         </div>
@@ -256,9 +247,6 @@ export default function ContactForm() {
       </div>
 
       <div className="space-y-1.5 pb-2 border-b border-black/[0.08]">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-ink">
-          60-Second Interactive Brief
-        </p>
         <h2 className="font-display font-bold text-2xl tracking-tight text-obsidian">
           Select your scope and share the essentials.
         </h2>
@@ -276,9 +264,9 @@ export default function ContactForm() {
 
       {/* 1. Multi-Select Scope Pills */}
       <fieldset className="space-y-2.5">
-        <legend className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
-          What do you need built or improved? <span className="text-amber-ink">*</span>{" "}
-          <span className="font-normal normal-case text-zinc-500">(Select all that apply)</span>
+        <legend className="text-sm font-semibold text-obsidian">
+          What do you need built or improved? <span className="text-obsidian">*</span>{" "}
+          <span className="font-normal text-zinc-600">(Select all that apply)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SCOPE_OPTIONS.map((scope) => {
@@ -289,10 +277,10 @@ export default function ContactForm() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleScope(scope)}
-                className={`min-h-[44px] inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
+                className={`min-h-[44px] inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
                   active
-                    ? "bg-obsidian text-white border-obsidian shadow-studio-sm"
-                    : "bg-alabaster text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
+                    ? "bg-obsidian text-white border-obsidian"
+                    : "bg-surface-light text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
                 }`}
               >
                 <span
@@ -314,8 +302,8 @@ export default function ContactForm() {
 
       {/* 2. Target Timeline Single-Select Pills */}
       <fieldset className="space-y-2.5">
-        <legend className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
-          Target Timeline
+        <legend className="text-sm font-semibold text-obsidian">
+          Target timeline
         </legend>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {TIMELINE_OPTIONS.map((option) => {
@@ -326,10 +314,10 @@ export default function ContactForm() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTimeline(option)}
-                className={`min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-semibold border text-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
+                className={`min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-semibold border text-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1 ${
                   active
-                    ? "bg-obsidian text-signal border-obsidian shadow-studio-sm"
-                    : "bg-alabaster text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
+                    ? "bg-obsidian text-signal border-obsidian"
+                    : "bg-surface-light text-zinc-700 border-black/15 hover:border-obsidian hover:text-obsidian"
                 }`}
               >
                 {option}
@@ -344,9 +332,9 @@ export default function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-name"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
-            Your Name <span className="text-amber-ink">*</span>
+            Your name *
           </label>
           <input
             id="contact-name"
@@ -362,7 +350,7 @@ export default function ContactForm() {
             placeholder="Alex Morgan"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className={`w-full min-h-[46px] rounded-xl border bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
+            className={`w-full min-h-[46px] rounded-xl border bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
               errors.name ? "border-red-500" : "border-black/15 hover:border-black/30"
             }`}
           />
@@ -376,9 +364,9 @@ export default function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-email"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
-            Work Email <span className="text-amber-ink">*</span>
+            Work email *
           </label>
           <input
             id="contact-email"
@@ -394,7 +382,7 @@ export default function ContactForm() {
             placeholder="alex@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className={`w-full min-h-[46px] rounded-xl border bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
+            className={`w-full min-h-[46px] rounded-xl border bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian ${
               errors.email ? "border-red-500" : "border-black/15 hover:border-black/30"
             }`}
           />
@@ -411,10 +399,10 @@ export default function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-company"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
             Company / Brand{" "}
-            <span className="font-normal normal-case text-zinc-500">(Optional)</span>
+            <span className="font-normal text-zinc-600">(Optional)</span>
           </label>
           <input
             id="contact-company"
@@ -424,17 +412,17 @@ export default function ContactForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Northstar Labs"
-            className="w-full min-h-[46px] rounded-xl border border-black/15 hover:border-black/30 bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian"
+            className="w-full min-h-[46px] rounded-xl border border-black/15 hover:border-black/30 bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor="contact-url"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+            className="block text-sm font-semibold text-obsidian"
           >
             Website or Social URL{" "}
-            <span className="font-normal normal-case text-zinc-500">(Optional)</span>
+            <span className="font-normal text-zinc-600">(Optional)</span>
           </label>
           <input
             id="contact-url"
@@ -444,7 +432,7 @@ export default function ContactForm() {
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
             placeholder="https://yourcompany.com"
-            className="w-full min-h-[46px] rounded-xl border border-black/15 hover:border-black/30 bg-alabaster/70 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian"
+            className="w-full min-h-[46px] rounded-xl border border-black/15 hover:border-black/30 bg-surface-light px-3.5 py-2.5 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian"
           />
         </div>
       </div>
@@ -453,9 +441,9 @@ export default function ContactForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="contact-message"
-          className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+          className="block text-sm font-semibold text-obsidian"
         >
-          Project Brief &amp; Goals <span className="text-amber-ink">*</span>
+          Project brief &amp; goals *
         </label>
         <textarea
           id="contact-message"
@@ -470,7 +458,7 @@ export default function ContactForm() {
           placeholder="Tell us what you are launching or fixing, your target customers, and what a strong result looks like."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={`w-full rounded-xl border bg-alabaster/70 px-3.5 py-3 text-sm text-obsidian placeholder:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian resize-y ${
+          className={`w-full rounded-xl border bg-surface-light px-3.5 py-3 text-sm text-obsidian placeholder:text-zinc-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:border-obsidian resize-y ${
             errors.message ? "border-red-500" : "border-black/15 hover:border-black/30"
           }`}
         />
@@ -485,7 +473,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover disabled:opacity-65 disabled:cursor-not-allowed text-obsidian px-6 py-3.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian focus-visible:ring-offset-2"
+        className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover disabled:opacity-65 disabled:cursor-not-allowed text-obsidian px-6 py-3.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian focus-visible:ring-offset-2"
       >
         {isSubmitting ? (
           <>
@@ -501,8 +489,8 @@ export default function ContactForm() {
         )}
       </button>
 
-      <p className="text-[11px] text-center text-zinc-500 leading-relaxed">
-        Direct reply from our senior pod within 24 business hours · Fixed-scope sprint proposals.
+      <p className="text-xs text-center text-zinc-600 leading-relaxed">
+        Direct reply from our senior pod within 24 business hours with a fixed-scope sprint proposal.
       </p>
     </form>
   );

@@ -1,30 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-  fallback: ["system-ui", "arial"],
-  adjustFontFallback: false,
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jakarta",
-  fallback: ["system-ui", "arial"],
-  adjustFontFallback: false,
-});
-
-const jbmono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jbmono",
-  fallback: ["ui-monospace", "monospace"],
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: {
@@ -160,11 +135,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${jbmono.variable}`}
-    >
+    <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STUDIO_SCHEMA_JSONLD) }}
@@ -172,7 +150,7 @@ export default function RootLayout({
         <meta property="og:site_name" content="Brandsor" />
         <meta name="theme-color" content="#09090B" />
       </head>
-      <body className="font-sans bg-alabaster text-obsidian min-h-screen overflow-x-clip antialiased">
+      <body className="font-sans bg-surface-light text-obsidian min-h-screen overflow-x-clip antialiased">
         {children}
       </body>
     </html>
