@@ -27,25 +27,21 @@ const FAQ_SCHEMA_JSONLD = {
 
 const CORE_CAPABILITIES = [
   {
-    index: "01",
     title: "Brand & UI Design",
     detail: "Original logos, visual identity, social kits, and clean interfaces.",
     href: "/services/brand-and-ui-design",
   },
   {
-    index: "02",
     title: "Fast Websites & SEO",
     detail: "Custom mobile-first builds tuned for Google and AI search.",
     href: "/services/custom-websites-and-seo",
   },
   {
-    index: "03",
     title: "AI Promo Videos",
     detail: "15-second product reels, ad hook variations, and offer explainers.",
     href: "/services/ai-promo-videos",
   },
   {
-    index: "04",
     title: "Paid Ads & Funnels",
     detail: "Meta and Google campaigns wired to dedicated landing pages.",
     href: "/services/paid-ads-and-funnels",
@@ -55,22 +51,19 @@ const CORE_CAPABILITIES = [
 // Ready for live sample clips: drop .mp4 files under public/videos/ when recorded
 const AI_VIDEO_FORMATS = [
   {
-    index: "01",
-    format: "9:16 VERTICAL · 15 SEC",
+    format: "9:16 Vertical · 15s",
     title: "Product Launch Reels",
     detail:
       "Fast-cut visual showcases built from your existing product photos and offer brief—made for Instagram Reels, TikTok, and YouTube Shorts.",
   },
   {
-    index: "02",
-    format: "META & TIKTOK ADS · 15–25 SEC",
+    format: "Meta & TikTok Ads · 15–25s",
     title: "Paid Ad Hook Variations",
     detail:
       "Multiple opening 3-second hooks for the same offer so your campaigns test angles quickly without booking another shoot.",
   },
   {
-    index: "03",
-    format: "LANDING PAGE · 30 SEC",
+    format: "Landing Page · 30s",
     title: "Brand & Offer Explainers",
     detail:
       "Crisp narrated or captioned motion explainers that show what you do and why buyers should trust you in half a minute.",
@@ -88,14 +81,10 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* 1. COMMANDING FULL-WIDTH SWISS EDITORIAL HERO (ZERO FAKE DASHBOARD, ZERO AI IMAGES) */}
+        {/* 1. COMMANDING FULL-WIDTH SWISS EDITORIAL HERO */}
         <section className="bg-obsidian text-white border-b border-white/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
             <div className="max-w-4xl">
-              <p className="font-mono text-sm font-semibold text-signal tracking-wide mb-6">
-                GLOBAL REMOTE DIGITAL STUDIO · BRANDSOR.XYZ
-              </p>
-
               <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-[74px] tracking-[-0.03em] leading-[1.02] text-white">
                 Brand design, fast websites, AI promo videos &amp; paid ads—
                 <span className="text-signal">built by one team.</span>
@@ -127,23 +116,22 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Architectural 4-Column Capability Strip */}
+            {/* Clean 4-Column Capability Bar */}
             <div className="mt-16 sm:mt-20 pt-10 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {CORE_CAPABILITIES.map((cap) => (
                 <Link
-                  key={cap.index}
+                  key={cap.title}
                   href={cap.href}
-                  className="group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-lg"
+                  className="group flex flex-col justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-lg"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-mono text-sm font-bold text-signal">{cap.index}</span>
-                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors" />
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="font-display font-bold text-xl text-white group-hover:text-signal transition-colors">
+                        {cap.title}
+                      </h2>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-signal shrink-0 transition-colors" />
                     </div>
-                    <h2 className="font-display font-bold text-xl text-white group-hover:text-signal transition-colors">
-                      {cap.title}
-                    </h2>
-                    <p className="mt-2 text-base leading-relaxed text-zinc-300">{cap.detail}</p>
+                    <p className="mt-2.5 text-base leading-relaxed text-zinc-300">{cap.detail}</p>
                   </div>
                 </Link>
               ))}
@@ -151,13 +139,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. THREE FOCUSED PACKAGES — WIDE EDITORIAL HORIZONTAL ROWS (ZERO CRAMPED CARDS) */}
+        {/* 2. THREE FOCUSED PACKAGES — WIDE EDITORIAL HORIZONTAL ROWS */}
         <section id="services" className="bg-white py-20 sm:py-28 scroll-mt-20 border-b border-black/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="max-w-3xl mb-14 sm:mb-16">
-              <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">
-                HOW WE PACKAGE OUR WORK
-              </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
                 Three clear packages. Fixed scope from day one.
               </h2>
@@ -175,17 +160,11 @@ export default function HomePage() {
                     key={sprint.id}
                     className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
                   >
-                    {/* Left Column: Title + Summary */}
                     <div className="lg:col-span-5 space-y-4">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-sm font-bold text-obsidian">
-                          {sprint.index}
-                        </span>
-                        <span className="font-mono text-sm font-medium text-zinc-600">
-                          {sprint.tag}
-                        </span>
+                        <span className="text-sm font-semibold text-zinc-600">{sprint.tag}</span>
                         <span
-                          className={`rounded-full px-3.5 py-1 font-mono text-sm font-semibold ${
+                          className={`rounded-full px-3.5 py-1 font-mono text-sm font-semibold tabular-nums ${
                             isFeatured
                               ? "bg-obsidian text-signal"
                               : "bg-surface-light text-obsidian border border-black/15"
@@ -209,7 +188,6 @@ export default function HomePage() {
                       </p>
                     </div>
 
-                    {/* Right Column: Deliverables + Action */}
                     <div className="lg:col-span-7 flex flex-col justify-between gap-8 lg:pl-6">
                       <ul className="space-y-3.5">
                         {sprint.deliverables.map((item) => (
@@ -237,7 +215,7 @@ export default function HomePage() {
                           {sprint.ctaLabel}
                           <ArrowUpRight className="w-5 h-5" />
                         </Link>
-                        <span className="font-mono text-sm text-zinc-600">
+                        <span className="font-mono text-sm tabular-nums text-zinc-600">
                           Timeline: {sprint.timeline}
                         </span>
                       </div>
@@ -249,18 +227,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. AI PROMO VIDEO FORMATS — CLEAN EDITORIAL DARK BAND */}
+        {/* 3. AI PROMO VIDEO FORMATS */}
         <section id="ai-video" className="bg-obsidian text-white py-20 sm:py-28 scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <p className="font-mono text-sm font-semibold text-signal mb-3">
-                  AI PROMO VIDEO PRODUCTION
-                </p>
-                <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
-                  Promo videos built for real campaigns—without a film crew.
-                </h2>
-              </div>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white max-w-2xl">
+                Promo videos built for real campaigns—without a film crew.
+              </h2>
               <Link
                 href="/services/ai-promo-videos"
                 className="inline-flex items-center gap-2 text-base font-bold text-signal hover:text-white transition-colors shrink-0"
@@ -270,13 +243,12 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/15 pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-white/15 pt-10">
               {AI_VIDEO_FORMATS.map((item) => (
-                <article key={item.index} className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-sm font-bold text-signal">{item.index}</span>
-                    <span className="font-mono text-sm text-zinc-400">{item.format}</span>
-                  </div>
+                <article key={item.title} className="space-y-3">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-signal">
+                    {item.format}
+                  </span>
                   <h3 className="font-display font-bold text-2xl text-white tracking-tight">
                     {item.title}
                   </h3>
@@ -287,18 +259,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. SELECTED CRAFT & STUDIO CONCEPTS — SPACIOUS EDITORIAL SHOWCASE */}
+        {/* 4. SELECTED CRAFT & STUDIO CONCEPTS */}
         <section id="craft" className="bg-surface-light py-20 sm:py-28 scroll-mt-20 border-b border-black/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">
-                  SELECTED STUDIO CONCEPTS
-                </p>
-                <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
-                  Interfaces, funnels, and brand systems built to convert.
-                </h2>
-              </div>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian max-w-2xl">
+                Interfaces, funnels, and brand systems built to convert.
+              </h2>
 
               <Link
                 href="/work"
@@ -309,58 +276,51 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="space-y-10">
+            <div className="divide-y divide-black/15 border-y border-black/15">
               {STUDIO_CONCEPTS.map((concept) => (
                 <article
                   key={concept.slug}
-                  className="group rounded-2xl bg-white border border-black/10 hover:border-black/30 p-6 sm:p-8 lg:p-10 transition-colors"
+                  className="group py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <div className="lg:col-span-6">
-                      <ConceptMockupCanvas variant={concept.mockupVariant} />
+                  <div className="lg:col-span-6">
+                    <ConceptMockupCanvas variant={concept.mockupVariant} />
+                  </div>
+
+                  <div className="lg:col-span-6 space-y-5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-obsidian text-white text-sm font-semibold px-3.5 py-1">
+                        {concept.badge}
+                      </span>
+                      <span className="text-sm text-zinc-700 font-medium">{concept.industry}</span>
                     </div>
 
-                    <div className="lg:col-span-6 space-y-5">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="rounded-full bg-obsidian text-white font-mono text-sm font-medium px-3.5 py-1">
-                          {concept.badge}
-                        </span>
-                        <span className="font-mono text-sm text-zinc-700 font-medium">
-                          {concept.industry}
-                        </span>
-                      </div>
+                    <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian leading-snug">
+                      {concept.title}
+                    </h3>
 
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian leading-snug">
-                        {concept.title}
-                      </h3>
+                    <p className="text-base sm:text-lg leading-relaxed text-zinc-700">
+                      {concept.summary}
+                    </p>
 
-                      <p className="text-base sm:text-lg leading-relaxed text-zinc-700">
-                        {concept.summary}
-                      </p>
+                    <div className="grid grid-cols-2 gap-6 pt-2">
+                      {concept.metrics.slice(0, 2).map((m) => (
+                        <div key={m.label} className="border-t-2 border-obsidian pt-3">
+                          <p className="font-display font-extrabold text-2xl tabular-nums text-obsidian">
+                            {m.value}
+                          </p>
+                          <p className="mt-1 text-sm text-zinc-700">{m.label}</p>
+                        </div>
+                      ))}
+                    </div>
 
-                      <div className="grid grid-cols-2 gap-4 pt-2">
-                        {concept.metrics.slice(0, 2).map((m) => (
-                          <div
-                            key={m.label}
-                            className="border-t-2 border-obsidian pt-3"
-                          >
-                            <p className="font-display font-extrabold text-2xl tabular-nums text-obsidian">
-                              {m.value}
-                            </p>
-                            <p className="mt-1 text-sm text-zinc-700">{m.label}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="pt-3">
-                        <Link
-                          href={`/work/${concept.slug}`}
-                          className="inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors"
-                        >
-                          Inspect Full Blueprint
-                          <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
-                      </div>
+                    <div className="pt-2">
+                      <Link
+                        href={`/work/${concept.slug}`}
+                        className="inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors"
+                      >
+                        Inspect Full Blueprint
+                        <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -369,13 +329,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. MEET THE FOUNDERS — CLEAN 2-COLUMN HIGH-CONTRAST BAND */}
+        {/* 5. MEET THE FOUNDERS */}
         <section id="pod" className="bg-obsidian text-white py-20 sm:py-28 scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="max-w-3xl mb-14">
-              <p className="font-mono text-sm font-semibold text-signal mb-3">
-                FOUNDER-LED EXECUTION
-              </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
                 Two founders. Zero agency middlemen.
               </h2>
@@ -400,7 +357,7 @@ export default function HomePage() {
                         <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
                           {member.name}
                         </h3>
-                        <p className="font-mono text-sm text-signal mt-1">{member.role}</p>
+                        <p className="text-sm font-medium text-signal mt-1">{member.role}</p>
                       </div>
                     </div>
 
@@ -410,9 +367,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="pt-6 border-t border-white/15 space-y-3">
-                    <p className="font-mono text-sm font-semibold text-zinc-400">
-                      OWNS ON EVERY SPRINT
-                    </p>
+                    <p className="text-sm font-semibold text-zinc-400">Owns on every sprint</p>
                     <ul className="space-y-2.5">
                       {member.deliverables.map((item) => (
                         <li
@@ -431,24 +386,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. 4-STEP PROCESS */}
+        {/* 6. 4-STAGE SEQUENTIAL PROCESS */}
         <section className="bg-surface-light py-20 sm:py-28 border-b border-black/10">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl mb-14">
-              <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">HOW IT WORKS</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
-                From free teardown to live pipeline in four clear stages.
-              </h2>
-            </div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian max-w-3xl mb-14">
+              From free teardown to live pipeline in four clear stages.
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-black/15 pt-10">
               {STUDIO_PROCESS.map((item, idx) => (
                 <div key={item.step} className="space-y-3">
                   <div className="flex items-center justify-between pb-3 border-b border-black/10">
-                    <span className="font-mono text-sm font-bold text-obsidian">
-                      Stage 0{idx + 1}
+                    <span className="font-mono text-sm font-bold tabular-nums text-obsidian">
+                      Stage {idx + 1}
                     </span>
-                    <span className="font-mono text-sm text-zinc-600">{item.phase}</span>
+                    <span className="font-mono text-sm tabular-nums text-zinc-600">
+                      {item.phase}
+                    </span>
                   </div>
                   <h3 className="font-display font-bold text-xl text-obsidian tracking-tight">
                     {item.title}
@@ -493,15 +447,13 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
               <div className="max-w-2xl space-y-5">
-                <p className="font-mono text-sm font-semibold text-signal">
-                  ZERO OBLIGATION · DELIVERED IN 48 HOURS
-                </p>
                 <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
                   See what is quietly costing your site real clients.
                 </h2>
                 <p className="text-lg leading-relaxed text-zinc-300">
                   Share your website, landing page, or Instagram link. We will record a private
-                  3-minute screen video walking through the exact 3 fixes we would make first.
+                  3-minute screen video within 48 hours walking through the exact 3 fixes we would
+                  make first—with zero obligation.
                 </p>
               </div>
 

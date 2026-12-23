@@ -105,7 +105,7 @@ export default function ContactPage() {
                     <h2 className="font-display font-bold text-xl tracking-tight text-white">
                       Prefer email over a form?
                     </h2>
-                    <p className="text-sm leading-relaxed text-zinc-400">
+                    <p className="text-base leading-relaxed text-zinc-300">
                       Send your deck, URL, or Loom directly to our inbox and both founders will
                       review it together.
                     </p>
@@ -114,45 +114,45 @@ export default function ContactPage() {
                   <div className="space-y-3 pt-1">
                     <a
                       href={`mailto:${STUDIO_CONTACT.email}`}
-                      className="w-full min-h-[48px] rounded-2xl border border-white/15 bg-surface-dark hover:border-signal px-4 py-3 flex items-center justify-between gap-3 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                      className="w-full min-h-[52px] rounded-2xl border border-white/20 bg-surface-dark hover:border-signal px-4 py-3 flex items-center justify-between gap-3 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
                     >
                       <span className="inline-flex items-center gap-3 min-w-0">
-                        <span className="w-9 h-9 rounded-xl bg-obsidian border border-signal/35 text-signal flex items-center justify-center shrink-0">
+                        <span className="w-10 h-10 rounded-xl bg-obsidian border border-signal/35 text-signal flex items-center justify-center shrink-0">
                           <Mail className="w-4 h-4" />
                         </span>
-                        <span className="truncate font-mono text-xs sm:text-sm text-white group-hover:text-signal transition-colors">
+                        <span className="truncate font-mono text-sm sm:text-base text-white group-hover:text-signal transition-colors">
                           {STUDIO_CONTACT.email}
                         </span>
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-signal shrink-0" />
+                      <ArrowUpRight className="w-5 h-5 text-zinc-400 group-hover:text-signal shrink-0" />
                     </a>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
-                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
-                        <Clock className="w-4 h-4 text-signal shrink-0" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-1">
+                      <div className="rounded-2xl bg-surface-dark border border-white/10 px-4 py-3.5 flex items-center gap-3.5">
+                        <Clock className="w-5 h-5 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-xs text-zinc-400">Response promise</p>
-                          <p className="text-xs font-semibold text-white">
+                          <p className="text-sm text-zinc-400">Response promise</p>
+                          <p className="text-base font-semibold text-white">
                             {STUDIO_CONTACT.responseTime}
                           </p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
-                        <Globe className="w-4 h-4 text-signal shrink-0" />
+                      <div className="rounded-2xl bg-surface-dark border border-white/10 px-4 py-3.5 flex items-center gap-3.5">
+                        <Globe className="w-5 h-5 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-xs text-zinc-400">Operating coverage</p>
-                          <p className="text-xs font-semibold text-white">
+                          <p className="text-sm text-zinc-400">Operating coverage</p>
+                          <p className="text-base font-semibold text-white">
                             {STUDIO_CONTACT.location}
                           </p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-surface-dark border border-white/[0.08] px-4 py-3 flex items-center gap-3">
-                        <Users className="w-4 h-4 text-signal shrink-0" />
+                      <div className="rounded-2xl bg-surface-dark border border-white/10 px-4 py-3.5 flex items-center gap-3.5">
+                        <Users className="w-5 h-5 text-signal shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-mono text-xs text-zinc-400">Who replies</p>
-                          <p className="text-xs font-semibold text-white">
+                          <p className="text-sm text-zinc-400">Who replies</p>
+                          <p className="text-base font-semibold text-white">
                             Marvellous Adepoju &amp; Timothy Ajayi
                           </p>
                         </div>
@@ -162,21 +162,23 @@ export default function ContactPage() {
                 </div>
 
                 {/* What Happens Next Card */}
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-7 space-y-5">
-                  <h2 className="font-display font-bold text-lg text-obsidian">
+                <div className="rounded-[28px] bg-white border border-black/10 p-6 sm:p-7 space-y-5">
+                  <h2 className="font-display font-bold text-xl text-obsidian">
                     What happens next
                   </h2>
                   <ol className="space-y-4">
                     {NEXT_STEPS.map((item) => (
                       <li key={item.step} className="flex items-start gap-3.5">
-                        <span className="w-7 h-7 rounded-full bg-surface-light border border-black/10 font-mono text-xs font-bold tabular-nums text-obsidian flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-8 h-8 rounded-full bg-surface-light border border-black/15 font-mono text-sm font-bold tabular-nums text-obsidian flex items-center justify-center shrink-0 mt-0.5">
                           {item.step}
                         </span>
-                        <div className="space-y-0.5">
-                          <p className="font-display font-bold text-sm text-obsidian">
+                        <div className="space-y-1">
+                          <p className="font-display font-bold text-base text-obsidian">
                             {item.title}
                           </p>
-                          <p className="text-xs leading-relaxed text-zinc-600">{item.detail}</p>
+                          <p className="text-sm sm:text-base leading-relaxed text-zinc-700">
+                            {item.detail}
+                          </p>
                         </div>
                       </li>
                     ))}
@@ -184,17 +186,17 @@ export default function ContactPage() {
                 </div>
 
                 {/* Free Teardown Nudge Card */}
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 space-y-3">
-                  <p className="font-display font-bold text-base text-obsidian leading-snug">
+                <div className="rounded-[28px] bg-white border border-black/10 p-6 sm:p-7 space-y-3">
+                  <p className="font-display font-bold text-lg text-obsidian leading-snug">
                     Not ready to scope a full sprint yet?
                   </p>
-                  <p className="text-xs leading-relaxed text-zinc-600">
+                  <p className="text-sm sm:text-base leading-relaxed text-zinc-700">
                     Send us your live website or ad link and we will record a free 3-minute video
                     teardown first—zero obligation.
                   </p>
                   <Link
                     href="/teardown"
-                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
+                    className="min-h-[44px] inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
                   >
                     <PlayCircle className="w-4 h-4 shrink-0" />
                     Request a Free 3-Min Teardown

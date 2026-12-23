@@ -72,10 +72,7 @@ export default function ServicesIndexPage() {
 
       <main className="flex-1">
         <section className="bg-obsidian text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
-            <p className="font-mono text-sm font-semibold text-signal mb-4">
-              BRANDSOR CAPABILITIES
-            </p>
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-20 sm:pb-20">
             <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.04] max-w-3xl">
               Four core services built to work as{" "}
               <span className="text-signal">one growth system.</span>
@@ -91,17 +88,17 @@ export default function ServicesIndexPage() {
         <section className="py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {BRANDSOR_SERVICES.map((service, idx) => (
+              {BRANDSOR_SERVICES.map((service) => (
                 <article
                   key={service.slug}
                   className="group rounded-3xl bg-white border border-black/[0.08] hover:border-black/25 p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-semibold text-zinc-700">
-                        0{idx + 1} · {service.tag}
+                      <span className="text-sm font-semibold text-zinc-700">
+                        {service.tag}
                       </span>
-                      <span className="rounded-full bg-surface-light border border-black/15 px-3.5 py-1 font-mono text-sm font-semibold text-obsidian">
+                      <span className="rounded-full bg-surface-light border border-black/15 px-3.5 py-1 font-mono text-sm font-semibold tabular-nums text-obsidian">
                         {service.timeline}
                       </span>
                     </div>

@@ -83,18 +83,15 @@ export default function WorkPage() {
             </div>
 
             {/* Concrete Studio Craft Benchmarks Strip */}
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-8">
               {CRAFT_STANDARDS.map(({ label, detail, Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-2xl border border-white/10 bg-surface-dark/80 px-5 py-4 flex items-start gap-3.5"
-                >
-                  <span className="w-9 h-9 rounded-xl bg-obsidian border border-signal/30 text-signal flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon className="w-4 h-4" />
+                <div key={label} className="flex items-start gap-4">
+                  <span className="w-10 h-10 rounded-xl bg-surface-dark border border-signal/35 text-signal flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-display font-bold text-sm text-white">{label}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">{detail}</p>
+                    <p className="font-display font-bold text-lg text-white">{label}</p>
+                    <p className="mt-1.5 text-base leading-relaxed text-zinc-300">{detail}</p>
                   </div>
                 </div>
               ))}
@@ -114,49 +111,28 @@ export default function WorkPage() {
                   className="group rounded-[28px] border border-black/[0.08] bg-white p-5 sm:p-8 lg:p-10 transition-colors duration-200 hover:border-black/25"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    {/* Framed Visual Showcase */}
+                    {/* Un-nested Editorial Specimen Showcase */}
                     <div
-                      className={`lg:col-span-7 space-y-4 ${
+                      className={`lg:col-span-6 space-y-4 ${
                         isReversed ? "lg:order-2" : "lg:order-1"
                       }`}
                     >
-                      <div className="rounded-[24px] bg-obsidian p-2.5 sm:p-3 border border-black/10 shadow-studio-md">
-                        <ConceptMockupCanvas variant={concept.mockupVariant} />
-                      </div>
+                      <ConceptMockupCanvas variant={concept.mockupVariant} />
 
-                      {/* Architectural Spec Caption Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-zinc-600">
-                            Palette
-                          </span>
-                          <div className="flex items-center gap-1.5">
-                            {concept.palette.map((hex) => (
-                              <span
-                                key={hex}
-                                title={hex}
-                                className="w-4 h-4 rounded-full border border-black/15"
-                                style={{ backgroundColor: hex }}
-                              />
-                            ))}
-                          </div>
-                        </div>
-
-                        <span className="font-mono text-[11px] text-zinc-500">
-                          {concept.category}
-                        </span>
-                      </div>
+                      <p className="text-sm font-medium text-zinc-600 px-1">
+                        {concept.category}
+                      </p>
                     </div>
 
                     {/* Editorial Breakdown & Deliverables */}
                     <div
-                      className={`lg:col-span-5 flex flex-col justify-between gap-6 ${
+                      className={`lg:col-span-6 flex flex-col justify-between gap-6 ${
                         isReversed ? "lg:order-1" : "lg:order-2"
                       }`}
                     >
                       <div className="space-y-4">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="rounded-full bg-obsidian text-white font-mono text-[11px] font-medium px-3 py-1">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="rounded-full bg-obsidian text-white text-sm font-semibold px-3.5 py-1">
                             {concept.badge}
                           </span>
                           <span className="font-mono text-xs font-medium text-zinc-600">

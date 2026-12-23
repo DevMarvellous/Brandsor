@@ -119,9 +119,6 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
             {/* Direct AEO/GEO Summary Block */}
             <div className="mt-8 rounded-2xl border border-white/15 bg-surface-dark p-6 sm:p-7 max-w-3xl">
-              <p className="font-mono text-sm font-semibold text-signal mb-2">
-                PLAIN-ENGLISH OVERVIEW
-              </p>
               <p className="text-base sm:text-lg text-zinc-100 leading-relaxed">
                 {service.aeoAnswer}
               </p>
@@ -171,7 +168,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-surface-light border border-black/10 p-6 sm:p-7 space-y-4">
-                <p className="font-mono text-sm font-semibold text-zinc-700">BEST FIT FOR</p>
+                <h3 className="font-display font-bold text-lg text-obsidian">Best fit for</h3>
                 <p className="text-base sm:text-lg text-obsidian font-medium leading-relaxed">
                   {service.idealFor}
                 </p>
@@ -235,21 +232,21 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
             </div>
 
             {/* Related Services Internal Linking */}
-            <div className="mt-14 pt-10 border-t border-black/[0.08]">
-              <p className="font-mono text-xs font-semibold text-zinc-600 mb-4">
-                OTHER BRANDSOR SERVICES
-              </p>
+            <div className="mt-14 pt-10 border-t border-black/10">
+              <h3 className="font-display font-bold text-lg text-obsidian mb-5">
+                Other Brandsor services
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {otherServices.map((other) => (
                   <Link
                     key={other.slug}
                     href={`/services/${other.slug}`}
-                    className="group rounded-2xl border border-black/[0.08] hover:border-black/25 bg-surface-light p-5 flex items-center justify-between gap-2 transition-colors"
+                    className="group rounded-2xl border border-black/10 hover:border-black/30 bg-surface-light p-5 flex items-center justify-between gap-2 transition-colors"
                   >
-                    <span className="font-display font-bold text-sm text-obsidian">
+                    <span className="font-display font-bold text-base text-obsidian">
                       {other.shortTitle}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-obsidian shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-obsidian shrink-0" />
                   </Link>
                 ))}
               </div>

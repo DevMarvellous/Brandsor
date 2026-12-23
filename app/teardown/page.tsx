@@ -110,23 +110,23 @@ export default function TeardownPage() {
                 </div>
 
                 {/* 2 Founder Lens Cards */}
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {FOUNDER_LENSES.map(({ role, focus, detail, Icon }) => (
                     <div
                       key={role}
-                      className="rounded-2xl border border-white/10 bg-surface-dark p-4 sm:p-5 flex items-start gap-4"
+                      className="rounded-2xl border border-white/15 bg-surface-dark p-5 sm:p-6 flex items-start gap-4"
                     >
-                      <span className="w-10 h-10 rounded-xl bg-obsidian border border-signal/35 text-signal flex items-center justify-center shrink-0 mt-0.5">
-                        <Icon className="w-4 h-4" />
+                      <span className="w-11 h-11 rounded-xl bg-obsidian border border-signal/35 text-signal flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="w-5 h-5" />
                       </span>
-                      <div className="min-w-0 space-y-1">
-                        <span className="font-mono text-xs font-medium text-signal">
+                      <div className="min-w-0 space-y-1.5">
+                        <span className="text-sm font-semibold text-signal">
                           {role}
                         </span>
-                        <p className="font-display font-bold text-sm sm:text-base text-white">
+                        <p className="font-display font-bold text-lg text-white">
                           {focus}
                         </p>
-                        <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-400">
+                        <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
                           {detail}
                         </p>
                       </div>
@@ -134,18 +134,18 @@ export default function TeardownPage() {
                   ))}
                 </div>
 
-                {/* Compact Trust Strip */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 border-t border-white/10 text-xs font-mono text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Video className="w-3.5 h-3.5 text-signal" />
+                {/* Trust Strip */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-4 border-t border-white/15 text-sm text-zinc-300">
+                  <span className="inline-flex items-center gap-2">
+                    <Video className="w-4 h-4 text-signal" />
                     Recorded by both founders
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-signal" />
+                  <span className="inline-flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-signal" />
                     Delivered within 48h
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="inline-flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     Private link, zero obligation
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export default function TeardownPage() {
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-xl">
                 Every minute is built around actionable fixes.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
+              <p className="text-base sm:text-lg text-zinc-700 max-w-md leading-relaxed">
                 Hand the recording to your internal team to execute immediately, or ask Marvellous
                 and Timothy to scope and ship the upgrades in a focused sprint.
               </p>
@@ -178,14 +178,14 @@ export default function TeardownPage() {
               {VIDEO_CHAPTERS.map((chapter) => (
                 <article
                   key={chapter.time}
-                  className="rounded-3xl bg-white border border-black/[0.08] p-7 flex flex-col justify-between gap-5"
+                  className="rounded-2xl bg-white border border-black/10 p-7 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/[0.08]">
-                      <span className="rounded-full bg-obsidian text-signal font-mono text-xs font-bold tabular-nums px-3 py-1">
+                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/10">
+                      <span className="rounded-full bg-obsidian text-signal font-mono text-sm font-bold tabular-nums px-3.5 py-1">
                         {chapter.time}
                       </span>
-                      <span className="font-mono text-xs font-medium text-zinc-600">
+                      <span className="text-sm font-semibold text-zinc-700">
                         {chapter.discipline}
                       </span>
                     </div>
@@ -194,7 +194,7 @@ export default function TeardownPage() {
                       {chapter.title}
                     </h3>
 
-                    <p className="text-sm leading-relaxed text-zinc-600">{chapter.detail}</p>
+                    <p className="text-base leading-relaxed text-zinc-700">{chapter.detail}</p>
                   </div>
                 </article>
               ))}
