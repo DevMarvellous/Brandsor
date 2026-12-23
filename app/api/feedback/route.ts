@@ -17,6 +17,8 @@ const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 4000;
 
+const DEFAULT_ADMIN_EMAIL = "brandsorhq@gmail.com";
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -26,21 +28,82 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
-async function tryNotifyViaResend({
-  subject,
-  name,
-  email,
-  formattedMessage,
-}: {
+function isSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  return Boolean(
+    url &&
+      key &&
+      !url.includes("placeholder.supabase.co") &&
+      key !== "placeholder-service-role-key"
+  );
+}
+
+interface NotificationPayload {
   subject: string;
   name: string;
   email: string;
   formattedMessage: string;
-}): Promise<boolean> {
+}
+
+function buildNotificationHtml({
+  subject,
+  name,
+  email,
+  formattedMessage,
+}: NotificationPayload): string {
+  return `
+    <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#09090B;">
+      <h2 style="margin:0 0 12px;">${escapeHtml(subject)}</h2>
+      <p style="margin:0 0 8px;"><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p>
+      <pre style="white-space:pre-wrap;background:#F4F5F7;border:1px solid #E4E4E7;padding:16px;border-radius:12px;font-family:sans-serif;font-size:14px;line-height:1.6;">${escapeHtml(formattedMessage)}</pre>
+    </div>
+  `;
+}
+
+async function tryNotifyViaBrevo(payload: NotificationPayload): Promise<boolean> {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  if (!apiKey) return false;
+
+  const to = (process.env.ADMIN_NOTIFICATION_EMAIL || DEFAULT_ADMIN_EMAIL).trim();
+  const senderEmail = (process.env.BREVO_SENDER_EMAIL || to).trim();
+  const senderName = (process.env.BREVO_SENDER_NAME || "Brandsor Studio").trim();
+
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": apiKey,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: to, name: "Brandsor Founders" }],
+        replyTo: { email: payload.email, name: payload.name },
+        subject: payload.subject,
+        htmlContent: buildNotificationHtml(payload),
+      }),
+    });
+
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.warn(`Brevo notification failed (${res.status}):`, detail.slice(0, 300));
+      return false;
+    }
+
+    return true;
+  } catch (err) {
+    console.warn("Brevo notification skipped (non-fatal):", err);
+    return false;
+  }
+}
+
+async function tryNotifyViaResend(payload: NotificationPayload): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return false;
 
-  const to = (process.env.ADMIN_NOTIFICATION_EMAIL || "brandsorhq@gmail.com").trim();
+  const to = (process.env.ADMIN_NOTIFICATION_EMAIL || DEFAULT_ADMIN_EMAIL).trim();
   const from = (process.env.EMAIL_FROM || "Brandsor <noreply@brandsor.xyz>").trim();
 
   try {
@@ -53,18 +116,19 @@ async function tryNotifyViaResend({
       body: JSON.stringify({
         from,
         to,
-        reply_to: email,
-        subject,
-        html: `
-          <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0B0B0F;">
-            <h2 style="margin:0 0 12px;">${escapeHtml(subject)}</h2>
-            <p style="margin:0 0 8px;"><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p>
-            <pre style="white-space:pre-wrap;background:#FAF9F6;border:1px solid #E5E7EB;padding:16px;border-radius:12px;font-family:sans-serif;font-size:14px;line-height:1.6;">${escapeHtml(formattedMessage)}</pre>
-          </div>
-        `,
+        reply_to: payload.email,
+        subject: payload.subject,
+        html: buildNotificationHtml(payload),
       }),
     });
-    return res.ok;
+
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.warn(`Resend notification failed (${res.status}):`, detail.slice(0, 300));
+      return false;
+    }
+
+    return true;
   } catch (err) {
     console.warn("Resend notification skipped (non-fatal):", err);
     return false;
@@ -141,24 +205,51 @@ export async function POST(req: Request) {
         ? `[${metaLines.join(" | ")}]\n\n${rawMessage}`
         : rawMessage;
 
-    const { data, error } = await supabaseAdmin
-      .from("feedback")
-      .insert({ name, email, message: formattedMessage })
-      .select("id")
-      .single();
+    // 1. Optional Supabase persistence (safely guarded so missing env vars never block email delivery)
+    let savedId: string | number | null = null;
+    let dbSaved = false;
 
-    const emailSent = await tryNotifyViaResend({
+    if (isSupabaseConfigured()) {
+      try {
+        const { data, error } = await supabaseAdmin
+          .from("feedback")
+          .insert({ name, email, message: formattedMessage })
+          .select("id")
+          .single();
+
+        if (error) {
+          console.warn("Supabase feedback insert failed (non-fatal):", error.message);
+        } else {
+          dbSaved = true;
+          savedId = data?.id ?? null;
+        }
+      } catch (dbError) {
+        console.warn("Supabase feedback insert threw (non-fatal):", dbError);
+      }
+    } else {
+      console.warn("Supabase env vars not configured; relying on email notification.");
+    }
+
+    // 2. Direct email notification (Brevo free tier preferred, Resend fallback)
+    const emailPayload: NotificationPayload = {
       subject: `Brandsor ${source || "Agency Inquiry"} — ${name}${company ? ` (${company})` : ""}`,
       name,
       email,
       formattedMessage,
-    });
+    };
 
-    if (error && !emailSent) {
-      throw error;
+    const emailSent =
+      (await tryNotifyViaBrevo(emailPayload)) || (await tryNotifyViaResend(emailPayload));
+
+    if (!dbSaved && !emailSent) {
+      return errorResponse(
+        "UPSTREAM_ERROR",
+        "We could not deliver your inquiry right now. Please email brandsorhq@gmail.com directly.",
+        503
+      );
     }
 
-    return NextResponse.json({ success: true, id: data?.id ?? null });
+    return NextResponse.json({ success: true, id: savedId });
   } catch (error) {
     console.error("Error saving agency inquiry:", error);
     return errorResponse("INTERNAL_ERROR", "Internal Server Error", 500);

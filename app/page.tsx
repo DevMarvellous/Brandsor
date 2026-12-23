@@ -62,6 +62,36 @@ const PIPELINE_NODES = [
   },
 ];
 
+const AI_VIDEO_FORMATS = [
+  {
+    title: "15s Product Launch Reels",
+    ratio: "9:16 Vertical",
+    duration: "15–20 sec",
+    summary:
+      "Built for Instagram Reels, TikTok, and YouTube Shorts. Shows your product or service in the first three seconds so buyers stop scrolling.",
+    beats: ["0–3s Visual Hook", "3–11s Product Showcase", "11–15s Clear CTA"],
+    bestFor: "E-commerce, hospitality, retail, and new launches",
+  },
+  {
+    title: "Paid Ad Hook Variations",
+    ratio: "9:16 + 4:5 Feed",
+    duration: "3–5 Hooks",
+    summary:
+      "Multiple opening hooks built around one clear offer so your Meta and TikTok ads can test what earns clicks without reshooting.",
+    beats: ["Hook A: Pain Point", "Hook B: Direct Demo", "Hook C: Offer Angle"],
+    bestFor: "Active Meta & TikTok lead generation campaigns",
+  },
+  {
+    title: "Brand & Offer Explainers",
+    ratio: "16:9 + 1:1 Web",
+    duration: "30–60 sec",
+    summary:
+      "Clean, visual walkthroughs for your website homepage, LinkedIn page, or sales proposals—explaining what you do in under a minute.",
+    beats: ["Problem Clarity", "How It Works", "Next-Step CTA"],
+    bestFor: "B2B services, clinics, agencies, and SaaS offers",
+  },
+];
+
 export default function HomePage() {
   const [featuredConcept, ...secondaryConcepts] = STUDIO_CONCEPTS;
 
@@ -325,6 +355,105 @@ export default function HomePage() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3B. AI PROMO VIDEO FORMATS */}
+        <section id="ai-video" className="bg-obsidian text-white border-t border-white/10 py-20 sm:py-24 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white max-w-xl">
+                AI promo video formats built for real campaigns.
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-300 max-w-md leading-relaxed">
+                Studio-grade product demos, ad hooks, and brand explainers produced fast without
+                booking a film crew—cut for mobile feeds with captions and crisp pacing.
+              </p>
+            </div>
+
+            {/* Drop real sample .mp4 reels into public/videos/ (e.g. /videos/product-reel.mp4) and replace the storyboard frames below with <video autoPlay muted loop playsInline> elements */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {AI_VIDEO_FORMATS.map((format) => (
+                <article
+                  key={format.title}
+                  className="rounded-3xl bg-surface-dark border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
+                >
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-medium text-signal">
+                        {format.ratio}
+                      </span>
+                      <span className="rounded-full bg-obsidian border border-white/15 px-3 py-1 font-mono text-[11px] text-zinc-300">
+                        {format.duration}
+                      </span>
+                    </div>
+
+                    {/* Restrained Storyboard Beat Spec Frame */}
+                    <div className="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-2.5">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pb-2 border-b border-white/[0.08]">
+                        <span className="inline-flex items-center gap-1.5 text-zinc-200">
+                          <Video className="w-3.5 h-3.5 text-signal" />
+                          Cut structure
+                        </span>
+                        <span>Sound on / off</span>
+                      </div>
+                      <ul className="space-y-1.5">
+                        {format.beats.map((beat) => (
+                          <li
+                            key={beat}
+                            className="flex items-center gap-2 font-mono text-xs text-zinc-300"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-signal shrink-0" />
+                            <span>{beat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <h3 className="font-display font-bold text-xl tracking-tight text-white">
+                        {format.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-zinc-300">{format.summary}</p>
+                    </div>
+                  </div>
+
+                  <p className="pt-4 border-t border-white/10 text-xs leading-relaxed text-zinc-400">
+                    <span className="font-semibold text-zinc-200">Best for: </span>
+                    {format.bestFor}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-10 rounded-3xl border border-white/15 bg-surface-dark p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl space-y-1.5">
+                <h3 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">
+                  Want AI promo video ideas tailored to your offer?
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-300">
+                  Send us your website or product link and we will include concrete video hook
+                  ideas inside your free 3-minute teardown—zero obligation.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <Link
+                  href="/teardown"
+                  className="group min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm font-bold transition-colors whitespace-nowrap"
+                >
+                  <PlayCircle className="w-4 h-4 shrink-0" />
+                  Request Sample Ideas
+                  <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link
+                  href="/contact?sprint=ai-video-ads"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/50 text-white px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap"
+                >
+                  Scope Video &amp; Ads Kit
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
