@@ -538,7 +538,7 @@ export const BRAND_KIT_ASSETS: BrandKitAsset[] = [
     filename: "brandsor-flyer-03-editorial-services.png",
     dimensions: "2160 × 2700 (4:5)",
     format: "PNG",
-    usage: "Information-led 2x2 service breakdown featuring Marvellous Adepoju & Timothy Ajayi.",
+    usage: "Clean 2x2 service breakdown covering Brand, Websites, AI Promo Videos & Paid Ads.",
     previewSurface: "light",
   },
   {
