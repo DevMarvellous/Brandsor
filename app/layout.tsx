@@ -88,11 +88,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?v=cube6", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=cube6", sizes: "any" },
+      { url: "/favicon.png?v=cube6", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192.png?v=cube6", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=cube6", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    shortcut: [{ url: "/favicon.ico?v=cube6" }],
+    apple: [{ url: "/icon-192.png?v=cube6", sizes: "192x192", type: "image/png" }],
   },
   manifest: "/manifest.json",
 };
