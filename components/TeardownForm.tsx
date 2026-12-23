@@ -13,6 +13,7 @@ import {
 
 const GOAL_OPTIONS = [
   "Convert More Visitors",
+  "AI Promo Videos",
   "Fix Paid Ads & Funnel",
   "Elevate Brand & UI",
   "Speed, SEO & AI Search",
@@ -101,7 +102,7 @@ export default function TeardownForm() {
       if (!res.ok || !payload?.success) {
         setServerError(
           payload?.message ||
-            "We could not submit your teardown request right now. Please try again or email hello@brandsor.xyz."
+            "We could not submit your teardown request right now. Please try again or email brandsorhq@gmail.com."
         );
         return;
       }

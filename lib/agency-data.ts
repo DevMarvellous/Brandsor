@@ -59,9 +59,9 @@ export interface StudioProcessStep {
   detail: string;
 }
 
-// Placeholder studio email cleanly noted for global agency inquiries
+// Official Brandsor studio email for global inquiries
 export const STUDIO_CONTACT = {
-  email: "hello@brandsor.xyz",
+  email: "brandsorhq@gmail.com",
   domain: "brandsor.xyz",
   responseTime: "Within 24 business hours",
   location: "Global Remote · Worldwide",
@@ -76,26 +76,26 @@ export const STUDIO_POD: PodMember[] = [
     discipline: "Visual Direction & Interface Craft",
     monogram: "DS",
     focus:
-      "Shapes the visual authority of your brand—from typography, color architecture, and interface systems to high-converting ad creative that earns instant buyer trust.",
+      "Shapes how customers see your business—from your logo, colors, and website layout to scroll-stopping ad visuals and AI promo video art direction.",
     deliverables: [
-      "Brand identity systems & visual direction",
-      "Desktop & mobile-first UI/UX architecture",
-      "High-contrast ad creatives & pitch collateral",
+      "Brand identity systems & visual guidelines",
+      "Desktop & mobile-first website UI/UX design",
+      "Ad creatives & visual direction for AI promo videos",
     ],
   },
   {
     id: "marketing",
     index: "02",
     name: "Growth Lead",
-    role: "Digital Marketer & Paid Acquisition",
-    discipline: "Offer Positioning & Demand Capture",
+    role: "Digital Marketer, AI Video & Paid Ads",
+    discipline: "Offer Positioning, AI Video & Demand",
     monogram: "MK",
     focus:
-      "Translates your expertise into crisp positioning, high-intent Meta and Google Ads campaigns, and structured landing funnels built to turn cold clicks into qualified calls.",
+      "Turns your offer into clear messaging, high-converting AI promo videos, and targeted Meta and Google Ads campaigns built to bring in steady inquiries.",
     deliverables: [
-      "Offer positioning & conversion messaging",
-      "Meta & Google Ads campaign architecture",
-      "Funnel analytics, testing & weekly lead reporting",
+      "Customer-focused offer copy & ad hooks",
+      "AI promo video scripts, concepts & ad creatives",
+      "Meta & Google Ads setup, testing & weekly lead reports",
     ],
   },
   {
@@ -103,79 +103,79 @@ export const STUDIO_POD: PodMember[] = [
     index: "03",
     name: "Marvellous",
     role: "Lead Web Engineer",
-    discipline: "Frontend Architecture, Speed & Search",
+    discipline: "Custom Websites, Speed & Search",
     monogram: "MA",
     focus:
-      "Engineers custom Next.js websites and campaign landing systems that load in around a second on mobile, wire pixel-perfect conversion tracking, and stay discoverable across Google and AI search.",
+      "Builds custom Next.js websites and campaign landing pages that load fast on mobile, track every lead accurately, and show up cleanly on Google and AI search.",
     deliverables: [
-      "Custom Next.js & TypeScript web engineering",
-      "Sub-1.5s Core Web Vitals & clean conversion tracking",
-      "Technical SEO, structured schema & AI search readiness",
+      "Custom Next.js & TypeScript website engineering",
+      "Fast mobile performance & verified conversion tracking",
+      "Google SEO, structured schema & AI search readiness",
     ],
   },
 ];
 
 export const STUDIO_SPRINTS: StudioSprint[] = [
   {
-    id: "brand-conversion-site",
+    id: "brand-website-sprint",
     index: "01",
-    tag: "Design + Engineering",
-    name: "Brand & High-Converting Website",
+    tag: "Brand + Website + Search",
+    name: "Brand & Website Sprint",
     timeline: "3–4 Weeks",
     summary:
-      "A complete visual elevation and custom-engineered website built to command higher prices, load effortlessly on mobile, and turn serious visitors into booked inquiries.",
+      "Look credible at first glance and turn more visitors into paying inquiries. We design your brand, build a fast custom website, and set up Google and AI search so buyers find you easily.",
     idealFor:
-      "Growing companies outgrowing dated templates or looking to elevate market credibility before scaling outreach.",
+      "Businesses outgrowing an outdated template or looking to raise perceived value before scaling sales and outreach.",
     deliverables: [
-      "Visual identity refinement, typography & color system",
-      "Conversion-focused copy structure & page hierarchy",
-      "Custom Next.js build tuned for 95+ Lighthouse scores",
-      "Technical SEO, structured JSON-LD & AI search readiness",
-      "Direct CRM, email, and calendar lead routing",
+      "Brand identity system (logo direction, colors, typography & visual style)",
+      "Plain-English, customer-focused page copy and layout structure",
+      "Custom Next.js website built for fast mobile loading (95+ Lighthouse target)",
+      "Google SEO, structured schema & AI search setup (llms.txt)",
+      "Direct lead routing to your email, CRM, or booking calendar",
     ],
     ctaLabel: "Scope This Sprint",
     ctaHref: "/contact?sprint=brand-website",
   },
   {
-    id: "paid-ads-landing-engine",
+    id: "ai-video-paid-ads-kit",
     index: "02",
-    tag: "Marketing + Engineering",
-    name: "Paid Ads & Landing Page Engine",
+    tag: "AI Video + Paid Ads",
+    name: "AI Video & Paid Ads Kit",
     badge: "Fastest Pipeline",
     timeline: "2–3 Weeks",
     summary:
-      "Focused Meta and Google acquisition paired with a purpose-built landing page and verified conversion tracking—so every ad dollar maps directly to real pipeline.",
+      "Get studio-grade AI promo videos, matching ad creatives, a dedicated campaign landing page, and tracked Meta & Google Ads—built to turn ad spend into real leads.",
     idealFor:
-      "Teams with a proven offer who want predictable, measurable inbound leads instead of sending paid traffic to a slow homepage.",
+      "Businesses with a proven product or service that want steady inbound leads without hiring a full film crew or sending clicks to a slow homepage.",
     deliverables: [
-      "Offer angle research & 3–5 ad creative concepts",
-      "Dedicated mobile-first campaign landing page",
-      "Meta Pixel, Conversions API & GA4 event verification",
-      "Campaign launch architecture across Meta or Google",
-      "Lead-focused performance dashboard & optimization",
+      "Custom AI promo videos and short-form ad creatives (Reels, Shorts, TikTok)",
+      "High-contrast static ad creatives and tested offer hooks",
+      "Dedicated mobile-first campaign landing page built to convert",
+      "Meta & Google Ads setup with verified Pixel, CAPI, and GA4 tracking",
+      "Weekly lead-focused reporting and campaign optimization",
     ],
-    ctaLabel: "Build Your Funnel",
-    ctaHref: "/contact?sprint=paid-ads-engine",
+    ctaLabel: "Build Your Ads Kit",
+    ctaHref: "/contact?sprint=ai-video-ads",
   },
   {
-    id: "full-growth-pod",
+    id: "full-brandsor-growth-partner",
     index: "03",
-    tag: "All 3 Specialists",
-    name: "Full 3-Person Growth Pod",
+    tag: "All 4 Capabilities",
+    name: "Full Brandsor Growth Partner",
     timeline: "4–6 Weeks + Ongoing",
     summary:
-      "Our flagship end-to-end engagement. Designer, Marketer, and Engineer collaborate from day one to align your brand perception, web platform, search visibility, and paid growth.",
+      "Our complete end-to-end partnership uniting all four capabilities—Brand Design, Custom Website, AI Promo Videos, and Paid Ads—under one accountable senior team.",
     idealFor:
-      "Ambitious founders launching a flagship product, entering new markets, or replacing three disconnected agencies with one senior team.",
+      "Founders launching a flagship offer, entering a new market, or replacing disconnected freelancers with one cohesive growth team.",
     deliverables: [
-      "Complete brand identity & modular web design system",
-      "Multi-page custom Next.js website + campaign landers",
-      "Full-funnel Meta & Google Ads strategy & creative kit",
-      "Search & AI-search architecture (schema, sitemap, llms.txt)",
-      "Direct async channel with all 3 senior leads—zero account managers",
+      "Complete brand identity and reusable website design system",
+      "Custom multi-page Next.js website plus campaign landing pages",
+      "AI promo video suite and fresh ad creatives for paid social",
+      "Full Meta & Google Ads management with verified lead attribution",
+      "Google SEO & AI search architecture with direct access to all 3 leads",
     ],
-    ctaLabel: "Partner With the Pod",
-    ctaHref: "/contact?sprint=full-growth-pod",
+    ctaLabel: "Partner With Brandsor",
+    ctaHref: "/contact?sprint=full-growth-partner",
   },
 ];
 
@@ -300,53 +300,53 @@ export const STUDIO_PROCESS: StudioProcessStep[] = [
   {
     step: "01",
     phase: "Days 1–4",
-    title: "Teardown & Growth Blueprint",
+    title: "Audit & Action Plan",
     detail:
-      "All three leads audit your brand perception, website speed, and acquisition funnel together—delivering one clear sprint roadmap before any pixels or code move.",
+      "All three leads review your brand, website speed, and ad funnel together—delivering one clear roadmap before any design, video, or code work begins.",
   },
   {
     step: "02",
-    phase: "Week 1–2",
-    title: "Visual Direction & Messaging",
+    phase: "Weeks 1–2",
+    title: "Brand, Copy & AI Promo Videos",
     detail:
-      "Our Designer and Marketer lock your interface hierarchy, visual system, conversion copy, and ad angles in parallel so design and demand reinforce each other.",
+      "Our Designer and Marketer build your visual system, plain-English page copy, ad creatives, and AI promo videos in parallel so every touchpoint matches.",
   },
   {
     step: "03",
     phase: "Weeks 2–4",
-    title: "Engineering, Tracking & Search",
+    title: "Website, Tracking & Search",
     detail:
-      "Our Engineer ships your custom Next.js build, optimizes mobile performance, wires verified pixel and analytics events, and structures technical SEO and AI search readiness.",
+      "Our Engineer builds your custom Next.js website or landing page, tunes mobile speed, verifies Meta and Google conversion tracking, and sets up Google and AI search.",
   },
   {
     step: "04",
     phase: "Launch & Scale",
-    title: "Go Live & Optimize Pipeline",
+    title: "Go Live & Grow Leads",
     detail:
-      "We launch cleanly with full asset ownership in your hands—then optionally stay on to run paid acquisition, test creative angles, and compound conversion rate.",
+      "We launch smoothly and hand over full ownership of every file—then optionally stay on to run your paid ads, produce fresh AI promo videos, and improve conversion rates.",
   },
 ];
 
 export const STUDIO_FAQS: StudioFaq[] = [
   {
     q: "How is Brandsor different from a traditional agency or solo freelancers?",
-    a: "Instead of hiring three disconnected freelancers or paying an agency layer of account managers, you work directly with our 3-person senior pod: one Lead Engineer, one Brand & UI/UX Designer, and one Digital Marketer. Strategy, visual craft, code, and paid acquisition move in lockstep from day one.",
+    a: "Instead of managing three separate freelancers or paying for layers of account managers, you work directly with our 3-person senior pod: a Brand & UI/UX Designer, a Digital Marketer, and a Lead Web Engineer. Your brand, website, AI promo videos, and paid ads are built together from day one.",
   },
   {
     q: "What do I actually get in the Free 3-Minute Video Teardown?",
-    a: "Send us your website, landing page, or active ad link. Within 48 hours, our pod records a concise, custom video walking through the top three visual, messaging, and technical fixes that will immediately lift buyer trust and lead conversion—yours to keep with zero obligation.",
+    a: "Send us your website, landing page, or active ad link. Within 48 hours, our team records a short, custom video walking through the top three design, messaging, video, or speed fixes that can lift buyer trust and leads—yours to keep with zero obligation.",
   },
   {
-    q: "Do you work with companies outside your time zone?",
-    a: "Yes. Brandsor is a global remote studio partnering with founders and teams across North America, the UK, Europe, and Africa. We run crisp async Loom updates alongside scheduled live milestones that fit cleanly into your calendar.",
+    q: "Do you work with businesses outside your time zone?",
+    a: "Yes. Brandsor is a global remote studio working with founders and teams across North America, the UK, Europe, and Africa. We share clear async video updates alongside scheduled calls that fit your calendar.",
   },
   {
-    q: "How are engagements scoped and priced?",
-    a: "Because a focused landing-page-and-ads engine requires a very different scope from a full brand and multi-page web build, we quote fixed sprint proposals after reviewing your goals. Share a quick brief on our Contact page and we will reply with clear deliverables, timeline, and investment within 24 hours.",
+    q: "How are projects scoped and priced?",
+    a: "Because an AI Video & Paid Ads Kit has a very different scope from a full Brand & Website Sprint or ongoing Growth Partner plan, we quote fixed proposals after reviewing your goals. Share a quick brief on our Contact page and we will reply within 24 business hours with clear deliverables, timeline, and pricing.",
   },
   {
-    q: "Do we keep full ownership of our website, design files, and ad accounts?",
-    a: "Always. Upon completion, 100% of the source code repository, domain configuration, design assets, and advertising accounts live directly under your company's ownership.",
+    q: "Do we keep full ownership of our website, videos, design files, and ad accounts?",
+    a: "Always. Once completed, 100% of your website source code, domain setup, brand design files, AI promo videos, and advertising accounts belong directly to your business.",
   },
 ];
 

@@ -1,26 +1,31 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   title: {
-    default: "Brandsor — Global Remote Web Engineering, Design & Growth Studio",
+    default: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a senior 3-person global remote digital agency uniting custom web engineering, brand and UI/UX design, and paid growth marketing into one focused sprint.",
+    "Brandsor is a 3-person global remote digital studio uniting brand design, fast custom websites, AI promo video production, and Meta & Google paid ads under one roof.",
   keywords: [
     "Brandsor",
-    "global remote digital agency",
-    "boutique web design and development studio",
-    "conversion website engineering",
-    "brand identity and UI/UX design",
-    "paid ads and landing page agency",
+    "global remote digital studio",
+    "brand design and custom website agency",
+    "custom Next.js web engineering",
+    "AI promo video production",
+    "AI video ads studio",
+    "Meta and Google paid ads agency",
+    "campaign landing page design",
     "SEO and AI search optimization",
   ],
   authors: [{ name: "Brandsor Studio" }],
   creator: "Brandsor",
   publisher: "Brandsor",
-  category: "Digital Agency & Web Engineering Studio",
+  category: "Digital Agency, Web Engineering & AI Video Production Studio",
   formatDetection: {
     email: false,
     address: false,
@@ -30,29 +35,37 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://brandsor.xyz",
-    title: "Brandsor — Senior Web Engineering, Brand Design & Paid Growth Studio",
+    title: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     description:
-      "One senior 3-person pod—Engineer, Designer, and Digital Marketer—building high-converting websites, visual identities, and measurable acquisition funnels worldwide.",
+      "One 3-person senior team building fast custom websites, sharp brand systems, AI promo videos, and tracked Meta & Google Ads for businesses worldwide.",
     siteName: "Brandsor",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Brandsor — Global Remote Digital Studio",
+        alt: "Brandsor — Brand Design, Websites, AI Promo Videos & Paid Ads",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandsor — Global Remote Web Engineering, Design & Growth Studio",
+    title: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     description:
-      "One senior 3-person pod building high-converting websites, visual identities, and paid growth funnels for ambitious teams worldwide.",
+      "One 3-person senior team building fast websites, brand identities, AI promo videos, and paid ad campaigns for businesses worldwide.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -77,7 +90,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-// Placeholder Brandsor studio email (hello@brandsor.xyz) & clean studio entity schema
+// Official Brandsor studio entity & service schema (SEO / GEO / AEO)
 const STUDIO_SCHEMA_JSONLD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -86,7 +99,11 @@ const STUDIO_SCHEMA_JSONLD = {
       "@id": "https://brandsor.xyz/#organization",
       name: "Brandsor",
       url: "https://brandsor.xyz",
-      email: "hello@brandsor.xyz",
+      email: "brandsorhq@gmail.com",
+      sameAs: [
+        "https://www.linkedin.com/company/brandsor",
+        "https://instagram.com/brandsor.xyz",
+      ],
       logo: {
         "@type": "ImageObject",
         url: "https://brandsor.xyz/icon-512.png",
@@ -95,7 +112,7 @@ const STUDIO_SCHEMA_JSONLD = {
         {
           "@type": "ContactPoint",
           contactType: "new business",
-          email: "hello@brandsor.xyz",
+          email: "brandsorhq@gmail.com",
           url: "https://brandsor.xyz/contact",
           availableLanguage: ["English"],
         },
@@ -108,13 +125,13 @@ const STUDIO_SCHEMA_JSONLD = {
       url: "https://brandsor.xyz",
       image: "https://brandsor.xyz/og-image.png",
       description:
-        "Global remote digital agency combining senior web engineering, brand and UI/UX design, paid acquisition campaigns, and search discoverability under one 3-person pod.",
+        "Global remote digital studio combining brand and UI/UX design, custom fast website engineering, AI promo video production, paid Meta and Google Ads, and Google & AI search setup under one 3-person senior pod.",
       areaServed: "Worldwide",
       serviceType: [
-        "Web Engineering & Conversion Websites",
         "Brand Identity & UI/UX Design",
-        "Digital Marketing & Paid Growth",
-        "Campaign Landing Pages & Conversion Tracking",
+        "Custom Website Engineering",
+        "AI Promo Video Production",
+        "Paid Ads & Campaign Landing Pages",
         "Technical SEO & AI Search Readiness",
       ],
       provider: { "@id": "https://brandsor.xyz/#organization" },

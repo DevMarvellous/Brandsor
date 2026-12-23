@@ -4,7 +4,7 @@ import {
   ArrowRight,
   Check,
   Palette,
-  Megaphone,
+  Video,
   Code2,
   TrendingUp,
   PlayCircle,
@@ -36,27 +36,27 @@ const FAQ_SCHEMA_JSONLD = {
 
 const PIPELINE_NODES = [
   {
-    role: "Designer",
-    title: "Visual Authority & UI",
-    detail: "Brand hierarchy, interface craft, and scroll-stopping ad creative.",
+    role: "Brand Design",
+    title: "Look Worth Your Price",
+    detail: "Sharp brand identity, website UI, and ad visuals that build instant trust.",
     Icon: Palette,
   },
   {
-    role: "Marketer",
-    title: "Offer & Paid Demand",
-    detail: "Positioning, Meta & Google Ads angles, and message-matched funnels.",
-    Icon: Megaphone,
-  },
-  {
-    role: "Engineer",
-    title: "Speed, Code & Tracking",
-    detail: "Custom Next.js builds, sub-1.5s mobile load, SEO & verified CAPI.",
+    role: "Web Engineering",
+    title: "Fast Websites & Search",
+    detail: "Custom Next.js sites that load fast on mobile and rank on Google and AI search.",
     Icon: Code2,
   },
   {
-    role: "Outcome",
-    title: "Qualified Pipeline",
-    detail: "Measurable inbound inquiries and booked calls you can scale.",
+    role: "AI Promo Videos",
+    title: "Scroll-Stopping Video Ads",
+    detail: "Studio-grade AI promo videos and short-form ad creatives produced fast—without a film crew.",
+    Icon: Video,
+  },
+  {
+    role: "Paid Growth",
+    title: "Ads That Bring Leads",
+    detail: "Meta & Google Ads with verified tracking so every click maps to real inquiries.",
     Icon: TrendingUp,
     highlight: true,
   },
@@ -82,14 +82,14 @@ export default function HomePage() {
               {/* Left Value Proposition */}
               <div className="lg:col-span-6 space-y-7">
                 <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.05] text-white">
-                  Brand craft, fast web engineering, and paid growth—
+                  Brand design, fast websites, AI promo videos, and paid ads—
                   <span className="text-signal">built as one.</span>
                 </h1>
 
                 <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
-                  Work directly with one senior Designer, Digital Marketer, and Lead Web Engineer.
-                  We build authoritative websites, visual systems, and measurable ad funnels that
-                  turn cold clicks into qualified pipeline worldwide.
+                  Work directly with our 3-person senior team: a Designer, Marketer, and Web
+                  Engineer. We design your brand, build a fast website, produce AI promo videos,
+                  and run Meta and Google Ads that turn visitors into paying customers.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -131,11 +131,11 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian max-w-xl">
-                How three disciplines compound into qualified leads.
+                Four capabilities working together to win customers.
               </h2>
               <p className="text-sm text-zinc-600 max-w-md leading-relaxed">
-                When design, marketing, and engineering share one sprint board, ad creative matches
-                landing pages and every click is tracked cleanly.
+                When one team handles your brand, website, AI promo videos, and paid ads, your
+                message stays consistent from the first ad impression to the booked call.
               </p>
             </div>
 
@@ -200,11 +200,11 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-xl">
-                Three ways to deploy our senior pod.
+                Three clear ways to work with Brandsor.
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
-                Every sprint ships with custom deliverables, realistic timelines, and fixed-scope
-                proposals tailored to your stage.
+                Pick the package that fits your business today. Every project includes clear
+                deliverables, realistic timelines, and fixed pricing upfront.
               </p>
             </div>
 
@@ -494,11 +494,11 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white max-w-xl">
-                Three senior leads. Zero agency layers.
+                Three senior leads. Direct access from day one.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-                The specialists who audit your site on day one are the exact people designing your
-                interface, writing your code, and managing your campaigns.
+                The specialists who review your site on day one are the exact people designing your
+                brand, producing your AI promo videos, writing your code, and managing your ads.
               </p>
             </div>
 
@@ -548,7 +548,7 @@ export default function HomePage() {
         <section className="bg-surface-light py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-2xl mb-12">
-              From teardown to live pipeline in four clear stages.
+              From first audit to live leads in four clear steps.
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-black/10 pt-8">
@@ -604,12 +604,12 @@ export default function HomePage() {
             <div className="rounded-[28px] border border-white/15 bg-surface-dark p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-4">
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-white">
-                  See what is quietly costing your site qualified leads.
+                  See what is quietly costing your business leads.
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
                   Share your website or active ad link. Our Designer, Marketer, and Engineer will
-                  record a crisp 3-minute video showing the exact visual, messaging, and speed
-                  fixes we would prioritize first.
+                  record a free 3-minute video showing the exact design, messaging, video, and
+                  speed fixes we would make first.
                 </p>
               </div>
 

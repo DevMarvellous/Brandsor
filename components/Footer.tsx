@@ -25,7 +25,7 @@ export default function Footer() {
 
             <p className="text-sm leading-relaxed text-zinc-400 max-w-sm">
               A senior 3-person global remote studio uniting Brand &amp; UI/UX Design,
-              Digital Marketing, and Custom Web Engineering into one focused growth sprint.
+              Custom Websites, AI Promo Videos, and Paid Ads under one roof.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -104,9 +104,19 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500">
-            © {new Date().getFullYear()} Brandsor ({STUDIO_CONTACT.domain}). All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs text-zinc-500">
+            <p>
+              © {new Date().getFullYear()} Brandsor ({STUDIO_CONTACT.domain}). All rights reserved.
+            </p>
+            <nav aria-label="Legal links" className="flex items-center gap-4">
+              <Link href="/privacy" className="hover:text-zinc-200 transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="hover:text-zinc-200 transition-colors">
+                Terms of Service
+              </Link>
+            </nav>
+          </div>
           <SocialIcons />
         </div>
       </div>

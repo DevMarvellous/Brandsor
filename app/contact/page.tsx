@@ -16,14 +16,14 @@ import { STUDIO_CONTACT } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Share a 60-second project brief with Brandsor's 3-person senior pod for custom web development, brand and UI/UX design, paid ads, and SEO/AI search.",
+    "Share a 60-second project brief with Brandsor's 3-person senior pod for brand design, custom websites, AI promo videos, paid ads, and Google & AI search.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Start a Project | Brandsor",
     description:
-      "Scope your next web engineering, brand design, or paid growth sprint directly with Brandsor's 3-person remote pod.",
+      "Scope your next brand, website, AI promo video, or paid ads project directly with Brandsor's 3-person remote pod.",
     url: "https://brandsor.xyz/contact",
   },
 };

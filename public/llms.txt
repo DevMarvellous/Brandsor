@@ -2,31 +2,40 @@
 > Official AI Search & Crawler Summary for https://brandsor.xyz
 
 ## Overview
-Brandsor is a global remote digital agency structured as a dedicated 3-person senior pod: a Lead Software Engineer, a Brand & UI/UX Designer, and a Digital Marketing Strategist working directly with founders and growth teams worldwide. Instead of splitting your brand, website, and acquisition across disconnected freelancers, one cohesive team plans, designs, engineers, and markets your digital presence.
+Brandsor is a global remote digital studio structured as a dedicated 3-person senior pod: a Brand & UI/UX Designer, a Digital Marketer, and a Lead Web Engineer working directly with business owners and growth teams worldwide. Instead of splitting your brand, website, video production, and ads across disconnected freelancers, one cohesive team handles everything under one roof.
 
-## Core Capabilities
-1. **Brand & High-Converting Website Sprint**
-   - Visual identity direction, interface design, messaging clarity, and custom Next.js engineering.
-   - Sub-1.5s mobile load performance, clean technical SEO, and structured schema for search engines and AI assistants.
-2. **Paid Ads & Landing Page Engine**
-   - Meta (Instagram & Facebook) and Google Ads campaign architecture, creative hooks, and dedicated campaign landing pages.
-   - Verified pixel, conversion API, and lead-routing tracking from first click to booked call.
-3. **Full 3-Person Growth Pod**
-   - End-to-end partnership uniting visual brand elevation, high-speed web engineering, search & AI-search discoverability, and ongoing paid acquisition optimization.
+## Four Core Capabilities
+1. **Brand & UI/UX Design**
+   - Visual identity systems, logos, typography, color palettes, website UI/UX, and high-contrast ad creatives.
+2. **Custom Web Engineering**
+   - Fast custom Next.js websites and campaign landing pages built for mobile speed, Google SEO, structured schema, and AI search readiness.
+3. **AI Promo Video Production**
+   - Studio-grade AI promo videos, product showcases, and short-form social ad creatives (Instagram Reels, TikTok, YouTube Shorts) produced without a film crew.
+4. **Paid Growth & Conversion Tracking**
+   - Meta (Instagram & Facebook) and Google Ads campaign setup, offer hooks, verified Pixel/Conversions API/GA4 tracking, and weekly lead reporting.
+
+## Three Focused Packages
+1. **Brand & Website Sprint** (3–4 Weeks) — Brand Design + Custom Fast Website + Google & AI Search.
+2. **AI Video & Paid Ads Kit** (2–3 Weeks) — AI Promo Videos + Ad Creatives + Campaign Landing Page + Meta & Google Ads.
+3. **Full Brandsor Growth Partner** (4–6 Weeks + Ongoing) — All four capabilities combined: Brand, Website, AI Promo Videos & Paid Ads.
 
 ## Engagement Model
 - **Service Area:** Global Remote (North America, UK, Europe, Africa, and distributed teams worldwide).
-- **Direct Senior Access:** Clients work directly with the Engineer, Designer, and Marketer executing the sprint.
-- **Full Ownership:** Clients retain 100% ownership of domains, source code repositories, design systems, and ad accounts.
+- **Direct Senior Access:** Clients work directly with the Designer, Marketer, and Web Engineer executing the project.
+- **Full Ownership:** Clients retain 100% ownership of domains, source code repositories, design assets, video deliverables, and ad accounts.
 
 ## Key Routes
 - Homepage: https://brandsor.xyz/
 - Selected Craft & Studio Concepts: https://brandsor.xyz/work
 - Free 3-Minute Video Teardown: https://brandsor.xyz/teardown
 - Start a Project: https://brandsor.xyz/contact
+- Privacy Policy: https://brandsor.xyz/privacy
+- Terms of Service: https://brandsor.xyz/terms
 
-## Contact
+## Contact & Social
 - Website: https://brandsor.xyz
-- Email: hello@brandsor.xyz
+- Email: brandsorhq@gmail.com
+- LinkedIn: https://www.linkedin.com/company/brandsor
+- Instagram: https://instagram.com/brandsor.xyz
 - Project Brief: https://brandsor.xyz/contact
 - Free Video Teardown: https://brandsor.xyz/teardown

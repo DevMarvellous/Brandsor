@@ -40,8 +40,8 @@ async function tryNotifyViaResend({
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return false;
 
-  const to = (process.env.ADMIN_NOTIFICATION_EMAIL || "marveldevelops@gmail.com").trim();
-  const from = (process.env.EMAIL_FROM || "Brandsor Agency <hello@brandsor.xyz>").trim();
+  const to = (process.env.ADMIN_NOTIFICATION_EMAIL || "brandsorhq@gmail.com").trim();
+  const from = (process.env.EMAIL_FROM || "Brandsor <noreply@brandsor.xyz>").trim();
 
   try {
     const res = await fetch("https://api.resend.com/emails", {

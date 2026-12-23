@@ -13,11 +13,12 @@ import {
 } from "lucide-react";
 
 const SCOPE_OPTIONS = [
-  "Web Development",
   "Brand & UI/UX Design",
+  "Web Development",
+  "AI Promo Videos",
   "Digital Marketing & Ads",
-  "SEO / AI Search",
-  "Full 3-Person Pod",
+  "SEO & AI Search",
+  "Full Brandsor Growth Partner",
 ] as const;
 
 type ScopeOption = (typeof SCOPE_OPTIONS)[number];
@@ -31,9 +32,11 @@ const TIMELINE_OPTIONS = [
 type TimelineOption = (typeof TIMELINE_OPTIONS)[number];
 
 const SPRINT_PRESETS: Record<string, ScopeOption[]> = {
-  "brand-website": ["Brand & UI/UX Design", "Web Development"],
-  "paid-ads-engine": ["Digital Marketing & Ads", "Web Development"],
-  "full-growth-pod": ["Full 3-Person Pod"],
+  "brand-website": ["Brand & UI/UX Design", "Web Development", "SEO & AI Search"],
+  "ai-video-ads": ["AI Promo Videos", "Digital Marketing & Ads", "Web Development"],
+  "paid-ads-engine": ["AI Promo Videos", "Digital Marketing & Ads", "Web Development"],
+  "full-growth-partner": ["Full Brandsor Growth Partner"],
+  "full-growth-pod": ["Full Brandsor Growth Partner"],
 };
 
 interface FormErrors {
@@ -147,7 +150,7 @@ export default function ContactForm() {
       if (!res.ok || !payload?.success) {
         setServerError(
           payload?.message ||
-            "We could not deliver your project brief right now. Please try again or email hello@brandsor.xyz directly."
+            "We could not deliver your project brief right now. Please try again or email brandsorhq@gmail.com directly."
         );
         return;
       }
@@ -155,7 +158,7 @@ export default function ContactForm() {
       setSubmitted(true);
     } catch {
       setServerError(
-        "Network error while sending your brief. Please check your connection or email hello@brandsor.xyz."
+        "Network error while sending your brief. Please check your connection or email brandsorhq@gmail.com."
       );
     } finally {
       setIsSubmitting(false);
