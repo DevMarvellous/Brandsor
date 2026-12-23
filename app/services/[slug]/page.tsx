@@ -23,7 +23,20 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title: `${service.seoTitle} | Brandsor`,
       description: service.seoDescription,
       url: `https://brandsor.xyz/services/${service.slug}`,
-      images: [{ url: "/og-image.png", width: 2400, height: 1260, alt: service.shortTitle }],
+      images: [
+        {
+          url: "https://brandsor.xyz/og-banner-v2.png",
+          secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+          width: 1200,
+          height: 630,
+          alt: service.shortTitle,
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["https://brandsor.xyz/og-banner-v2.png"],
     },
   };
 }
@@ -87,29 +100,29 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-18 sm:pb-20">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-signal transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 text-sm font-mono text-zinc-300 hover:text-signal transition-colors mb-8"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               All Services
             </Link>
 
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="font-mono text-xs font-semibold text-signal">{service.tag}</span>
-              <span className="rounded-full border border-white/15 bg-surface-dark px-3 py-1 font-mono text-[11px] text-zinc-300">
+              <span className="font-mono text-sm font-semibold text-signal">{service.tag}</span>
+              <span className="rounded-full border border-white/20 bg-surface-dark px-3.5 py-1 font-mono text-sm text-zinc-200">
                 Typical sprint: {service.timeline}
               </span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] max-w-4xl">
+            <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.04] max-w-4xl">
               {service.h1}
             </h1>
 
             {/* Direct AEO/GEO Summary Block */}
-            <div className="mt-7 rounded-2xl border border-white/15 bg-surface-dark p-5 sm:p-6 max-w-3xl">
-              <p className="font-mono text-[11px] font-semibold text-signal mb-2">
+            <div className="mt-8 rounded-2xl border border-white/15 bg-surface-dark p-6 sm:p-7 max-w-3xl">
+              <p className="font-mono text-sm font-semibold text-signal mb-2">
                 PLAIN-ENGLISH OVERVIEW
               </p>
-              <p className="text-sm sm:text-base text-zinc-200 leading-relaxed">
+              <p className="text-base sm:text-lg text-zinc-100 leading-relaxed">
                 {service.aeoAnswer}
               </p>
             </div>
@@ -157,12 +170,12 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-surface-light border border-black/[0.08] p-6 sm:p-7 space-y-4">
-                <p className="font-mono text-xs font-semibold text-zinc-600">BEST FIT FOR</p>
-                <p className="text-sm sm:text-base text-obsidian font-medium leading-relaxed">
+              <div className="rounded-2xl bg-surface-light border border-black/10 p-6 sm:p-7 space-y-4">
+                <p className="font-mono text-sm font-semibold text-zinc-700">BEST FIT FOR</p>
+                <p className="text-base sm:text-lg text-obsidian font-medium leading-relaxed">
                   {service.idealFor}
                 </p>
-                <div className="pt-4 border-t border-black/[0.08] space-y-1 text-xs text-zinc-600">
+                <div className="pt-4 border-t border-black/10 space-y-2 text-sm text-zinc-700">
                   <p>
                     <strong className="text-obsidian">Founders executing:</strong> Marvellous
                     Adepoju &amp; Timothy Ajayi

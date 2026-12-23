@@ -25,6 +25,20 @@ export const metadata: Metadata = {
     description:
       "Share your website or active ad link. Both Brandsor founders record a crisp 3-minute walkthrough of the highest-impact fixes.",
     url: "https://brandsor.xyz/teardown",
+    images: [
+      {
+        url: "https://brandsor.xyz/og-banner-v2.png",
+        secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+        width: 1200,
+        height: 630,
+        alt: "Free 3-Minute Video Teardown | Brandsor",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://brandsor.xyz/og-banner-v2.png"],
   },
 };
 

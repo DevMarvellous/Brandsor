@@ -45,6 +45,20 @@ export function generateMetadata({
       title: `${concept.title} | Brandsor`,
       description: concept.tagline,
       url: `https://brandsor.xyz/work/${concept.slug}`,
+      images: [
+        {
+          url: "https://brandsor.xyz/og-banner-v2.png",
+          secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+          width: 1200,
+          height: 630,
+          alt: concept.title,
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["https://brandsor.xyz/og-banner-v2.png"],
     },
   };
 }

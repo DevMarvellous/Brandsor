@@ -53,17 +53,11 @@ export const metadata: Metadata = {
     siteName: "Brandsor",
     images: [
       {
-        url: "/og-image.png",
-        width: 2400,
-        height: 1260,
+        url: "https://brandsor.xyz/og-banner-v2.png",
+        secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+        width: 1200,
+        height: 630,
         alt: "Brandsor — Brand Design, Websites, AI Promo Videos & Paid Ads",
-        type: "image/png",
-      },
-      {
-        url: "/og-whatsapp.png",
-        width: 800,
-        height: 800,
-        alt: "Brandsor — Global Remote Digital Studio",
         type: "image/png",
       },
     ],
@@ -73,7 +67,7 @@ export const metadata: Metadata = {
     title: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     description:
       "Founder-led digital studio building fast websites, brand identities, AI promo videos, and paid ad campaigns for businesses worldwide.",
-    images: ["/og-image.png"],
+    images: ["https://brandsor.xyz/og-banner-v2.png"],
   },
   robots: {
     index: true,
@@ -109,6 +103,8 @@ const STUDIO_SCHEMA_JSONLD = {
       "@id": "https://brandsor.xyz/#organization",
       name: "Brandsor",
       url: "https://brandsor.xyz",
+      disambiguatingDescription:
+        "Brandsor (brandsor.xyz) is a founder-led global remote digital studio for brand design, custom fast websites, AI promo videos, and paid ads—not an automated business name generator.",
       email: "brandsorhq@gmail.com",
       founder: [
         { "@type": "Person", name: "Marvellous Adepoju" },
@@ -137,7 +133,7 @@ const STUDIO_SCHEMA_JSONLD = {
       "@id": "https://brandsor.xyz/#service",
       name: "Brandsor Digital Studio",
       url: "https://brandsor.xyz",
-      image: "https://brandsor.xyz/og-image.png",
+      image: "https://brandsor.xyz/og-banner-v2.png",
       description:
         "Founder-led global remote digital studio by Marvellous Adepoju and Timothy Ajayi combining brand and UI/UX design, custom fast website engineering, AI promo video production, paid Meta and Google Ads, and Google & AI search setup.",
       areaServed: "Worldwide",

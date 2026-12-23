@@ -1,18 +1,9 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Check,
-  Palette,
-  Video,
-  Code2,
-  TrendingUp,
-  PlayCircle,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, Check, PlayCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgencyFaq from "@/components/AgencyFaq";
-import { HeroStudioShowcase, ConceptMockupCanvas } from "@/components/StudioMockups";
+import { ConceptMockupCanvas } from "@/components/StudioMockups";
 import {
   STUDIO_POD,
   STUDIO_SPRINTS,
@@ -34,67 +25,59 @@ const FAQ_SCHEMA_JSONLD = {
   })),
 };
 
-const PIPELINE_NODES = [
+const CORE_CAPABILITIES = [
   {
-    role: "Brand Design",
-    title: "Look Worth Your Price",
-    detail: "Sharp brand identity, website UI, and ad visuals that build instant trust.",
-    Icon: Palette,
+    index: "01",
+    title: "Brand & UI Design",
+    detail: "Original logos, visual identity, social kits, and clean interfaces.",
+    href: "/services/brand-and-ui-design",
   },
   {
-    role: "Web Engineering",
-    title: "Fast Websites & Search",
-    detail: "Custom Next.js sites that load fast on mobile and rank on Google and AI search.",
-    Icon: Code2,
+    index: "02",
+    title: "Fast Websites & SEO",
+    detail: "Custom mobile-first builds tuned for Google and AI search.",
+    href: "/services/custom-websites-and-seo",
   },
   {
-    role: "AI Promo Videos",
-    title: "Scroll-Stopping Video Ads",
-    detail: "Studio-grade AI promo videos and short-form ad creatives produced fast—without a film crew.",
-    Icon: Video,
+    index: "03",
+    title: "AI Promo Videos",
+    detail: "15-second product reels, ad hook variations, and offer explainers.",
+    href: "/services/ai-promo-videos",
   },
   {
-    role: "Paid Growth",
-    title: "Ads That Bring Leads",
-    detail: "Meta & Google Ads with verified tracking so every click maps to real inquiries.",
-    Icon: TrendingUp,
-    highlight: true,
+    index: "04",
+    title: "Paid Ads & Funnels",
+    detail: "Meta and Google campaigns wired to dedicated landing pages.",
+    href: "/services/paid-ads-and-funnels",
   },
 ];
 
+// Ready for live sample clips: drop .mp4 files under public/videos/ when recorded
 const AI_VIDEO_FORMATS = [
   {
-    title: "15s Product Launch Reels",
-    ratio: "9:16 Vertical",
-    duration: "15–20 sec",
-    summary:
-      "Built for Instagram Reels, TikTok, and YouTube Shorts. Shows your product or service in the first three seconds so buyers stop scrolling.",
-    beats: ["0–3s Visual Hook", "3–11s Product Showcase", "11–15s Clear CTA"],
-    bestFor: "E-commerce, hospitality, retail, and new launches",
+    index: "01",
+    format: "9:16 VERTICAL · 15 SEC",
+    title: "Product Launch Reels",
+    detail:
+      "Fast-cut visual showcases built from your existing product photos and offer brief—made for Instagram Reels, TikTok, and YouTube Shorts.",
   },
   {
+    index: "02",
+    format: "META & TIKTOK ADS · 15–25 SEC",
     title: "Paid Ad Hook Variations",
-    ratio: "9:16 + 4:5 Feed",
-    duration: "3–5 Hooks",
-    summary:
-      "Multiple opening hooks built around one clear offer so your Meta and TikTok ads can test what earns clicks without reshooting.",
-    beats: ["Hook A: Pain Point", "Hook B: Direct Demo", "Hook C: Offer Angle"],
-    bestFor: "Active Meta & TikTok lead generation campaigns",
+    detail:
+      "Multiple opening 3-second hooks for the same offer so your campaigns test angles quickly without booking another shoot.",
   },
   {
+    index: "03",
+    format: "LANDING PAGE · 30 SEC",
     title: "Brand & Offer Explainers",
-    ratio: "16:9 + 1:1 Web",
-    duration: "30–60 sec",
-    summary:
-      "Clean, visual walkthroughs for your website homepage, LinkedIn page, or sales proposals—explaining what you do in under a minute.",
-    beats: ["Problem Clarity", "How It Works", "Next-Step CTA"],
-    bestFor: "B2B services, clinics, agencies, and SaaS offers",
+    detail:
+      "Crisp narrated or captioned motion explainers that show what you do and why buyers should trust you in half a minute.",
   },
 ];
 
 export default function HomePage() {
-  const [featuredConcept, ...secondaryConcepts] = STUDIO_CONCEPTS;
-
   return (
     <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
       <script
@@ -105,252 +88,159 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* 1. FLAT OBSIDIAN SPLIT HERO */}
-        <section className="bg-obsidian text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-              {/* Left Value Proposition */}
-              <div className="lg:col-span-6 space-y-7">
-                <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.05] text-white">
-                  Brand design, fast websites, AI promo videos, and paid ads—
-                  <span className="text-signal">built as one.</span>
-                </h1>
-
-                <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
-                  Work directly with Brandsor co-founders Marvellous Adepoju and Timothy Ajayi. We
-                  design your brand, build a fast website, produce AI promo videos, and run Meta
-                  and Google Ads that turn visitors into paying customers.
-                </p>
-
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                  <Link
-                    href="/teardown"
-                    className="group min-h-[50px] inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
-                  >
-                    <PlayCircle className="w-4 h-4 shrink-0" />
-                    Free 3-Min Teardown
-                    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-
-                  <Link
-                    href="/work"
-                    className="min-h-[50px] inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 hover:border-white/50 text-white px-6 py-3.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
-                  >
-                    See Selected Craft
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </Link>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-zinc-300">
-                  <span>Direct founder access</span>
-                  <span>95+ mobile speed</span>
-                  <span>100% code ownership</span>
-                </div>
-              </div>
-
-              {/* Right Interactive Studio Showcase */}
-              <div className="lg:col-span-6">
-                <HeroStudioShowcase />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. EDITORIAL CAPABILITY PIPELINE */}
-        <section className="bg-white border-b border-black/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian max-w-xl">
-                Four capabilities working together to win customers.
-              </h2>
-              <p className="text-sm text-zinc-600 max-w-md leading-relaxed">
-                When one team handles your brand, website, AI promo videos, and paid ads, your
-                message stays consistent from the first ad impression to the booked call.
+        {/* 1. COMMANDING FULL-WIDTH SWISS EDITORIAL HERO (ZERO FAKE DASHBOARD, ZERO AI IMAGES) */}
+        <section className="bg-obsidian text-white border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+            <div className="max-w-4xl">
+              <p className="font-mono text-sm font-semibold text-signal tracking-wide mb-6">
+                GLOBAL REMOTE DIGITAL STUDIO · BRANDSOR.XYZ
               </p>
+
+              <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-[74px] tracking-[-0.03em] leading-[1.02] text-white">
+                Brand design, fast websites, AI promo videos &amp; paid ads—
+                <span className="text-signal">built by one team.</span>
+              </h1>
+
+              <p className="mt-8 text-lg sm:text-xl leading-relaxed text-zinc-200 max-w-2xl">
+                Stop paying four separate freelancers who never talk to each other. Work directly
+                with founders Marvellous Adepoju and Timothy Ajayi to make your business look
+                credible and bring in real leads.
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href="/teardown"
+                  className="group min-h-[56px] inline-flex items-center justify-center gap-2.5 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-8 py-4 text-base font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+                >
+                  <PlayCircle className="w-5 h-5 shrink-0" />
+                  Get a Free 3-Min Teardown
+                  <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+
+                <Link
+                  href="/services"
+                  className="min-h-[56px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/60 text-white px-8 py-4 text-base font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                >
+                  Explore Services
+                  <ArrowRight className="w-5 h-5 shrink-0" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {PIPELINE_NODES.map((node, index) => {
-                const Icon = node.Icon;
-                const isOutcome = Boolean(node.highlight);
-                return (
-                  <div
-                    key={node.role}
-                    className={`relative rounded-2xl p-6 border transition-colors duration-200 ${
-                      isOutcome
-                        ? "bg-obsidian text-white border-obsidian"
-                        : "bg-surface-light text-obsidian border-black/[0.08] hover:border-black/25"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <span
-                        className={`font-mono text-xs font-medium ${
-                          isOutcome ? "text-signal" : "text-zinc-600"
-                        }`}
-                      >
-                        {node.role}
-                      </span>
-                      <Icon
-                        className={`w-4 h-4 ${isOutcome ? "text-signal" : "text-obsidian"}`}
-                      />
+            {/* Architectural 4-Column Capability Strip */}
+            <div className="mt-16 sm:mt-20 pt-10 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {CORE_CAPABILITIES.map((cap) => (
+                <Link
+                  key={cap.index}
+                  href={cap.href}
+                  className="group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-lg"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="font-mono text-sm font-bold text-signal">{cap.index}</span>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors" />
                     </div>
-
-                    <h3
-                      className={`font-display font-bold text-base tracking-tight ${
-                        isOutcome ? "text-white" : "text-obsidian"
-                      }`}
-                    >
-                      {node.title}
-                    </h3>
-                    <p
-                      className={`mt-2 text-sm leading-relaxed ${
-                        isOutcome ? "text-zinc-300" : "text-zinc-600"
-                      }`}
-                    >
-                      {node.detail}
-                    </p>
-
-                    {index < PIPELINE_NODES.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-black/15 items-center justify-center text-obsidian"
-                      >
-                        <ArrowRight className="w-3 h-3" />
-                      </span>
-                    )}
+                    <h2 className="font-display font-bold text-xl text-white group-hover:text-signal transition-colors">
+                      {cap.title}
+                    </h2>
+                    <p className="mt-2 text-base leading-relaxed text-zinc-300">{cap.detail}</p>
                   </div>
-                );
-              })}
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 3. THREE FOCUSED SPRINTS */}
-        <section id="services" className="bg-surface-light py-20 sm:py-24 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-xl">
-                Three clear ways to work with Brandsor.
+        {/* 2. THREE FOCUSED PACKAGES — WIDE EDITORIAL HORIZONTAL ROWS (ZERO CRAMPED CARDS) */}
+        <section id="services" className="bg-white py-20 sm:py-28 scroll-mt-20 border-b border-black/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl mb-14 sm:mb-16">
+              <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">
+                HOW WE PACKAGE OUR WORK
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
+                Three clear packages. Fixed scope from day one.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
-                Pick the package that fits your business today. Every project includes clear
-                deliverables, realistic timelines, and fixed pricing upfront.
+              <p className="mt-4 text-lg leading-relaxed text-zinc-700">
+                Pick the exact sprint your business needs right now—every package ships with clear
+                deliverables, realistic timelines, and 100% ownership in your hands.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="divide-y divide-black/15 border-y border-black/15">
               {STUDIO_SPRINTS.map((sprint) => {
                 const isFeatured = Boolean(sprint.badge);
                 return (
                   <article
                     key={sprint.id}
-                    className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 ${
-                      isFeatured
-                        ? "bg-obsidian text-white border border-white/15"
-                        : "bg-white text-obsidian border border-black/[0.08] hover:border-black/25"
-                    }`}
+                    className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-6">
-                        <span
-                          className={`font-mono text-xs font-medium ${
-                            isFeatured ? "text-signal" : "text-zinc-600"
-                          }`}
-                        >
+                    {/* Left Column: Title + Summary */}
+                    <div className="lg:col-span-5 space-y-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-sm font-bold text-obsidian">
+                          {sprint.index}
+                        </span>
+                        <span className="font-mono text-sm font-medium text-zinc-600">
                           {sprint.tag}
                         </span>
                         <span
-                          className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${
+                          className={`rounded-full px-3.5 py-1 font-mono text-sm font-semibold ${
                             isFeatured
-                              ? "bg-signal text-obsidian"
-                              : "bg-surface-light text-zinc-700 border border-black/[0.08]"
+                              ? "bg-obsidian text-signal"
+                              : "bg-surface-light text-obsidian border border-black/15"
                           }`}
                         >
                           {sprint.badge || sprint.timeline}
                         </span>
                       </div>
 
-                      <h3
-                        className={`font-display font-bold text-2xl tracking-tight leading-snug ${
-                          isFeatured ? "text-white" : "text-obsidian"
-                        }`}
-                      >
+                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian leading-tight">
                         {sprint.name}
                       </h3>
 
-                      {isFeatured && (
-                        <p className="mt-1.5 font-mono text-xs text-zinc-400">
-                          Typical timeline: {sprint.timeline}
-                        </p>
-                      )}
-
-                      <p
-                        className={`mt-4 text-sm leading-relaxed ${
-                          isFeatured ? "text-zinc-300" : "text-zinc-600"
-                        }`}
-                      >
+                      <p className="text-base sm:text-lg leading-relaxed text-zinc-700">
                         {sprint.summary}
                       </p>
 
-                      <div
-                        className={`mt-6 pt-6 border-t ${
-                          isFeatured ? "border-white/10" : "border-black/[0.08]"
-                        }`}
-                      >
-                        <p
-                          className={`font-mono text-xs font-medium mb-3.5 ${
-                            isFeatured ? "text-zinc-400" : "text-zinc-600"
-                          }`}
-                        >
-                          Included deliverables
-                        </p>
-                        <ul className="space-y-2.5">
-                          {sprint.deliverables.map((item) => (
-                            <li
-                              key={item}
-                              className={`flex items-start gap-2.5 text-sm leading-snug ${
-                                isFeatured ? "text-zinc-200" : "text-zinc-700"
-                              }`}
-                            >
-                              <Check
-                                className={`w-4 h-4 shrink-0 mt-0.5 ${
-                                  isFeatured ? "text-signal" : "text-obsidian"
-                                }`}
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="mt-8 pt-6 border-t border-current/10 space-y-4">
-                      <p
-                        className={`text-xs leading-relaxed ${
-                          isFeatured ? "text-zinc-400" : "text-zinc-600"
-                        }`}
-                      >
-                        <span
-                          className={`font-semibold ${
-                            isFeatured ? "text-zinc-200" : "text-obsidian"
-                          }`}
-                        >
-                          Ideal for:{" "}
-                        </span>
+                      <p className="text-base leading-relaxed text-zinc-800 pt-1">
+                        <span className="font-bold text-obsidian">Best for: </span>
                         {sprint.idealFor}
                       </p>
+                    </div>
 
-                      <Link
-                        href={sprint.ctaHref}
-                        className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors duration-200 ${
-                          isFeatured
-                            ? "bg-signal hover:bg-signal-hover text-obsidian"
-                            : "bg-obsidian hover:bg-zinc-800 text-white"
-                        }`}
-                      >
-                        {sprint.ctaLabel}
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
+                    {/* Right Column: Deliverables + Action */}
+                    <div className="lg:col-span-7 flex flex-col justify-between gap-8 lg:pl-6">
+                      <ul className="space-y-3.5">
+                        {sprint.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 text-base leading-relaxed text-zinc-800"
+                          >
+                            <span className="w-6 h-6 rounded-full bg-obsidian text-signal flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap items-center gap-4 pt-2">
+                        <Link
+                          href={sprint.ctaHref}
+                          className={`min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold transition-colors ${
+                            isFeatured
+                              ? "bg-signal hover:bg-signal-hover text-obsidian"
+                              : "bg-obsidian hover:bg-zinc-800 text-white"
+                          }`}
+                        >
+                          {sprint.ctaLabel}
+                          <ArrowUpRight className="w-5 h-5" />
+                        </Link>
+                        <span className="font-mono text-sm text-zinc-600">
+                          Timeline: {sprint.timeline}
+                        </span>
+                      </div>
                     </div>
                   </article>
                 );
@@ -359,310 +249,177 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3B. AI PROMO VIDEO FORMATS */}
-        <section id="ai-video" className="bg-obsidian text-white border-t border-white/10 py-20 sm:py-24 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white max-w-xl">
-                AI promo video formats built for real campaigns.
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-300 max-w-md leading-relaxed">
-                Studio-grade product demos, ad hooks, and brand explainers produced fast without
-                booking a film crew—cut for mobile feeds with captions and crisp pacing.
-              </p>
-            </div>
-
-            {/* Drop real sample .mp4 reels into public/videos/ (e.g. /videos/product-reel.mp4) and replace the storyboard frames below with <video autoPlay muted loop playsInline> elements */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {AI_VIDEO_FORMATS.map((format) => (
-                <article
-                  key={format.title}
-                  className="rounded-3xl bg-surface-dark border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-signal">
-                        {format.ratio}
-                      </span>
-                      <span className="rounded-full bg-obsidian border border-white/15 px-3 py-1 font-mono text-[11px] text-zinc-300">
-                        {format.duration}
-                      </span>
-                    </div>
-
-                    {/* Restrained Storyboard Beat Spec Frame */}
-                    <div className="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pb-2 border-b border-white/[0.08]">
-                        <span className="inline-flex items-center gap-1.5 text-zinc-200">
-                          <Video className="w-3.5 h-3.5 text-signal" />
-                          Cut structure
-                        </span>
-                        <span>Sound on / off</span>
-                      </div>
-                      <ul className="space-y-1.5">
-                        {format.beats.map((beat) => (
-                          <li
-                            key={beat}
-                            className="flex items-center gap-2 font-mono text-xs text-zinc-300"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-signal shrink-0" />
-                            <span>{beat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      <h3 className="font-display font-bold text-xl tracking-tight text-white">
-                        {format.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-zinc-300">{format.summary}</p>
-                    </div>
-                  </div>
-
-                  <p className="pt-4 border-t border-white/10 text-xs leading-relaxed text-zinc-400">
-                    <span className="font-semibold text-zinc-200">Best for: </span>
-                    {format.bestFor}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-3xl border border-white/15 bg-surface-dark p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-2xl space-y-1.5">
-                <h3 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">
-                  Want AI promo video ideas tailored to your offer?
-                </h3>
-                <p className="text-sm leading-relaxed text-zinc-300">
-                  Send us your website or product link and we will include concrete video hook
-                  ideas inside your free 3-minute teardown—zero obligation.
+        {/* 3. AI PROMO VIDEO FORMATS — CLEAN EDITORIAL DARK BAND */}
+        <section id="ai-video" className="bg-obsidian text-white py-20 sm:py-28 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <p className="font-mono text-sm font-semibold text-signal mb-3">
+                  AI PROMO VIDEO PRODUCTION
                 </p>
+                <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
+                  Promo videos built for real campaigns—without a film crew.
+                </h2>
               </div>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <Link
-                  href="/teardown"
-                  className="group min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm font-bold transition-colors whitespace-nowrap"
-                >
-                  <PlayCircle className="w-4 h-4 shrink-0" />
-                  Request Sample Ideas
-                  <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  href="/contact?sprint=ai-video-ads"
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/50 text-white px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap"
-                >
-                  Scope Video &amp; Ads Kit
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. SELECTED CRAFT */}
-        <section id="craft" className="bg-white border-y border-black/[0.08] py-20 sm:py-24 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-2xl">
-                Interfaces, funnels, and brand systems built to convert.
-              </h2>
-
               <Link
-                href="/work"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors shrink-0"
+                href="/services/ai-promo-videos"
+                className="inline-flex items-center gap-2 text-base font-bold text-signal hover:text-white transition-colors shrink-0"
               >
-                View All Studio Concepts
-                <ArrowUpRight className="w-4 h-4" />
+                See AI Video Details
+                <ArrowUpRight className="w-5 h-5" />
               </Link>
             </div>
 
-            <div className="space-y-6">
-              {featuredConcept && (
-                <article className="group rounded-3xl border border-black/[0.08] bg-surface-light p-5 sm:p-8 transition-colors duration-200 hover:border-black/25">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div className="lg:col-span-7">
-                      <ConceptMockupCanvas variant={featuredConcept.mockupVariant} />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/15 pt-10">
+              {AI_VIDEO_FORMATS.map((item) => (
+                <article key={item.index} className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-sm font-bold text-signal">{item.index}</span>
+                    <span className="font-mono text-sm text-zinc-400">{item.format}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-2xl text-white tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-zinc-300">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. SELECTED CRAFT & STUDIO CONCEPTS — SPACIOUS EDITORIAL SHOWCASE */}
+        <section id="craft" className="bg-surface-light py-20 sm:py-28 scroll-mt-20 border-b border-black/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">
+                  SELECTED STUDIO CONCEPTS
+                </p>
+                <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
+                  Interfaces, funnels, and brand systems built to convert.
+                </h2>
+              </div>
+
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors shrink-0"
+              >
+                View All Work
+                <ArrowUpRight className="w-5 h-5" />
+              </Link>
+            </div>
+
+            <div className="space-y-10">
+              {STUDIO_CONCEPTS.map((concept) => (
+                <article
+                  key={concept.slug}
+                  className="group rounded-2xl bg-white border border-black/10 hover:border-black/30 p-6 sm:p-8 lg:p-10 transition-colors"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div className="lg:col-span-6">
+                      <ConceptMockupCanvas variant={concept.mockupVariant} />
                     </div>
 
-                    <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-obsidian text-white font-mono text-[11px] font-medium px-3 py-1">
-                            {featuredConcept.badge}
-                          </span>
-                          <span className="font-mono text-xs text-zinc-600 font-medium">
-                            {featuredConcept.industry}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display font-bold text-2xl tracking-tight text-obsidian leading-snug">
-                          {featuredConcept.title}
-                        </h3>
-
-                        <p className="text-sm leading-relaxed text-zinc-600">
-                          {featuredConcept.summary}
-                        </p>
+                    <div className="lg:col-span-6 space-y-5">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="rounded-full bg-obsidian text-white font-mono text-sm font-medium px-3.5 py-1">
+                          {concept.badge}
+                        </span>
+                        <span className="font-mono text-sm text-zinc-700 font-medium">
+                          {concept.industry}
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3">
-                        {featuredConcept.metrics.slice(0, 4).map((m) => (
+                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian leading-snug">
+                        {concept.title}
+                      </h3>
+
+                      <p className="text-base sm:text-lg leading-relaxed text-zinc-700">
+                        {concept.summary}
+                      </p>
+
+                      <div className="grid grid-cols-2 gap-4 pt-2">
+                        {concept.metrics.slice(0, 2).map((m) => (
                           <div
                             key={m.label}
-                            className="rounded-2xl bg-white border border-black/[0.08] px-3.5 py-3"
+                            className="border-t-2 border-obsidian pt-3"
                           >
-                            <p className="font-display font-extrabold text-lg tabular-nums text-obsidian leading-none">
+                            <p className="font-display font-extrabold text-2xl tabular-nums text-obsidian">
                               {m.value}
                             </p>
-                            <p className="mt-1 text-xs text-zinc-600 leading-snug">
-                              {m.label}
-                            </p>
+                            <p className="mt-1 text-sm text-zinc-700">{m.label}</p>
                           </div>
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between pt-2">
-                        <div className="flex items-center gap-1.5">
-                          {featuredConcept.palette.map((hex) => (
-                            <span
-                              key={hex}
-                              title={hex}
-                              className="w-4 h-4 rounded-full border border-black/15"
-                              style={{ backgroundColor: hex }}
-                            />
-                          ))}
-                        </div>
-
+                      <div className="pt-3">
                         <Link
-                          href={`/work/${featuredConcept.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors"
+                          href={`/work/${concept.slug}`}
+                          className="inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors"
                         >
-                          Inspect Blueprint
-                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          Inspect Full Blueprint
+                          <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </Link>
                       </div>
                     </div>
                   </div>
                 </article>
-              )}
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {secondaryConcepts.map((concept) => (
-                  <article
-                    key={concept.slug}
-                    className="group rounded-3xl border border-black/[0.08] bg-surface-light p-5 sm:p-6 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-black/25"
-                  >
-                    <div className="space-y-5">
-                      <ConceptMockupCanvas variant={concept.mockupVariant} compact />
-
-                      <div className="space-y-2.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-obsidian text-white font-mono text-[11px] font-medium px-2.5 py-0.5">
-                            {concept.badge}
-                          </span>
-                          <span className="font-mono text-xs text-zinc-600 font-medium">
-                            {concept.industry}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display font-bold text-xl tracking-tight text-obsidian leading-snug">
-                          {concept.title}
-                        </h3>
-
-                        <p className="text-sm leading-relaxed text-zinc-600">
-                          {concept.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 pt-4 border-t border-black/[0.08]">
-                      <div className="grid grid-cols-2 gap-2.5">
-                        {concept.metrics.slice(0, 2).map((m) => (
-                          <div
-                            key={m.label}
-                            className="rounded-xl bg-white border border-black/[0.08] px-3 py-2.5"
-                          >
-                            <p className="font-display font-bold text-base tabular-nums text-obsidian leading-none">
-                              {m.value}
-                            </p>
-                            <p className="mt-1 text-xs text-zinc-600 leading-tight">
-                              {m.label}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          {concept.palette.map((hex) => (
-                            <span
-                              key={hex}
-                              title={hex}
-                              className="w-3.5 h-3.5 rounded-full border border-black/15"
-                              style={{ backgroundColor: hex }}
-                            />
-                          ))}
-                        </div>
-
-                        <Link
-                          href={`/work/${concept.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors"
-                        >
-                          Inspect Blueprint
-                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 5. MEET THE FOUNDERS */}
-        <section id="pod" className="bg-obsidian text-white py-20 sm:py-24 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white max-w-xl">
-                Two founders. Direct access from day one.
+        {/* 5. MEET THE FOUNDERS — CLEAN 2-COLUMN HIGH-CONTRAST BAND */}
+        <section id="pod" className="bg-obsidian text-white py-20 sm:py-28 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl mb-14">
+              <p className="font-mono text-sm font-semibold text-signal mb-3">
+                FOUNDER-LED EXECUTION
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
+                Two founders. Zero agency middlemen.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-                The founders who review your business on day one are the exact people designing
-                your brand, building your website, producing your AI promo videos, and managing
-                your ads.
+              <p className="mt-4 text-lg leading-relaxed text-zinc-300">
+                The founders who audit your website on day one are the exact people designing your
+                brand, writing your code, producing your videos, and running your ads.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {STUDIO_POD.map((member) => (
                 <article
                   key={member.id}
-                  className="rounded-3xl bg-surface-dark border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
+                  className="rounded-2xl bg-surface-dark border border-white/15 p-8 sm:p-10 flex flex-col justify-between gap-8"
                 >
                   <div className="space-y-5">
-                    <div className="w-12 h-12 rounded-2xl bg-obsidian border border-signal/35 flex items-center justify-center font-mono text-sm font-bold text-signal">
-                      {member.monogram}
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-obsidian border border-signal/50 flex items-center justify-center font-mono text-base font-bold text-signal">
+                        {member.monogram}
+                      </div>
+                      <div>
+                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+                          {member.name}
+                        </h3>
+                        <p className="font-mono text-sm text-signal mt-1">{member.role}</p>
+                      </div>
                     </div>
 
-                    <div>
-                      <h3 className="font-display font-bold text-xl text-white tracking-tight">
-                        {member.name}
-                      </h3>
-                      <p className="font-mono text-xs text-signal mt-1">{member.role}</p>
-                      <p className="mt-3.5 text-sm leading-relaxed text-zinc-300">
-                        {member.focus}
-                      </p>
-                    </div>
+                    <p className="text-base sm:text-lg leading-relaxed text-zinc-200">
+                      {member.focus}
+                    </p>
                   </div>
 
-                  <div className="pt-5 border-t border-white/10 space-y-2.5">
-                    <p className="font-mono text-xs text-zinc-400">Owns per sprint</p>
-                    <ul className="space-y-2">
+                  <div className="pt-6 border-t border-white/15 space-y-3">
+                    <p className="font-mono text-sm font-semibold text-zinc-400">
+                      OWNS ON EVERY SPRINT
+                    </p>
+                    <ul className="space-y-2.5">
                       {member.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-zinc-300"
+                          className="flex items-start gap-3 text-base leading-relaxed text-zinc-200"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-signal mt-1.5 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-signal mt-2.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -675,49 +432,52 @@ export default function HomePage() {
         </section>
 
         {/* 6. 4-STEP PROCESS */}
-        <section className="bg-surface-light py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian max-w-2xl mb-12">
-              From first audit to live leads in four clear steps.
-            </h2>
+        <section className="bg-surface-light py-20 sm:py-28 border-b border-black/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl mb-14">
+              <p className="font-mono text-sm font-semibold text-zinc-600 mb-3">HOW IT WORKS</p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-obsidian">
+                From free teardown to live pipeline in four clear stages.
+              </h2>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-black/10 pt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-black/15 pt-10">
               {STUDIO_PROCESS.map((item, idx) => (
-                <div key={item.step} className="flex flex-col gap-3">
+                <div key={item.step} className="space-y-3">
                   <div className="flex items-center justify-between pb-3 border-b border-black/10">
-                    <span className="font-mono text-xs font-semibold tabular-nums text-obsidian">
-                      Stage {idx + 1}
+                    <span className="font-mono text-sm font-bold text-obsidian">
+                      Stage 0{idx + 1}
                     </span>
-                    <span className="font-mono text-xs text-zinc-600">{item.phase}</span>
+                    <span className="font-mono text-sm text-zinc-600">{item.phase}</span>
                   </div>
-                  <h3 className="font-display font-bold text-lg text-obsidian tracking-tight">
+                  <h3 className="font-display font-bold text-xl text-obsidian tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-zinc-600">{item.detail}</p>
+                  <p className="text-base leading-relaxed text-zinc-700">{item.detail}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 7. 5-QUESTION FAQ */}
-        <section id="faq" className="bg-white border-t border-black/[0.08] py-20 sm:py-24 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-4 space-y-4">
-                <h2 className="font-display font-extrabold text-3xl tracking-tight text-obsidian leading-tight">
+        {/* 7. FAQ */}
+        <section id="faq" className="bg-white py-20 sm:py-28 scroll-mt-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-4 space-y-5">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian leading-tight">
                   Straight answers before we start.
                 </h2>
-                <p className="text-sm leading-relaxed text-zinc-600">
+                <p className="text-base sm:text-lg leading-relaxed text-zinc-700">
                   Have a specific question about timeline, deliverables, or working across time
                   zones?
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
+                  className="inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
                 >
                   Send us a quick brief
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-5 h-5" />
                 </Link>
               </div>
 
@@ -728,35 +488,37 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. FINAL TEARDOWN CTA BAND */}
+        {/* 8. FINAL EDITORIAL CTA BAND */}
         <section className="bg-obsidian text-white border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-            <div className="rounded-[28px] border border-white/15 bg-surface-dark p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="max-w-2xl space-y-4">
-                <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-white">
-                  See what is quietly costing your business leads.
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+              <div className="max-w-2xl space-y-5">
+                <p className="font-mono text-sm font-semibold text-signal">
+                  ZERO OBLIGATION · DELIVERED IN 48 HOURS
+                </p>
+                <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-white">
+                  See what is quietly costing your site real clients.
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Share your website or active ad link. Marvellous and Timothy will record a free
-                  3-minute video showing the exact design, messaging, video, and speed fixes we
-                  would make first.
+                <p className="text-lg leading-relaxed text-zinc-300">
+                  Share your website, landing page, or Instagram link. We will record a private
+                  3-minute screen video walking through the exact 3 fixes we would make first.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-4 shrink-0">
                 <Link
                   href="/teardown"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
+                  className="group min-h-[56px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-8 py-4 text-base font-bold transition-colors whitespace-nowrap"
                 >
                   Request Free 3-Min Teardown
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/50 text-white px-7 py-3.5 text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="min-h-[56px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/60 text-white px-8 py-4 text-base font-semibold transition-colors whitespace-nowrap"
                 >
                   Start a Project Instead
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5" />
                 </Link>
               </div>
             </div>

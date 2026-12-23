@@ -25,6 +25,20 @@ export const metadata: Metadata = {
     description:
       "Scope your next brand, website, AI promo video, or paid ads project directly with Brandsor's co-founders.",
     url: "https://brandsor.xyz/contact",
+    images: [
+      {
+        url: "https://brandsor.xyz/og-banner-v2.png",
+        secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+        width: 1200,
+        height: 630,
+        alt: "Start a Project | Brandsor",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://brandsor.xyz/og-banner-v2.png"],
   },
 };
 

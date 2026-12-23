@@ -26,6 +26,20 @@ export const metadata: Metadata = {
     description:
       "Interfaces, brand systems, and paid acquisition funnels engineered by Brandsor co-founders Marvellous Adepoju and Timothy Ajayi.",
     url: "https://brandsor.xyz/work",
+    images: [
+      {
+        url: "https://brandsor.xyz/og-banner-v2.png",
+        secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+        width: 1200,
+        height: 630,
+        alt: "Brandsor — Craft & Studio Concepts",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://brandsor.xyz/og-banner-v2.png"],
   },
 };
 

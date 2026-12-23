@@ -15,7 +15,20 @@ export const metadata: Metadata = {
     description:
       "One founder-led digital studio handling brand identity, fast custom websites, AI promo videos, and paid ads under one roof.",
     url: "https://brandsor.xyz/services",
-    images: [{ url: "/og-image.png", width: 2400, height: 1260, alt: "Brandsor Services" }],
+    images: [
+      {
+        url: "https://brandsor.xyz/og-banner-v2.png",
+        secureUrl: "https://brandsor.xyz/og-banner-v2.png",
+        width: 1200,
+        height: 630,
+        alt: "Brandsor Services",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://brandsor.xyz/og-banner-v2.png"],
   },
 };
 
@@ -60,14 +73,14 @@ export default function ServicesIndexPage() {
       <main className="flex-1">
         <section className="bg-obsidian text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
-            <p className="font-mono text-xs font-semibold text-signal mb-4">
+            <p className="font-mono text-sm font-semibold text-signal mb-4">
               BRANDSOR CAPABILITIES
             </p>
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.06] max-w-3xl">
+            <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.04] max-w-3xl">
               Four core services built to work as{" "}
               <span className="text-signal">one growth system.</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            <p className="mt-6 text-lg sm:text-xl text-zinc-200 leading-relaxed max-w-2xl">
               Brandsor combines brand design, custom web engineering, AI promo videos, and paid ads
               inside one founder-led studio—so your brand looks sharp, loads fast, and brings in
               measurable leads.
@@ -85,34 +98,34 @@ export default function ServicesIndexPage() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-zinc-600">
+                      <span className="font-mono text-sm font-semibold text-zinc-700">
                         0{idx + 1} · {service.tag}
                       </span>
-                      <span className="rounded-full bg-surface-light border border-black/[0.08] px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700">
+                      <span className="rounded-full bg-surface-light border border-black/15 px-3.5 py-1 font-mono text-sm font-semibold text-obsidian">
                         {service.timeline}
                       </span>
                     </div>
 
-                    <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian">
+                    <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian">
                       {service.shortTitle}
                     </h2>
 
-                    <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                    <p className="text-base text-zinc-700 leading-relaxed">
                       {service.aeoAnswer}
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-black/[0.08] flex items-center justify-between gap-4">
+                  <div className="pt-5 border-t border-black/10 flex items-center justify-between gap-4">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors"
                     >
                       Explore Deliverables &amp; FAQs
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                     <Link
                       href={`/contact?sprint=${service.sprintParam}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-4 py-2 text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-5 py-2.5 text-sm font-bold transition-colors"
                     >
                       Scope Sprint
                     </Link>
