@@ -18,7 +18,7 @@ const SCOPE_OPTIONS = [
   "AI Promo Videos",
   "Digital Marketing & Ads",
   "SEO & AI Search",
-  "Full Brandsor Growth Partner",
+  "Full Growth Package",
 ] as const;
 
 type ScopeOption = (typeof SCOPE_OPTIONS)[number];
@@ -35,8 +35,8 @@ const SPRINT_PRESETS: Record<string, ScopeOption[]> = {
   "brand-website": ["Brand & UI/UX Design", "Web Development", "SEO & AI Search"],
   "ai-video-ads": ["AI Promo Videos", "Digital Marketing & Ads", "Web Development"],
   "paid-ads-engine": ["AI Promo Videos", "Digital Marketing & Ads", "Web Development"],
-  "full-growth-partner": ["Full Brandsor Growth Partner"],
-  "full-growth-pod": ["Full Brandsor Growth Partner"],
+  "full-growth-partner": ["Full Growth Package"],
+  "full-growth-pod": ["Full Growth Package"],
 };
 
 interface FormErrors {
@@ -101,7 +101,7 @@ export default function ContactForm() {
       next.email = "Please enter a valid work email address.";
     }
     if (!brief.trim() || brief.trim().length < 10) {
-      next.message = "Share a couple of sentences about your goals so our pod can respond usefully.";
+      next.message = "Share a couple of sentences about your goals so we can send a useful reply.";
     }
     return next;
   }
@@ -190,15 +190,15 @@ export default function ContactForm() {
             <CheckCircle2 className="w-5 h-5" />
           </span>
           <h2 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
-            Thank you, {name.trim().split(" ")[0]}. Our pod has your brief.
+            Thank you, {name.trim().split(" ")[0]}. We have your brief.
           </h2>
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
-          Our Designer, Marketer, and Lead Engineer will review your scope (
+          Marvellous and Timothy will review your scope (
           <span className="font-semibold text-obsidian">{selectedScopes.join(", ")}</span>) and
           reply to <span className="font-semibold text-obsidian">{email}</span> within 24 business
-          hours with concrete next steps and a clear sprint plan.
+          hours with concrete next steps and a clear project plan.
         </p>
 
         <div className="rounded-2xl bg-white border border-black/[0.08] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -486,14 +486,14 @@ export default function ContactForm() {
         ) : (
           <>
             <Send className="w-4 h-4" />
-            Send Project Brief to the Pod
+            Send Project Brief
             <ArrowUpRight className="w-4 h-4" />
           </>
         )}
       </button>
 
       <p className="text-xs text-center text-zinc-600 leading-relaxed">
-        Direct reply from our senior pod within 24 business hours with a fixed-scope sprint proposal.
+        Direct reply from Marvellous &amp; Timothy within 24 business hours with a fixed-scope proposal.
       </p>
     </form>
   );

@@ -17,22 +17,22 @@ import { STUDIO_CONCEPTS } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "Craft & Studio Concepts",
   description:
-    "Explore Brandsor's gallery of studio concepts, conversion interfaces, brand systems, and paid acquisition blueprints built by our 3-person senior pod.",
+    "Explore Brandsor's gallery of studio concepts, conversion interfaces, brand systems, and paid acquisition blueprints built by co-founders Marvellous Adepoju and Timothy Ajayi.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
     title: "Craft & Studio Concepts | Brandsor",
     description:
-      "Interfaces, brand systems, and paid acquisition funnels engineered by Brandsor's senior Designer, Marketer, and Web Engineer.",
+      "Interfaces, brand systems, and paid acquisition funnels engineered by Brandsor co-founders Marvellous Adepoju and Timothy Ajayi.",
     url: "https://brandsor.xyz/work",
   },
 };
 
 const CRAFT_STANDARDS = [
   {
-    label: "3-Discipline Alignment",
-    detail: "Brand UI, ad messaging, and production code built together.",
+    label: "End-to-End Alignment",
+    detail: "Brand UI, custom websites, AI video, and paid ads built together.",
     Icon: Layers,
   },
   {
@@ -63,8 +63,8 @@ export default function WorkPage() {
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
                 Interactive product surfaces, brand direction, and paid acquisition blueprints
-                demonstrating how our Designer, Digital Marketer, and Lead Engineer build cohesive
-                revenue systems from the ground up.
+                demonstrating how Marvellous and Timothy build cohesive websites and growth systems
+                from the ground up.
               </p>
             </div>
 
@@ -230,9 +230,9 @@ export default function WorkPage() {
                   Want this level of clarity applied to your own site and funnel?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Send us your website or active ad URL. Our Designer, Marketer, and Engineer will
-                  record a tailored 3-minute walkthrough pinpointing the highest-leverage visual,
-                  messaging, and speed improvements to ship first.
+                  Send us your website or active ad URL. Marvellous and Timothy will record a
+                  tailored 3-minute walkthrough pinpointing the highest-leverage design, messaging,
+                  video, and speed improvements to ship first.
                 </p>
               </div>
 

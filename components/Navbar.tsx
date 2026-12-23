@@ -9,7 +9,7 @@ import BrandMark from "./BrandMark";
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
   { href: "/work", label: "Craft" },
-  { href: "/#pod", label: "Pod" },
+  { href: "/#pod", label: "Founders" },
   { href: "/contact", label: "Contact" },
 ];
 

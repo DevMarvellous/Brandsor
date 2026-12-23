@@ -87,9 +87,9 @@ export default function HomePage() {
                 </h1>
 
                 <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
-                  Work directly with our 3-person senior team: a Designer, Marketer, and Web
-                  Engineer. We design your brand, build a fast website, produce AI promo videos,
-                  and run Meta and Google Ads that turn visitors into paying customers.
+                  Work directly with Brandsor co-founders Marvellous Adepoju and Timothy Ajayi. We
+                  design your brand, build a fast website, produce AI promo videos, and run Meta
+                  and Google Ads that turn visitors into paying customers.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -112,7 +112,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-zinc-300">
-                  <span>Direct senior access</span>
+                  <span>Direct founder access</span>
                   <span>95+ mobile speed</span>
                   <span>100% code ownership</span>
                 </div>
@@ -489,24 +489,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. MEET THE 3-PERSON SENIOR POD */}
+        {/* 5. MEET THE FOUNDERS */}
         <section id="pod" className="bg-obsidian text-white py-20 sm:py-24 scroll-mt-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white max-w-xl">
-                Three senior leads. Direct access from day one.
+                Two founders. Direct access from day one.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-                The specialists who review your site on day one are the exact people designing your
-                brand, producing your AI promo videos, writing your code, and managing your ads.
+                The founders who review your business on day one are the exact people designing
+                your brand, building your website, producing your AI promo videos, and managing
+                your ads.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
               {STUDIO_POD.map((member) => (
                 <article
                   key={member.id}
-                  className="rounded-3xl bg-surface-dark border border-white/10 p-7 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
+                  className="rounded-3xl bg-surface-dark border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-6 hover:border-signal/40 transition-colors duration-200"
                 >
                   <div className="space-y-5">
                     <div className="w-12 h-12 rounded-2xl bg-obsidian border border-signal/35 flex items-center justify-center font-mono text-sm font-bold text-signal">
@@ -607,9 +608,9 @@ export default function HomePage() {
                   See what is quietly costing your business leads.
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Share your website or active ad link. Our Designer, Marketer, and Engineer will
-                  record a free 3-minute video showing the exact design, messaging, video, and
-                  speed fixes we would make first.
+                  Share your website or active ad link. Marvellous and Timothy will record a free
+                  3-minute video showing the exact design, messaging, video, and speed fixes we
+                  would make first.
                 </p>
               </div>
 

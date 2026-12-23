@@ -63,19 +63,19 @@ export default function ConceptDetailPage({
 
   const disciplines = [
     {
-      label: "Design Lead",
+      label: "Brand & UI Design",
       title: "Brand & Interface Direction",
       detail: concept.disciplineBreakdown.design,
       Icon: Palette,
     },
     {
-      label: "Growth Lead",
+      label: "Marketing & Paid Ads",
       title: "Offer & Acquisition Architecture",
       detail: concept.disciplineBreakdown.marketing,
       Icon: Megaphone,
     },
     {
-      label: "Lead Engineer",
+      label: "Web Engineering",
       title: "Performance, Search & Tracking",
       detail: concept.disciplineBreakdown.engineering,
       Icon: Code2,
@@ -185,7 +185,7 @@ export default function ConceptDetailPage({
 
               <div className="lg:col-span-6 rounded-3xl bg-obsidian text-white border border-white/10 p-7 sm:p-9 space-y-4">
                 <h2 className="font-display font-bold text-2xl tracking-tight text-white">
-                  How our pod engineered a cohesive system.
+                  How Brandsor engineered a cohesive system.
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
                   {concept.approach}
@@ -262,7 +262,7 @@ export default function ConceptDetailPage({
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian">
-                More studio concepts from our pod.
+                More studio concepts from Brandsor.
               </h2>
               <Link
                 href="/work"
@@ -310,8 +310,8 @@ export default function ConceptDetailPage({
                   Start with a free 3-minute teardown or scope your sprint directly.
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Whether you want our pod to diagnose your current website first or jump straight
-                  into a focused build, you get direct senior access from day one.
+                  Whether you want Marvellous and Timothy to review your current website first or
+                  jump straight into a focused build, you get direct founder access from day one.
                 </p>
               </div>
 

@@ -24,7 +24,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm leading-relaxed text-zinc-400 max-w-sm">
-              A senior 3-person global remote studio uniting Brand &amp; UI/UX Design,
+              A founder-led global remote studio uniting Brand &amp; UI/UX Design,
               Custom Websites, AI Promo Videos, and Paid Ads under one roof.
             </p>
 
@@ -61,7 +61,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/#pod" className="hover:text-signal transition-colors">
-                  The 3-Person Pod
+                  Meet the Founders
                 </Link>
               </li>
               <li>
@@ -98,7 +98,7 @@ export default function Footer() {
               </li>
             </ul>
             <p className="text-xs text-zinc-500 leading-relaxed pt-1">
-              Direct senior responses {STUDIO_CONTACT.responseTime.toLowerCase()}.
+              Direct founder responses {STUDIO_CONTACT.responseTime.toLowerCase()}.
             </p>
           </div>
         </div>

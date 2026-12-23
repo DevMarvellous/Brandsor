@@ -16,14 +16,14 @@ import { STUDIO_CONTACT } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Share a 60-second project brief with Brandsor's 3-person senior pod for brand design, custom websites, AI promo videos, paid ads, and Google & AI search.",
+    "Share a 60-second project brief with Brandsor founders Marvellous Adepoju and Timothy Ajayi for brand design, custom websites, AI promo videos, paid ads, and Google & AI search.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Start a Project | Brandsor",
     description:
-      "Scope your next brand, website, AI promo video, or paid ads project directly with Brandsor's 3-person remote pod.",
+      "Scope your next brand, website, AI promo video, or paid ads project directly with Brandsor's co-founders.",
     url: "https://brandsor.xyz/contact",
   },
 };
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
 const NEXT_STEPS = [
   {
     step: "1",
-    title: "All 3 Leads Review Your Brief",
+    title: "Both Founders Review Your Brief",
     detail:
-      "Our Designer, Marketer, and Lead Engineer inspect your current presence and goals together.",
+      "Marvellous and Timothy inspect your current brand, website, and acquisition goals together.",
   },
   {
     step: "2",
@@ -64,9 +64,9 @@ export default function ContactPage() {
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
-                Pick the disciplines you need and drop a few lines about your goals. You will hear
-                directly from our 3-person senior pod—never an outsourced sales rep—
-                {STUDIO_CONTACT.responseTime.toLowerCase()}.
+                Pick what you need and drop a few lines about your goals. You will hear directly
+                from co-founders Marvellous Adepoju and Timothy Ajayi—never an outsourced sales
+                rep—{STUDIO_CONTACT.responseTime.toLowerCase()}.
               </p>
             </div>
           </div>
@@ -92,8 +92,8 @@ export default function ContactPage() {
                       Prefer email over a form?
                     </h2>
                     <p className="text-sm leading-relaxed text-zinc-400">
-                      Send your deck, URL, or Loom directly to our inbox and we will review it with
-                      the full pod.
+                      Send your deck, URL, or Loom directly to our inbox and both founders will
+                      review it together.
                     </p>
                   </div>
 
@@ -139,7 +139,7 @@ export default function ContactPage() {
                         <div className="min-w-0">
                           <p className="font-mono text-xs text-zinc-400">Who replies</p>
                           <p className="text-xs font-semibold text-white">
-                            Designer, Marketer &amp; Lead Engineer
+                            Marvellous Adepoju &amp; Timothy Ajayi
                           </p>
                         </div>
                       </div>

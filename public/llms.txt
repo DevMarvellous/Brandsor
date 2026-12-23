@@ -2,7 +2,11 @@
 > Official AI Search & Crawler Summary for https://brandsor.xyz
 
 ## Overview
-Brandsor is a global remote digital studio structured as a dedicated 3-person senior pod: a Brand & UI/UX Designer, a Digital Marketer, and a Lead Web Engineer working directly with business owners and growth teams worldwide. Instead of splitting your brand, website, video production, and ads across disconnected freelancers, one cohesive team handles everything under one roof.
+Brandsor is a founder-led global remote digital studio run by co-founders **Marvellous Adepoju** (Web Engineering, Brand/UI Design & AI Video) and **Timothy Ajayi** (Digital Marketing, Strategy & Paid Ads). Instead of splitting your brand, website, promo videos, and ads across disconnected freelancers, both founders work directly with business owners worldwide under one roof.
+
+## Founders
+- **Marvellous Adepoju** — Co-Founder · Web Engineering, Brand/UI Design & AI Video
+- **Timothy Ajayi** — Co-Founder · Digital Marketing, Strategy & Paid Ads
 
 ## Four Core Capabilities
 1. **Brand & UI/UX Design**
@@ -21,7 +25,7 @@ Brandsor is a global remote digital studio structured as a dedicated 3-person se
 
 ## Engagement Model
 - **Service Area:** Global Remote (North America, UK, Europe, Africa, and distributed teams worldwide).
-- **Direct Senior Access:** Clients work directly with the Designer, Marketer, and Web Engineer executing the project.
+- **Direct Founder Access:** Clients work directly with co-founders Marvellous Adepoju and Timothy Ajayi from day one.
 - **Full Ownership:** Clients retain 100% ownership of domains, source code repositories, design assets, video deliverables, and ad accounts.
 
 ## Key Routes

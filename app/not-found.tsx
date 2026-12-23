@@ -13,7 +13,7 @@ const RECOVERY_LINKS = [
   },
   {
     title: "Free 3-Min Teardown",
-    description: "Send your link for a custom video review from all 3 senior leads.",
+    description: "Send your link for a custom video review from both founders.",
     href: "/teardown",
     cta: "Request Teardown",
     Icon: PlayCircle,

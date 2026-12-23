@@ -1,7 +1,7 @@
 export type MockupVariant = "fintech" | "commerce" | "clinic";
 
 export interface PodMember {
-  id: "design" | "marketing" | "engineering";
+  id: "marvellous" | "timothy";
   index: string;
   name: string;
   role: string;
@@ -69,48 +69,35 @@ export const STUDIO_CONTACT = {
 
 export const STUDIO_POD: PodMember[] = [
   {
-    id: "design",
+    id: "marvellous",
     index: "01",
-    name: "Design Lead",
-    role: "Brand Identity & UI/UX Designer",
-    discipline: "Visual Direction & Interface Craft",
-    monogram: "DS",
-    focus:
-      "Shapes how customers see your business—from your logo, colors, and website layout to scroll-stopping ad visuals and AI promo video art direction.",
-    deliverables: [
-      "Brand identity systems & visual guidelines",
-      "Desktop & mobile-first website UI/UX design",
-      "Ad creatives & visual direction for AI promo videos",
-    ],
-  },
-  {
-    id: "marketing",
-    index: "02",
-    name: "Growth Lead",
-    role: "Digital Marketer, AI Video & Paid Ads",
-    discipline: "Offer Positioning, AI Video & Demand",
-    monogram: "MK",
-    focus:
-      "Turns your offer into clear messaging, high-converting AI promo videos, and targeted Meta and Google Ads campaigns built to bring in steady inquiries.",
-    deliverables: [
-      "Customer-focused offer copy & ad hooks",
-      "AI promo video scripts, concepts & ad creatives",
-      "Meta & Google Ads setup, testing & weekly lead reports",
-    ],
-  },
-  {
-    id: "engineering",
-    index: "03",
-    name: "Marvellous",
-    role: "Lead Web Engineer",
-    discipline: "Custom Websites, Speed & Search",
+    name: "Marvellous Adepoju",
+    role: "Co-Founder · Web Engineering, Brand/UI Design & AI Video",
+    discipline: "Web Engineering, Brand/UI Design & AI Video",
     monogram: "MA",
     focus:
-      "Builds custom Next.js websites and campaign landing pages that load fast on mobile, track every lead accurately, and show up cleanly on Google and AI search.",
+      "Designs your brand identity and website UI, builds fast custom Next.js sites and landing pages, produces scroll-stopping AI promo videos, and wires clean Google SEO, AI search, and conversion tracking.",
     deliverables: [
-      "Custom Next.js & TypeScript website engineering",
-      "Fast mobile performance & verified conversion tracking",
-      "Google SEO, structured schema & AI search readiness",
+      "Brand identity systems & mobile-first website UI/UX",
+      "Custom Next.js websites & fast campaign landing pages",
+      "Studio-grade AI promo videos & short-form video ads",
+      "Google SEO, structured schema, AI search & pixel tracking",
+    ],
+  },
+  {
+    id: "timothy",
+    index: "02",
+    name: "Timothy Ajayi",
+    role: "Co-Founder · Digital Marketing, Strategy & Paid Ads",
+    discipline: "Digital Marketing, Strategy & Paid Ads",
+    monogram: "TA",
+    focus:
+      "Turns your offer into plain-English customer messaging, builds your campaign strategy and ad hooks, and manages Meta and Google Ads focused on steady, measurable inbound leads.",
+    deliverables: [
+      "Offer positioning, customer messaging & ad hooks",
+      "Meta (Instagram & Facebook) & Google Ads campaigns",
+      "Landing funnel conversion strategy & audience testing",
+      "Weekly lead-focused analytics & campaign optimization",
     ],
   },
 ];
@@ -172,7 +159,7 @@ export const STUDIO_SPRINTS: StudioSprint[] = [
       "Custom multi-page Next.js website plus campaign landing pages",
       "AI promo video suite and fresh ad creatives for paid social",
       "Full Meta & Google Ads management with verified lead attribution",
-      "Google SEO & AI search architecture with direct access to all 3 leads",
+      "Google SEO & AI search architecture with direct access to both founders",
     ],
     ctaLabel: "Partner With Brandsor",
     ctaHref: "/contact?sprint=full-growth-partner",
@@ -302,39 +289,39 @@ export const STUDIO_PROCESS: StudioProcessStep[] = [
     phase: "Days 1–4",
     title: "Audit & Action Plan",
     detail:
-      "All three leads review your brand, website speed, and ad funnel together—delivering one clear roadmap before any design, video, or code work begins.",
+      "Marvellous and Timothy review your brand, website speed, and ad funnel together—delivering one clear roadmap before any design, video, or code work begins.",
   },
   {
     step: "02",
     phase: "Weeks 1–2",
     title: "Brand, Copy & AI Promo Videos",
     detail:
-      "Our Designer and Marketer build your visual system, plain-English page copy, ad creatives, and AI promo videos in parallel so every touchpoint matches.",
+      "Both founders build your visual identity, plain-English offer copy, ad hooks, and AI promo videos in parallel so every customer touchpoint matches.",
   },
   {
     step: "03",
     phase: "Weeks 2–4",
     title: "Website, Tracking & Search",
     detail:
-      "Our Engineer builds your custom Next.js website or landing page, tunes mobile speed, verifies Meta and Google conversion tracking, and sets up Google and AI search.",
+      "We build your custom Next.js website or landing page, tune mobile speed, verify Meta and Google conversion tracking, and set up Google and AI search.",
   },
   {
     step: "04",
     phase: "Launch & Scale",
     title: "Go Live & Grow Leads",
     detail:
-      "We launch smoothly and hand over full ownership of every file—then optionally stay on to run your paid ads, produce fresh AI promo videos, and improve conversion rates.",
+      "We launch smoothly and hand over full ownership of every file—then optionally stay on to manage your paid ads, produce fresh AI promo videos, and lift conversion rates.",
   },
 ];
 
 export const STUDIO_FAQS: StudioFaq[] = [
   {
     q: "How is Brandsor different from a traditional agency or solo freelancers?",
-    a: "Instead of managing three separate freelancers or paying for layers of account managers, you work directly with our 3-person senior pod: a Brand & UI/UX Designer, a Digital Marketer, and a Lead Web Engineer. Your brand, website, AI promo videos, and paid ads are built together from day one.",
+    a: "Instead of managing separate freelancers or paying for layers of account managers, you work directly with both founders: Marvellous Adepoju (Web Engineering, Brand/UI Design & AI Video) and Timothy Ajayi (Digital Marketing, Strategy & Paid Ads). Your brand, website, AI promo videos, and paid ads are built together from day one.",
   },
   {
     q: "What do I actually get in the Free 3-Minute Video Teardown?",
-    a: "Send us your website, landing page, or active ad link. Within 48 hours, our team records a short, custom video walking through the top three design, messaging, video, or speed fixes that can lift buyer trust and leads—yours to keep with zero obligation.",
+    a: "Send us your website, landing page, or active ad link. Within 48 hours, Marvellous and Timothy record a short, custom video walking through the top three design, messaging, video, or speed fixes that can lift buyer trust and leads—yours to keep with zero obligation.",
   },
   {
     q: "Do you work with businesses outside your time zone?",

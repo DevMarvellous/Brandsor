@@ -140,12 +140,12 @@ export default function TeardownForm() {
             <CheckCircle2 className="w-5 h-5" />
           </span>
           <h3 className="font-display font-extrabold text-2xl tracking-tight text-obsidian">
-            Your 3-minute video is on our pod&apos;s board.
+            Your 3-minute video is on our founders&apos; board.
           </h3>
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
-          Our Designer, Marketer, and Lead Engineer will review{" "}
+          Marvellous and Timothy will review{" "}
           <span className="font-mono text-xs font-semibold text-obsidian break-all">
             {submittedUrl}
           </span>{" "}
@@ -157,7 +157,7 @@ export default function TeardownForm() {
           <p className="font-display text-sm font-bold text-obsidian">
             What happens next
           </p>
-          <p>1. All three leads audit your visual trust, offer funnel, and mobile speed.</p>
+          <p>1. Both founders audit your brand design, offer funnel, video hooks, and mobile speed.</p>
           <p>2. We record one focused 3-minute walkthrough with concrete next steps.</p>
           <p>3. You keep the video with zero obligation or sales pressure.</p>
         </div>
@@ -374,7 +374,7 @@ export default function TeardownForm() {
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            Sending to the Pod...
+            Sending Your Request...
           </>
         ) : (
           <>
@@ -386,7 +386,7 @@ export default function TeardownForm() {
       </button>
 
       <p className="text-xs text-center text-zinc-600 leading-relaxed">
-        Recorded privately by our 3-person pod and delivered within 48 business hours. Zero spam.
+        Recorded privately by Marvellous &amp; Timothy and delivered within 48 business hours. Zero spam.
       </p>
     </form>
   );

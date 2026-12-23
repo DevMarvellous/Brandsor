@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a 3-person global remote digital studio uniting brand design, fast custom websites, AI promo video production, and Meta & Google paid ads under one roof.",
+    "Brandsor is a founder-led global remote digital studio uniting brand design, fast custom websites, AI promo video production, and Meta & Google paid ads under one roof.",
   keywords: [
     "Brandsor",
     "global remote digital studio",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     url: "https://brandsor.xyz",
     title: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     description:
-      "One 3-person senior team building fast custom websites, sharp brand systems, AI promo videos, and tracked Meta & Google Ads for businesses worldwide.",
+      "Founder-led digital studio by Marvellous Adepoju and Timothy Ajayi—building fast custom websites, sharp brand systems, AI promo videos, and tracked Meta & Google Ads worldwide.",
     siteName: "Brandsor",
     images: [
       {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Brandsor — Brand Design, Custom Websites, AI Promo Videos & Paid Ads",
     description:
-      "One 3-person senior team building fast websites, brand identities, AI promo videos, and paid ad campaigns for businesses worldwide.",
+      "Founder-led digital studio building fast websites, brand identities, AI promo videos, and paid ad campaigns for businesses worldwide.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -100,6 +100,10 @@ const STUDIO_SCHEMA_JSONLD = {
       name: "Brandsor",
       url: "https://brandsor.xyz",
       email: "brandsorhq@gmail.com",
+      founder: [
+        { "@type": "Person", name: "Marvellous Adepoju" },
+        { "@type": "Person", name: "Timothy Ajayi" },
+      ],
       sameAs: [
         "https://www.linkedin.com/company/brandsor",
         "https://instagram.com/brandsor.xyz",
@@ -125,7 +129,7 @@ const STUDIO_SCHEMA_JSONLD = {
       url: "https://brandsor.xyz",
       image: "https://brandsor.xyz/og-image.png",
       description:
-        "Global remote digital studio combining brand and UI/UX design, custom fast website engineering, AI promo video production, paid Meta and Google Ads, and Google & AI search setup under one 3-person senior pod.",
+        "Founder-led global remote digital studio by Marvellous Adepoju and Timothy Ajayi combining brand and UI/UX design, custom fast website engineering, AI promo video production, paid Meta and Google Ads, and Google & AI search setup.",
       areaServed: "Worldwide",
       serviceType: [
         "Brand Identity & UI/UX Design",

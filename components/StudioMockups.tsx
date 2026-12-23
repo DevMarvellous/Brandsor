@@ -273,17 +273,17 @@ export function HeroStudioShowcase() {
             <div className="rounded-2xl border border-signal/25 bg-signal/[0.06] px-3 py-3 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-mono text-[10px] text-signal whitespace-nowrap">
-                  3-person pod sync
+                  2-founder studio sync
                 </p>
                 <p className="font-display font-bold text-xs text-white mt-0.5 whitespace-nowrap">
-                  Design, Ads &amp; Code
+                  Web, Design, Video &amp; Ads
                 </p>
                 <p className="text-[10px] text-zinc-400 whitespace-nowrap">
-                  One sprint, zero handoffs.
+                  Direct founders, zero handoffs.
                 </p>
               </div>
               <div className="flex -space-x-1.5 shrink-0">
-                {["DS", "MK", "MA"].map((code) => (
+                {["MA", "TA"].map((code) => (
                   <span
                     key={code}
                     className="w-6 h-6 rounded-full bg-obsidian border border-signal/40 text-signal font-mono text-[8px] font-bold flex items-center justify-center"

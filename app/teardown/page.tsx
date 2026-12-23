@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Palette,
   Megaphone,
   Code2,
   Clock,
@@ -17,39 +16,32 @@ import TeardownForm from "@/components/TeardownForm";
 export const metadata: Metadata = {
   title: "Free 3-Minute Video Teardown",
   description:
-    "Get a custom 3-minute video teardown from Brandsor's Designer, Digital Marketer, and Lead Engineer covering visual trust, ad funnel messaging, mobile speed, and SEO/AI search.",
+    "Get a custom 3-minute video teardown from Brandsor co-founders Marvellous Adepoju and Timothy Ajayi covering brand design, mobile speed, AI video ads, and paid funnel conversion.",
   alternates: {
     canonical: "/teardown",
   },
   openGraph: {
     title: "Free 3-Minute Video Teardown | Brandsor",
     description:
-      "Share your website or active ad link. All three senior Brandsor specialists record a crisp 3-minute walkthrough of the highest-impact fixes.",
+      "Share your website or active ad link. Both Brandsor founders record a crisp 3-minute walkthrough of the highest-impact fixes.",
     url: "https://brandsor.xyz/teardown",
   },
 };
 
-const SPECIALIST_LENSES = [
+const FOUNDER_LENSES = [
   {
-    role: "Brand & UI/UX Designer",
-    focus: "Visual Trust & Hierarchy",
+    role: "Marvellous Adepoju · Co-Founder",
+    focus: "Brand/UI Design, Web Speed, SEO & AI Video",
     detail:
-      "Reviews above-the-fold clarity, typography, contrast, mobile layout ergonomics, and whether your visual craft commands premium pricing.",
-    Icon: Palette,
-  },
-  {
-    role: "Digital Marketer",
-    focus: "Offer, Messaging & Ad Funnel",
-    detail:
-      "Diagnoses headline positioning, CTA friction, proof placement, and ad-to-landing-page alignment so paid traffic stops leaking.",
-    Icon: Megaphone,
-  },
-  {
-    role: "Lead Web Engineer",
-    focus: "Mobile Speed, SEO/GEO & Tracking",
-    detail:
-      "Checks Core Web Vitals, mobile load bottlenecks, structured schema for Google and AI search, and whether conversions are tracked cleanly.",
+      "Reviews above-the-fold visual trust, mobile load speed, Google & AI search setup, conversion tracking, and where AI promo videos can sharpen your offer.",
     Icon: Code2,
+  },
+  {
+    role: "Timothy Ajayi · Co-Founder",
+    focus: "Offer Positioning, Messaging & Paid Ads",
+    detail:
+      "Diagnoses headline clarity, CTA friction, proof placement, and ad-to-landing-page alignment so Meta and Google clicks turn into real inquiries.",
+    Icon: Megaphone,
   },
 ];
 
@@ -91,21 +83,21 @@ export default function TeardownPage() {
               <div className="lg:col-span-6 space-y-8">
                 <div className="space-y-5">
                   <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.06] text-white">
-                    Three senior eyes on your site and funnel—
+                    Both founders on your site and funnel—
                     <span className="text-signal">delivered in 48 hours.</span>
                   </h1>
 
                   <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
                     Skip automated grade-checkers and generic PDF checklists. Share your website,
-                    landing page, or active ad URL and our Designer, Marketer, and Engineer will
-                    record a tailored 3-minute screen-share showing the top fixes to lift conversion
+                    landing page, or active ad URL and Marvellous and Timothy will record a
+                    tailored 3-minute screen-share showing the top fixes to lift conversion
                     immediately.
                   </p>
                 </div>
 
-                {/* 3 Specialist Lens Cards */}
+                {/* 2 Founder Lens Cards */}
                 <div className="space-y-3">
-                  {SPECIALIST_LENSES.map(({ role, focus, detail, Icon }) => (
+                  {FOUNDER_LENSES.map(({ role, focus, detail, Icon }) => (
                     <div
                       key={role}
                       className="rounded-2xl border border-white/10 bg-surface-dark p-4 sm:p-5 flex items-start gap-4"
@@ -132,7 +124,7 @@ export default function TeardownPage() {
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 border-t border-white/10 text-xs font-mono text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Video className="w-3.5 h-3.5 text-signal" />
-                    Recorded by the actual pod
+                    Recorded by both founders
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-signal" />
@@ -163,8 +155,8 @@ export default function TeardownPage() {
                 Every minute is built around actionable fixes.
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
-                Hand the recording to your internal team to execute immediately, or ask our pod to
-                scope and ship the upgrades in a focused sprint.
+                Hand the recording to your internal team to execute immediately, or ask Marvellous
+                and Timothy to scope and ship the upgrades in a focused sprint.
               </p>
             </div>
 
