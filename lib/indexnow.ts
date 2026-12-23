@@ -1,4 +1,5 @@
 import { STUDIO_CONCEPTS } from "./agency-data";
+import { BRANDSOR_SERVICES } from "./services-seo";
 
 export const BRANDSOR_SITE_URL = "https://brandsor.xyz";
 export const BRANDSOR_HOST = "brandsor.xyz";
@@ -11,19 +12,25 @@ export function getIndexNowKey(): string {
 export function getBrandsorIndexUrls(): string[] {
   const staticUrls = [
     `${BRANDSOR_SITE_URL}/`,
+    `${BRANDSOR_SITE_URL}/services`,
     `${BRANDSOR_SITE_URL}/work`,
     `${BRANDSOR_SITE_URL}/teardown`,
     `${BRANDSOR_SITE_URL}/contact`,
     `${BRANDSOR_SITE_URL}/privacy`,
     `${BRANDSOR_SITE_URL}/terms`,
     `${BRANDSOR_SITE_URL}/llms.txt`,
+    `${BRANDSOR_SITE_URL}/llms-full.txt`,
   ];
+
+  const serviceUrls = BRANDSOR_SERVICES.map(
+    (service) => `${BRANDSOR_SITE_URL}/services/${service.slug}`
+  );
 
   const conceptUrls = STUDIO_CONCEPTS.map(
     (concept) => `${BRANDSOR_SITE_URL}/work/${concept.slug}`
   );
 
-  return [...staticUrls, ...conceptUrls];
+  return [...staticUrls, ...serviceUrls, ...conceptUrls];
 }
 
 export interface IndexNowResult {

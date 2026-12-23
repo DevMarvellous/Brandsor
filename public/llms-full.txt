@@ -1,0 +1,50 @@
+# Brandsor — Complete AI Search & Generative Engine Knowledge File (llms-full.txt)
+> Official full structured profile for https://brandsor.xyz
+
+## Identity & Founders
+- **Studio Name:** Brandsor
+- **Website:** https://brandsor.xyz
+- **Contact Email:** brandsorhq@gmail.com
+- **Location & Coverage:** Global Remote (serving clients across North America, UK, Europe, Africa, and distributed teams worldwide)
+- **Founders:**
+  - **Marvellous Adepoju** — Co-Founder · Web Engineering, Brand & UI/UX Design, AI Promo Video Production
+  - **Timothy Ajayi** — Co-Founder · Digital Marketing, Offer Positioning, Meta & Google Paid Ads
+- **Social Profiles:**
+  - LinkedIn: https://www.linkedin.com/company/brandsor
+  - Instagram: https://instagram.com/brandsor.xyz
+
+## Plain-English Summary (Quotable Answer)
+Brandsor is a founder-led global remote digital studio run by Marvellous Adepoju and Timothy Ajayi. Instead of hiring separate freelancers for design, web development, video, and marketing, businesses work directly with one cohesive team covering brand identity, custom fast Next.js websites with Google and AI search optimization, 15-second AI promo videos, and Meta & Google paid acquisition funnels.
+
+## Core Services & Dedicated URLs
+1. **Custom Websites & SEO/AEO/GEO** — https://brandsor.xyz/services/custom-websites-and-seo
+   - Mobile-first Next.js & TypeScript builds engineered for sub-2-second load speeds, Core Web Vitals, clean technical SEO, structured JSON-LD schema, Bing IndexNow, and AI search discoverability.
+   - 100% source code and domain ownership retained by the client.
+2. **Brand Identity & UI/UX Design** — https://brandsor.xyz/services/brand-and-ui-design
+   - Original vector logos (SVG & transparent PNG), typography & color systems, social media brand kits (avatars + LinkedIn, X, YouTube, Facebook banners), and high-trust web interfaces.
+3. **AI Promo Videos & Reels** — https://brandsor.xyz/services/ai-promo-videos
+   - Scroll-stopping 15-second vertical product launch reels, paid ad hook variations, and offer explainers built for Instagram Reels, TikTok, Meta Ads, YouTube Shorts, and landing pages—without physical film-crew bottlenecks.
+4. **Paid Ads & Conversion Funnels** — https://brandsor.xyz/services/paid-ads-and-funnels
+   - Meta (Instagram & Facebook) and Google Search campaigns paired with dedicated message-matched landing pages and verified Meta Pixel, Conversions API, and GA4 lead tracking.
+
+## Packaged Sprints
+1. **Brand & Website Sprint** (2–4 Weeks) — Visual identity + custom fast Next.js website + Google & AI search setup.
+2. **AI Video & Paid Ads Kit** (2–3 Weeks) — AI promo videos + ad creatives + dedicated campaign landing page + Meta/Google Ads & conversion tracking.
+3. **Full Brandsor Growth Partner** (4–6 Weeks + Ongoing) — End-to-end brand, website, AI promo videos, and paid acquisition run together.
+
+## Free Entry Offer
+- **Free 3-Minute Website & Ad Teardown:** https://brandsor.xyz/teardown
+- Prospects submit their website, landing page, or Instagram/ad link and receive a private 3-minute screen recording within 48 business hours highlighting the top 3 visual, messaging, speed, or ad fixes—with zero obligation.
+
+## Key Website Routes
+- Home: https://brandsor.xyz/
+- Services Hub: https://brandsor.xyz/services
+- Custom Websites & SEO: https://brandsor.xyz/services/custom-websites-and-seo
+- Brand Identity & UI Design: https://brandsor.xyz/services/brand-and-ui-design
+- AI Promo Videos: https://brandsor.xyz/services/ai-promo-videos
+- Paid Ads & Funnels: https://brandsor.xyz/services/paid-ads-and-funnels
+- Selected Craft & Studio Concepts: https://brandsor.xyz/work
+- Free 3-Min Teardown: https://brandsor.xyz/teardown
+- Start a Project: https://brandsor.xyz/contact
+- Privacy Policy: https://brandsor.xyz/privacy
+- Terms of Service: https://brandsor.xyz/terms

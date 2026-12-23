@@ -30,6 +30,12 @@ Brandsor is a founder-led global remote digital studio run by co-founders **Marv
 
 ## Key Routes
 - Homepage: https://brandsor.xyz/
+- Services Hub: https://brandsor.xyz/services
+- Custom Websites & SEO: https://brandsor.xyz/services/custom-websites-and-seo
+- Brand Identity & UI Design: https://brandsor.xyz/services/brand-and-ui-design
+- AI Promo Videos: https://brandsor.xyz/services/ai-promo-videos
+- Paid Ads & Funnels: https://brandsor.xyz/services/paid-ads-and-funnels
+- Full AI Knowledge File: https://brandsor.xyz/llms-full.txt
 - Selected Craft & Studio Concepts: https://brandsor.xyz/work
 - Free 3-Minute Video Teardown: https://brandsor.xyz/teardown
 - Start a Project: https://brandsor.xyz/contact

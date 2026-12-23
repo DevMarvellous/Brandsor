@@ -50,6 +50,11 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-zinc-300">
               <li>
+                <Link href="/services" className="hover:text-signal transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
                 <Link href="/#services" className="hover:text-signal transition-colors">
                   Focused Sprints
                 </Link>

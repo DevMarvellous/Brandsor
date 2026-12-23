@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, PlayCircle } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { BRANDSOR_SERVICES } from "@/lib/services-seo";
+
+export const metadata: Metadata = {
+  title: "Services — Custom Websites, Brand Design, AI Promo Videos & Paid Ads",
+  description:
+    "Explore Brandsor's four core capabilities: custom fast websites & SEO, brand identity & UI design, AI promo videos, and Meta & Google paid acquisition funnels.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Brandsor Services — Websites, Brand Design, AI Video & Paid Ads",
+    description:
+      "One founder-led digital studio handling brand identity, fast custom websites, AI promo videos, and paid ads under one roof.",
+    url: "https://brandsor.xyz/services",
+    images: [{ url: "/og-image.png", width: 2400, height: 1260, alt: "Brandsor Services" }],
+  },
+};
+
+const SERVICES_INDEX_JSONLD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://brandsor.xyz/" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://brandsor.xyz/services" },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      name: "Brandsor Digital Studio Services",
+      url: "https://brandsor.xyz/services",
+      description:
+        "Custom websites, SEO & AI search optimization, brand identity & UI design, AI promo video production, and Meta & Google paid ads.",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: BRANDSOR_SERVICES.map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: service.shortTitle,
+          url: `https://brandsor.xyz/services/${service.slug}`,
+        })),
+      },
+    },
+  ],
+};
+
+export default function ServicesIndexPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICES_INDEX_JSONLD) }}
+      />
+      <Navbar />
+
+      <main className="flex-1">
+        <section className="bg-obsidian text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
+            <p className="font-mono text-xs font-semibold text-signal mb-4">
+              BRANDSOR CAPABILITIES
+            </p>
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.06] max-w-3xl">
+              Four core services built to work as{" "}
+              <span className="text-signal">one growth system.</span>
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+              Brandsor combines brand design, custom web engineering, AI promo videos, and paid ads
+              inside one founder-led studio—so your brand looks sharp, loads fast, and brings in
+              measurable leads.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {BRANDSOR_SERVICES.map((service, idx) => (
+                <article
+                  key={service.slug}
+                  className="group rounded-3xl bg-white border border-black/[0.08] hover:border-black/25 p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-zinc-600">
+                        0{idx + 1} · {service.tag}
+                      </span>
+                      <span className="rounded-full bg-surface-light border border-black/[0.08] px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700">
+                        {service.timeline}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-obsidian">
+                      {service.shortTitle}
+                    </h2>
+
+                    <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                      {service.aeoAnswer}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-black/[0.08] flex items-center justify-between gap-4">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-obsidian hover:text-zinc-600 transition-colors"
+                    >
+                      Explore Deliverables &amp; FAQs
+                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                    <Link
+                      href={`/contact?sprint=${service.sprintParam}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-4 py-2 text-xs font-bold transition-colors"
+                    >
+                      Scope Sprint
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-12 rounded-3xl bg-obsidian text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="max-w-xl space-y-2">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
+                  Not sure which sprint fits best?
+                </h2>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  Drop your website or Instagram link and get a free 3-minute video teardown within
+                  48 hours showing the exact 3 fixes we would tackle first.
+                </p>
+              </div>
+              <Link
+                href="/teardown"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+              >
+                <PlayCircle className="w-4 h-4" />
+                Free 3-Min Teardown
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
