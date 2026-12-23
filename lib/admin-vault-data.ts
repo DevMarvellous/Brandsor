@@ -15,6 +15,7 @@ export interface VaultItem {
 }
 
 export type BrandAssetCategory =
+  | "Promo Flyers"
   | "Wordmarks"
   | "Cube & Icons"
   | "Social Avatars"
@@ -505,6 +506,72 @@ export const BRAND_KIT_ASSETS: BrandKitAsset[] = [
     dimensions: "800 × 800",
     format: "PNG",
     usage: "Square link preview card for WhatsApp, Telegram, and mobile chats.",
+    previewSurface: "dark",
+  },
+  {
+    id: "flyer-01",
+    name: "Flyer 01 — Cinema Spotlight (3D Cube)",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-01-cinema-spotlight.png",
+    filename: "brandsor-flyer-01-cinema-spotlight.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "High-impact dark 3D Brandsor cube promo flyer for Instagram, LinkedIn & WhatsApp Status.",
+    previewSurface: "dark",
+  },
+  {
+    id: "flyer-02",
+    name: "Flyer 02 — Swiss Poster (Hire One Team)",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-02-swiss-one-team.png",
+    filename: "brandsor-flyer-02-swiss-one-team.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "Bold halftone collage street poster pitching all 4 Brandsor services together.",
+    previewSurface: "light",
+  },
+  {
+    id: "flyer-03",
+    name: "Flyer 03 — Editorial Services Sheet",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-03-editorial-services.png",
+    filename: "brandsor-flyer-03-editorial-services.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "Information-led 2x2 service breakdown featuring Marvellous Adepoju & Timothy Ajayi.",
+    previewSurface: "light",
+  },
+  {
+    id: "flyer-04",
+    name: "Flyer 04 — AI Promo Videos Poster",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-04-swiss-ai-videos.png",
+    filename: "brandsor-flyer-04-swiss-ai-videos.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "Promotional flyer highlighting 15s product launch reels, ad hooks & explainers.",
+    previewSurface: "light",
+  },
+  {
+    id: "flyer-05",
+    name: "Flyer 05 — Fast Websites & SEO Poster",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-05-swiss-fast-websites.png",
+    filename: "brandsor-flyer-05-swiss-fast-websites.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "Promotional flyer pitching sub-2s mobile websites, Google SEO & AI search readiness.",
+    previewSurface: "light",
+  },
+  {
+    id: "flyer-06",
+    name: "Flyer 06 — Free 3-Min Teardown Poster",
+    category: "Promo Flyers",
+    url: "/brand-kit/flyer-06-swiss-free-teardown.png",
+    filename: "brandsor-flyer-06-swiss-free-teardown.png",
+    dimensions: "2160 × 2700 (4:5)",
+    format: "PNG",
+    usage: "Direct lead-magnet flyer driving prospects straight to brandsor.xyz/teardown.",
     previewSurface: "dark",
   },
 ];

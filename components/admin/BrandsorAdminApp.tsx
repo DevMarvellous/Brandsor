@@ -1004,8 +1004,8 @@ https://brandsor.xyz | brandsorhq@gmail.com`;
                   Brand Kit Downloads
                 </h1>
                 <p className="mt-1 text-sm text-zinc-400">
-                  All {BRAND_KIT_ASSETS.length} production Cube #06 SVGs, transparent PNGs,
-                  avatars, social banners, and link previews ready for 1-click download.
+                  All {BRAND_KIT_ASSETS.length} production Cube #06 promo flyers, SVGs, transparent
+                  PNGs, avatars, social banners, and link previews ready for 1-click download.
                 </p>
               </div>
             </div>
@@ -1014,6 +1014,7 @@ https://brandsor.xyz | brandsorhq@gmail.com`;
               {(
                 [
                   "All",
+                  "Promo Flyers",
                   "Wordmarks",
                   "Cube & Icons",
                   "Social Avatars",
@@ -1055,7 +1056,9 @@ https://brandsor.xyz | brandsorhq@gmail.com`;
                   >
                     <div className="space-y-4">
                       <div
-                        className={`h-36 rounded-2xl border p-4 flex items-center justify-center overflow-hidden ${previewBgClass}`}
+                        className={`${
+                          asset.category === "Promo Flyers" ? "h-64 p-2.5" : "h-36 p-4"
+                        } rounded-2xl border flex items-center justify-center overflow-hidden ${previewBgClass}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
