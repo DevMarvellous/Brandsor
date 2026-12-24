@@ -53,13 +53,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#process" className="hover:text-white transition-colors">
-                  Process
+                <Link href="/guides" className="hover:text-white transition-colors">
+                  Guides
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-white transition-colors">
-                  FAQ
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About &amp; Team
                 </Link>
               </li>
             </ul>
@@ -75,6 +75,15 @@ export default function Footer() {
                   className="inline-flex items-center gap-1.5 text-[#F2A900] hover:text-white font-semibold transition-colors"
                 >
                   Start a Project (60-Sec Brief)
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/free-kit"
+                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
+                >
+                  Free Leak Grader &amp; 15 Ad Hooks
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </li>

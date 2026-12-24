@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  ArrowRight,
   Check,
-  PlayCircle,
+  Sparkles,
   Layers,
   Gauge,
   Target,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroMotionBackdrop from "@/components/HeroMotionBackdrop";
 import { ConceptMockupCanvas } from "@/components/StudioMockups";
 import { STUDIO_CONCEPTS } from "@/lib/agency-data";
 
@@ -63,16 +63,17 @@ const CRAFT_STANDARDS = [
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#09090B]">
       <Navbar />
 
       <main className="flex-1">
         {/* 1. EDITORIAL DARK HEADER */}
-        <section className="bg-obsidian text-white border-b border-white/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <section className="relative overflow-hidden bg-[#09090B] text-white border-b border-white/10">
+          <HeroMotionBackdrop />
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20">
             <div className="max-w-3xl space-y-5">
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06] text-white">
-                Selected Work &amp; Capabilities
+              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] tracking-tight leading-[1.04] text-white">
+                Selected Work &amp; <span className="text-[#F2A900]">Capabilities.</span>
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
@@ -85,12 +86,12 @@ export default function WorkPage() {
             <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-8">
               {CRAFT_STANDARDS.map(({ label, detail, Icon }) => (
                 <div key={label} className="flex items-start gap-4">
-                  <span className="w-10 h-10 rounded-xl bg-surface-dark border border-signal/35 text-signal flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-10 h-10 rounded-xl bg-white/[0.06] border border-[#F2A900]/35 text-[#F2A900] flex items-center justify-center shrink-0 mt-0.5 backdrop-blur-sm">
                     <Icon className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-display font-bold text-lg text-white">{label}</p>
-                    <p className="mt-1.5 text-base leading-relaxed text-zinc-300">{detail}</p>
+                    <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-zinc-300">{detail}</p>
                   </div>
                 </div>
               ))}
@@ -99,15 +100,15 @@ export default function WorkPage() {
         </section>
 
         {/* 2. GALLERY-GRADE STUDIO CONCEPT SHOWCASE */}
-        <section className="bg-surface-light py-16 sm:py-24">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
+        <section className="py-16 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 sm:space-y-12">
             {STUDIO_CONCEPTS.map((concept, index) => {
               const isReversed = index % 2 === 1;
 
               return (
                 <article
                   key={concept.slug}
-                  className="group rounded-[28px] border border-black/[0.08] bg-white p-5 sm:p-8 lg:p-10 transition-colors duration-200 hover:border-black/25"
+                  className="group apple-panel p-5 sm:p-8 lg:p-10"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Un-nested Editorial Specimen Showcase */}
@@ -196,9 +197,9 @@ export default function WorkPage() {
 
                         <Link
                           href={`/work/${concept.slug}`}
-                          className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-5 py-2.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2"
+                          className="apple-btn-signal min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold"
                         >
-                          Inspect Full Teardown
+                          Inspect Full Blueprint
                           <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </Link>
                       </div>
@@ -227,17 +228,17 @@ export default function WorkPage() {
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
                   href="/contact"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
+                  className="apple-btn-signal group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold whitespace-nowrap"
                 >
                   Start a Project
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
-                  href="/contact"
-                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white/45 text-white px-7 py-3.5 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                  href="/free-kit"
+                  className="apple-btn-glass-dark min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold whitespace-nowrap"
                 >
-                  Start a Project Brief
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <Sparkles className="w-4 h-4 text-[#F2A900] shrink-0" />
+                  Free Leak Grader &amp; Hooks
                 </Link>
               </div>
             </div>

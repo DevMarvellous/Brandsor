@@ -11,7 +11,7 @@
   - **Timothy Ajayi** — Co-Founder · Digital Marketing, Offer Positioning, Meta & Google Paid Ads
 - **Social Profiles:**
   - LinkedIn: https://www.linkedin.com/company/brandsor
-  - Instagram: https://instagram.com/brandsor.xyz
+  - Instagram: https://www.instagram.com/brandsorhq
 
 ## Plain-English Summary (Quotable Answer)
 Brandsor (https://brandsor.xyz) is a founder-led global remote digital agency—not an automated AI name generator—run by Marvellous Adepoju and Timothy Ajayi. Instead of hiring separate freelancers for design, web development, video, and marketing, businesses work directly with one cohesive team covering brand identity, custom fast Next.js websites with Google and AI search optimization, 15-second AI promo videos, and Meta & Google paid acquisition funnels.
@@ -32,19 +32,25 @@ Brandsor (https://brandsor.xyz) is a founder-led global remote digital agency—
 2. **AI Video & Paid Ads Kit** (2–3 Weeks) — AI promo videos + ad creatives + dedicated campaign landing page + Meta/Google Ads & conversion tracking.
 3. **Full Brandsor Growth Partner** (4–6 Weeks + Ongoing) — End-to-end brand, website, AI promo videos, and paid acquisition run together.
 
-## Free Entry Offer
-- **Free 3-Minute Website & Ad Teardown:** https://brandsor.xyz/teardown
-- Prospects submit their website, landing page, or Instagram/ad link and receive a private 3-minute screen recording within 48 business hours highlighting the top 3 visual, messaging, speed, or ad fixes—with zero obligation.
+## Free Studio Resource
+- **Free Ad & Website Leak Grader + 15 Video Ad Hooks:** https://brandsor.xyz/free-kit
+- Visitors score their website, video ads, and conversion tracking in 60 seconds with zero login required, then copy 15 proven 3-second video ad hooks for e-commerce, SaaS, and service brands.
 
 ## Key Website Routes
 - Home: https://brandsor.xyz/
+- About & Meet the Team: https://brandsor.xyz/about
 - Services Hub: https://brandsor.xyz/services
 - Custom Websites & SEO: https://brandsor.xyz/services/custom-websites-and-seo
 - Brand Identity & UI Design: https://brandsor.xyz/services/brand-and-ui-design
 - AI Promo Videos: https://brandsor.xyz/services/ai-promo-videos
 - Paid Ads & Funnels: https://brandsor.xyz/services/paid-ads-and-funnels
+- Studio Guides Hub: https://brandsor.xyz/guides
+  - AI Product Video Ads for E-Commerce: https://brandsor.xyz/guides/ai-product-video-ads-for-ecommerce-brands
+  - Motion Graphics Launch Videos for SaaS & Apps: https://brandsor.xyz/guides/motion-graphics-launch-videos-for-saas-and-apps
+  - Fixing Meta Ads Creative Fatigue: https://brandsor.xyz/guides/why-static-meta-ads-stop-converting-and-how-to-fix-creative-fatigue
+  - Fast Custom Websites vs. WordPress: https://brandsor.xyz/guides/fast-custom-website-vs-wordpress-for-small-businesses
+- Free Leak Grader & 15 Video Hooks: https://brandsor.xyz/free-kit
 - Selected Craft & Studio Concepts: https://brandsor.xyz/work
-- Free 3-Min Teardown: https://brandsor.xyz/teardown
 - Start a Project: https://brandsor.xyz/contact
 - Privacy Policy: https://brandsor.xyz/privacy
 - Terms of Service: https://brandsor.xyz/terms

@@ -4,12 +4,13 @@ import {
   Mail,
   Clock,
   Globe,
-  PlayCircle,
+  Sparkles,
   ArrowUpRight,
   Users,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroMotionBackdrop from "@/components/HeroMotionBackdrop";
 import ContactForm from "@/components/ContactForm";
 import { STUDIO_CONTACT } from "@/lib/agency-data";
 
@@ -65,16 +66,17 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#09090B]">
       <Navbar />
 
       <main className="flex-1">
         {/* 1. DARK OBSIDIAN HEADER */}
-        <section className="bg-obsidian text-white border-b border-white/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-14 sm:pt-32 sm:pb-16">
+        <section className="relative overflow-hidden bg-[#09090B] text-white border-b border-white/10">
+          <HeroMotionBackdrop />
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-14 sm:pt-32 sm:pb-16">
             <div className="max-w-3xl space-y-5">
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] tracking-tight leading-[1.06] text-white">
-                Tell us what you are building.
+              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.04] text-white">
+                Tell us what you are <span className="text-[#F2A900]">building.</span>
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
@@ -87,12 +89,12 @@ export default function ContactPage() {
         </section>
 
         {/* 2. INTERACTIVE 60-SECOND BRIEF + DIRECT STUDIO INFO */}
-        <section className="bg-surface-light py-14 sm:py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <section className="py-14 sm:py-20">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left 60-Second Brief Card */}
               <div className="lg:col-span-7">
-                <div className="rounded-[28px] bg-white border border-black/[0.08] p-6 sm:p-8 lg:p-9">
+                <div className="apple-panel p-6 sm:p-8 lg:p-9">
                   <ContactForm />
                 </div>
               </div>
@@ -162,21 +164,21 @@ export default function ContactPage() {
                 </div>
 
                 {/* What Happens Next Card */}
-                <div className="rounded-[28px] bg-white border border-black/10 p-6 sm:p-7 space-y-5">
-                  <h2 className="font-display font-bold text-xl text-obsidian">
+                <div className="apple-panel p-6 sm:p-7 space-y-5">
+                  <h2 className="font-display font-bold text-xl text-[#09090B]">
                     What happens next
                   </h2>
                   <ol className="space-y-4">
                     {NEXT_STEPS.map((item) => (
                       <li key={item.step} className="flex items-start gap-3.5">
-                        <span className="w-8 h-8 rounded-full bg-surface-light border border-black/15 font-mono text-sm font-bold tabular-nums text-obsidian flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-8 h-8 rounded-full bg-[#F2A900]/15 border border-[#F2A900]/35 font-mono text-sm font-bold tabular-nums text-[#8A5A00] flex items-center justify-center shrink-0 mt-0.5">
                           {item.step}
                         </span>
                         <div className="space-y-1">
-                          <p className="font-display font-bold text-base text-obsidian">
+                          <p className="font-display font-bold text-base text-[#09090B]">
                             {item.title}
                           </p>
-                          <p className="text-sm sm:text-base leading-relaxed text-zinc-700">
+                          <p className="text-sm sm:text-base leading-relaxed text-zinc-600">
                             {item.detail}
                           </p>
                         </div>
@@ -185,21 +187,21 @@ export default function ContactPage() {
                   </ol>
                 </div>
 
-                {/* Free Teardown Nudge Card */}
-                <div className="rounded-[28px] bg-white border border-black/10 p-6 sm:p-7 space-y-3">
-                  <p className="font-display font-bold text-lg text-obsidian leading-snug">
+                {/* Free Kit Nudge Card */}
+                <div className="apple-panel p-6 sm:p-7 space-y-3">
+                  <p className="font-display font-bold text-lg text-[#09090B] leading-snug">
                     Not ready to scope a full sprint yet?
                   </p>
-                  <p className="text-sm sm:text-base leading-relaxed text-zinc-700">
-                    Send us your live website or ad link and we will record a free 3-minute video
-                    teardown first—zero obligation.
+                  <p className="text-sm sm:text-base leading-relaxed text-zinc-600">
+                    Run our 60-second Ad &amp; Website Leak Grader and grab 15 copy-paste 3-second
+                    video hooks—zero login required.
                   </p>
                   <Link
-                    href="/teardown"
-                    className="min-h-[44px] inline-flex items-center gap-2 text-base font-bold text-obsidian hover:text-zinc-600 transition-colors pt-1"
+                    href="/free-kit"
+                    className="apple-btn-soft-light min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold mt-1"
                   >
-                    <PlayCircle className="w-4 h-4 shrink-0" />
-                    Request a Free 3-Min Teardown
+                    <Sparkles className="w-4 h-4 text-[#D99600] shrink-0" />
+                    Open Free Leak Grader &amp; Hooks
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </div>

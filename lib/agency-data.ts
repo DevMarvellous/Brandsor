@@ -64,6 +64,8 @@ export const STUDIO_CONTACT = {
   email: "hello@brandsor.xyz",
   backupEmail: "brandsorhq@gmail.com",
   domain: "brandsor.xyz",
+  linkedin: "https://www.linkedin.com/company/brandsor",
+  instagram: "https://www.instagram.com/brandsorhq",
   responseTime: "Within 24 business hours",
   location: "Global Remote · Worldwide",
 } as const;

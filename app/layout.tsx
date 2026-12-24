@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import CursorAmbientGlow from "@/components/CursorAmbientGlow";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -108,7 +110,7 @@ const STUDIO_SCHEMA_JSONLD = {
       email: "hello@brandsor.xyz",
       sameAs: [
         "https://www.linkedin.com/company/brandsor",
-        "https://instagram.com/brandsor.xyz",
+        "https://www.instagram.com/brandsorhq",
       ],
       logo: {
         "@type": "ImageObject",
@@ -174,6 +176,8 @@ export default function RootLayout({
         <meta name="theme-color" content="#09090B" />
       </head>
       <body className="font-sans bg-surface-light text-obsidian min-h-screen overflow-x-clip antialiased">
+        <GoogleAnalytics />
+        <CursorAmbientGlow />
         {children}
       </body>
     </html>

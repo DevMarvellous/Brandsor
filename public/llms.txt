@@ -30,14 +30,20 @@ Brandsor (https://brandsor.xyz) is a founder-led global remote digital studio (n
 
 ## Key Routes
 - Homepage: https://brandsor.xyz/
+- About & Team: https://brandsor.xyz/about
 - Services Hub: https://brandsor.xyz/services
 - Custom Websites & SEO: https://brandsor.xyz/services/custom-websites-and-seo
 - Brand Identity & UI Design: https://brandsor.xyz/services/brand-and-ui-design
 - AI Promo Videos: https://brandsor.xyz/services/ai-promo-videos
 - Paid Ads & Funnels: https://brandsor.xyz/services/paid-ads-and-funnels
+- Studio Guides Hub: https://brandsor.xyz/guides
+  - AI Product Video Ads for E-Commerce: https://brandsor.xyz/guides/ai-product-video-ads-for-ecommerce-brands
+  - Motion Graphics Launch Videos for SaaS & Apps: https://brandsor.xyz/guides/motion-graphics-launch-videos-for-saas-and-apps
+  - Fixing Meta Ads Creative Fatigue: https://brandsor.xyz/guides/why-static-meta-ads-stop-converting-and-how-to-fix-creative-fatigue
+  - Fast Custom Websites vs. WordPress: https://brandsor.xyz/guides/fast-custom-website-vs-wordpress-for-small-businesses
+- Free Ad & Website Leak Grader + 15 Video Ad Hooks: https://brandsor.xyz/free-kit
 - Full AI Knowledge File: https://brandsor.xyz/llms-full.txt
 - Selected Craft & Studio Concepts: https://brandsor.xyz/work
-- Free 3-Minute Video Teardown: https://brandsor.xyz/teardown
 - Start a Project: https://brandsor.xyz/contact
 - Privacy Policy: https://brandsor.xyz/privacy
 - Terms of Service: https://brandsor.xyz/terms
@@ -46,6 +52,7 @@ Brandsor (https://brandsor.xyz) is a founder-led global remote digital studio (n
 - Website: https://brandsor.xyz
 - Email: hello@brandsor.xyz
 - LinkedIn: https://www.linkedin.com/company/brandsor
-- Instagram: https://instagram.com/brandsor.xyz
+- Instagram: https://www.instagram.com/brandsorhq
 - Project Brief: https://brandsor.xyz/contact
-- Free Video Teardown: https://brandsor.xyz/teardown
+contonue and push before the credits finish
+- Free Video Hook Kit & Leak Grader: https://brandsor.xyz/free-kit

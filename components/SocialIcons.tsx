@@ -18,13 +18,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "Brandsor on LinkedIn",
-    href: "https://www.linkedin.com/company/brandsor",
+    href: STUDIO_CONTACT.linkedin,
     Icon: Linkedin,
     external: true,
   },
   {
     label: "Brandsor on Instagram",
-    href: "https://instagram.com/brandsor.xyz",
+    href: STUDIO_CONTACT.instagram,
     Icon: Instagram,
     external: true,
   },

@@ -3,16 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Check,
   Palette,
   Megaphone,
   Code2,
-  PlayCircle,
+  Sparkles,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroMotionBackdrop from "@/components/HeroMotionBackdrop";
 import { ConceptMockupCanvas } from "@/components/StudioMockups";
 import { STUDIO_CONCEPTS, getConceptBySlug } from "@/lib/agency-data";
 
@@ -97,13 +97,14 @@ export default function ConceptDetailPage({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#09090B]">
       <Navbar />
 
       <main className="flex-1">
         {/* 1. DARK ARCHITECTURAL HERO + FRAMED MOCKUP */}
-        <section className="bg-obsidian text-white border-b border-white/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <section className="relative overflow-hidden bg-[#09090B] text-white border-b border-white/10">
+          <HeroMotionBackdrop />
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20">
             {/* Breadcrumb */}
             <Link
               href="/work"
@@ -332,17 +333,17 @@ export default function ConceptDetailPage({
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
                   href="/contact"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
+                  className="apple-btn-signal group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold whitespace-nowrap"
                 >
                   Start a Project
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
-                  href="/contact"
-                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white/45 text-white px-7 py-3.5 text-sm font-semibold transition-colors whitespace-nowrap"
+                  href="/free-kit"
+                  className="apple-btn-glass-dark min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold whitespace-nowrap"
                 >
-                  Scope a Similar Sprint
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <Sparkles className="w-4 h-4 text-[#F2A900] shrink-0" />
+                  Free Leak Grader &amp; Hooks
                 </Link>
               </div>
             </div>

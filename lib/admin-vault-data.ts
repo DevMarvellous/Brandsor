@@ -84,7 +84,7 @@ Email: hello@brandsor.xyz`,
     id: "bio-instagram",
     category: "Social Bios",
     title: "Instagram Profile Bio",
-    platform: "Instagram (@brandsor.xyz) · 146 / 150 chars",
+    platform: "Instagram (@brandsorhq) · 146 / 150 chars",
     note: "Display Name: Brandsor | Web, AI Video & Ads · Links: brandsor.xyz/teardown + brandsor.xyz/contact",
     content: `Brand design, fast websites, AI promo videos & paid ads.
 Built directly by 2 founders for global & local brands.

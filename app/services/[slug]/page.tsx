@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, PlayCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroMotionBackdrop from "@/components/HeroMotionBackdrop";
 import { BRANDSOR_SERVICES, getServiceBySlug } from "@/lib/services-seo";
 
 export function generateStaticParams() {
@@ -87,7 +88,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-light text-obsidian">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#09090B]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
@@ -96,19 +97,20 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
       <main className="flex-1">
         {/* Hero + Direct AEO Answer Block */}
-        <section className="bg-obsidian text-white">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-18 sm:pb-20">
+        <section className="relative overflow-hidden bg-[#09090B] text-white border-b border-white/10">
+          <HeroMotionBackdrop />
+          <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-mono text-zinc-300 hover:text-signal transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 text-sm font-mono text-zinc-300 hover:text-[#F2A900] transition-colors mb-8"
             >
               <ArrowLeft className="w-4 h-4" />
               All Services
             </Link>
 
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="font-mono text-sm font-semibold text-signal">{service.tag}</span>
-              <span className="rounded-full border border-white/20 bg-surface-dark px-3.5 py-1 font-mono text-sm text-zinc-200">
+              <span className="font-mono text-sm font-semibold text-[#F2A900]">{service.tag}</span>
+              <span className="rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1 font-mono text-xs text-zinc-200 backdrop-blur-sm">
                 Typical sprint: {service.timeline}
               </span>
             </div>
@@ -118,7 +120,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
             </h1>
 
             {/* Direct AEO/GEO Summary Block */}
-            <div className="mt-8 rounded-2xl border border-white/15 bg-surface-dark p-6 sm:p-7 max-w-3xl">
+            <div className="mt-8 rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-6 sm:p-7 max-w-3xl">
               <p className="text-base sm:text-lg text-zinc-100 leading-relaxed">
                 {service.aeoAnswer}
               </p>
@@ -126,29 +128,28 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
-                href="/teardown"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm font-bold transition-colors"
+                href={`/contact?sprint=${service.sprintParam}`}
+                className="apple-btn-signal min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold"
               >
-                <PlayCircle className="w-4 h-4" />
-                Get a Free 3-Min Teardown
+                Start a Project Quote
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
-                href={`/contact?sprint=${service.sprintParam}`}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border border-white/25 hover:border-white/50 text-white px-6 py-3 text-sm font-semibold transition-colors"
+                href="/free-kit"
+                className="apple-btn-glass-dark min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
               >
-                Request a Fixed Sprint Quote
-                <ArrowUpRight className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 text-[#F2A900]" />
+                Free Leak Grader &amp; Hooks
               </Link>
             </div>
           </div>
         </section>
 
         {/* Deliverables + Ideal Buyer */}
-        <section className="py-16 sm:py-20 bg-white border-b border-black/[0.08]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian">
+        <section className="py-14 sm:py-20">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 apple-panel p-7 sm:p-9 space-y-5">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#09090B]">
                 What is included in this sprint
               </h2>
               <ul className="space-y-3.5">
@@ -157,7 +158,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                     key={item}
                     className="flex items-start gap-3 text-sm sm:text-base text-zinc-700 leading-relaxed"
                   >
-                    <span className="w-5 h-5 rounded-full bg-obsidian text-signal flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#09090B] text-[#F2A900] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3" />
                     </span>
                     <span>{item}</span>
@@ -167,21 +168,21 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-surface-light border border-black/10 p-6 sm:p-7 space-y-4">
-                <h3 className="font-display font-bold text-lg text-obsidian">Best fit for</h3>
-                <p className="text-base sm:text-lg text-obsidian font-medium leading-relaxed">
+              <div className="apple-panel p-7 space-y-4">
+                <h3 className="font-display font-bold text-lg text-[#09090B]">Best fit for</h3>
+                <p className="text-base sm:text-lg text-[#09090B] font-medium leading-relaxed">
                   {service.idealFor}
                 </p>
-                <div className="pt-4 border-t border-black/10 space-y-2 text-sm text-zinc-700">
+                <div className="pt-4 border-t border-black/[0.08] space-y-2 text-sm text-zinc-600">
                   <p>
-                    <strong className="text-obsidian">Delivery team:</strong> Brandsor Digital Studio
+                    <strong className="text-[#09090B]">Delivery team:</strong> Brandsor Digital Studio
                   </p>
                   <p>
-                    <strong className="text-obsidian">Availability:</strong> Global Remote ·
+                    <strong className="text-[#09090B]">Availability:</strong> Global Remote ·
                     Worldwide
                   </p>
                   <p>
-                    <strong className="text-obsidian">Ownership:</strong> 100% client-owned code,
+                    <strong className="text-[#09090B]">Ownership:</strong> 100% client-owned code,
                     assets &amp; ad accounts
                   </p>
                 </div>
@@ -191,18 +192,18 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         </section>
 
         {/* 3 Core Outcomes */}
-        <section className="py-16 sm:py-20 bg-surface-light">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian mb-8">
+        <section className="pb-14 sm:pb-20">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#09090B] mb-8">
               Why businesses choose Brandsor for {service.shortTitle.toLowerCase()}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {service.outcomes.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl bg-white border border-black/[0.08] p-6 space-y-2.5"
+                  className="apple-panel p-6 space-y-2.5"
                 >
-                  <h3 className="font-display font-bold text-lg text-obsidian">{item.title}</h3>
+                  <h3 className="font-display font-bold text-lg text-[#09090B]">{item.title}</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">{item.detail}</p>
                 </div>
               ))}
@@ -211,18 +212,18 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         </section>
 
         {/* Service FAQs (AEO visible answers matching FAQPage JSON-LD) */}
-        <section className="py-16 sm:py-20 bg-white border-t border-black/[0.08]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-obsidian mb-8">
+        <section className="pb-16 sm:pb-20">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#09090B] mb-8">
               Common questions about {service.shortTitle}
             </h2>
-            <div className="space-y-4">
+            <div className="apple-panel divide-y divide-black/[0.08] overflow-hidden">
               {service.faqs.map((faq) => (
                 <div
                   key={faq.q}
-                  className="rounded-2xl bg-surface-light border border-black/[0.08] p-6 space-y-2"
+                  className="p-6 sm:p-7 space-y-2"
                 >
-                  <h3 className="font-display font-bold text-base sm:text-lg text-obsidian">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
                     {faq.q}
                   </h3>
                   <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">{faq.a}</p>
@@ -232,7 +233,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
             {/* Related Services Internal Linking */}
             <div className="mt-14 pt-10 border-t border-black/10">
-              <h3 className="font-display font-bold text-lg text-obsidian mb-5">
+              <h3 className="font-display font-bold text-lg text-[#09090B] mb-5">
                 Other Brandsor services
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -240,12 +241,12 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                   <Link
                     key={other.slug}
                     href={`/services/${other.slug}`}
-                    className="group rounded-2xl border border-black/10 hover:border-black/30 bg-surface-light p-5 flex items-center justify-between gap-2 transition-colors"
+                    className="group apple-panel p-5 flex items-center justify-between gap-2 transition-all hover:-translate-y-0.5"
                   >
-                    <span className="font-display font-bold text-base text-obsidian">
+                    <span className="font-display font-bold text-base text-[#09090B]">
                       {other.shortTitle}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-obsidian shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#09090B] shrink-0" />
                   </Link>
                 ))}
               </div>

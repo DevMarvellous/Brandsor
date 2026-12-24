@@ -1,12 +1,89 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 /**
  * Brandsor signature #F2A900 Amber Liquid Glass atmospheric motion backdrop.
- * Pure GPU-accelerated CSS (0 KB image/video download = instant mobile LCP).
+ * Pure GPU-accelerated CSS + subtle desktop pointer-reactive amber spotlight
+ * (0 KB image/video download = instant mobile LCP).
  */
 export default function HeroMotionBackdrop() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isFinePointer || prefersReduced) return;
+
+    const container = containerRef.current;
+    const spotlight = spotlightRef.current;
+    if (!container || !spotlight) return;
+
+    let rafId = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let active = false;
+
+    const animate = () => {
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      spotlight.style.transform = `translate3d(${(curX - 280).toFixed(1)}px, ${(
+        curY - 280
+      ).toFixed(1)}px, 0)`;
+
+      if (Math.abs(targetX - curX) > 0.4 || Math.abs(targetY - curY) > 0.4) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const rect = container.getBoundingClientRect();
+      const inside =
+        e.clientY >= rect.top - 80 &&
+        e.clientY <= rect.bottom + 80 &&
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right;
+
+      if (!inside) {
+        if (active) {
+          active = false;
+          spotlight.style.opacity = "0";
+        }
+        return;
+      }
+
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+
+      if (!active) {
+        active = true;
+        curX = targetX;
+        curY = targetY;
+        spotlight.style.opacity = "1";
+      }
+
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none bg-[#09090B]"
     >
@@ -21,6 +98,16 @@ export default function HeroMotionBackdrop() {
             "radial-gradient(ellipse 90% 80% at 50% 35%, #000 25%, transparent 100%)",
           WebkitMaskImage:
             "radial-gradient(ellipse 90% 80% at 50% 35%, #000 25%, transparent 100%)",
+        }}
+      />
+
+      {/* Desktop mouse-reactive warm amber hero spotlight */}
+      <div
+        ref={spotlightRef}
+        className="hidden md:block absolute top-0 left-0 w-[560px] h-[560px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(242,169,0,0.22) 0%, rgba(255,176,32,0.08) 42%, transparent 72%)",
         }}
       />
 

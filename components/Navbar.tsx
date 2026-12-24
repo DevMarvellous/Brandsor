@@ -9,8 +9,9 @@ import BrandMark from "./BrandMark";
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/#process", label: "Process" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/guides", label: "Guides" },
+  { href: "/free-kit", label: "Free Kit" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Navbar() {
