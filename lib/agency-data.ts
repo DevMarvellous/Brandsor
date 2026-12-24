@@ -59,9 +59,10 @@ export interface StudioProcessStep {
   detail: string;
 }
 
-// Official Brandsor studio email for global inquiries
+// Official Brandsor studio email for global inquiries (backup Gmail retained internally)
 export const STUDIO_CONTACT = {
-  email: "brandsorhq@gmail.com",
+  email: "hello@brandsor.xyz",
+  backupEmail: "brandsorhq@gmail.com",
   domain: "brandsor.xyz",
   responseTime: "Within 24 business hours",
   location: "Global Remote · Worldwide",

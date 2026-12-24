@@ -23,8 +23,10 @@ import {
   Zap,
   Loader2,
   AlertCircle,
+  FileText,
 } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
+import InvoiceBuilderSection from "@/components/admin/InvoiceBuilderSection";
 import {
   BRAND_KIT_ASSETS,
   DAY_ONE_CHECKLIST,
@@ -56,7 +58,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
-type AdminTab = "overview" | "leads" | "vault" | "brandkit" | "quote";
+type AdminTab = "overview" | "leads" | "vault" | "brandkit" | "quote" | "invoice";
 
 const TABS: { id: AdminTab; label: string; Icon: typeof Activity }[] = [
   { id: "overview", label: "Overview & Health", Icon: Activity },
@@ -64,6 +66,7 @@ const TABS: { id: AdminTab; label: string; Icon: typeof Activity }[] = [
   { id: "vault", label: "Outreach & Bios", Icon: MessageSquare },
   { id: "brandkit", label: "Brand Kit", Icon: ImageIcon },
   { id: "quote", label: "Quote Builder", Icon: Calculator },
+  { id: "invoice", label: "Invoice & PDF", Icon: FileText },
 ];
 
 const CHECKLIST_STORAGE_KEY = "brandsor_admin_day1_checklist_v1";
@@ -305,7 +308,7 @@ export default function BrandsorAdminApp({ health }: { health: AdminSystemHealth
         `==================================================\n[${item.category.toUpperCase()}] ${item.title}\nPlatform: ${item.platform}${item.note ? `\nNote: ${item.note}` : ""}\n--------------------------------------------------\n${item.content}\n`
     ).join("\n");
 
-    const header = `BRANDSOR HQ — COMPLETE SOCIAL BIOS, LAUNCH POSTS & OUTREACH VAULT\nSite: https://brandsor.xyz | Email: brandsorhq@gmail.com\nFounders: Marvellous Adepoju & Timothy Ajayi\n\n`;
+    const header = `BRANDSOR HQ — COMPLETE SOCIAL BIOS, LAUNCH POSTS & OUTREACH VAULT\nSite: https://brandsor.xyz | Email: hello@brandsor.xyz (backup: brandsorhq@gmail.com)\nFounders: Marvellous Adepoju & Timothy Ajayi\n\n`;
     const blob = new Blob([header + sections], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -409,7 +412,7 @@ Reply "Let's start" and we will send over the invoice and kickoff checklist righ
 Best,
 ${quoteSender} (with ${quoteSender === "Marvellous" ? "Timothy" : "Marvellous"})
 Co-Founders, Brandsor
-https://brandsor.xyz | brandsorhq@gmail.com`;
+https://brandsor.xyz | hello@brandsor.xyz`;
   }, [
     quoteClientName,
     quoteBusinessName,
@@ -1321,6 +1324,8 @@ https://brandsor.xyz | brandsorhq@gmail.com`;
             </div>
           </div>
         )}
+        {/* TAB 6: CUSTOMIZABLE INVOICE & PDF STUDIO */}
+        {activeTab === "invoice" && <InvoiceBuilderSection />}
       </main>
     </div>
   );

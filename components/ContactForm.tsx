@@ -150,7 +150,7 @@ export default function ContactForm() {
       if (!res.ok || !payload?.success) {
         setServerError(
           payload?.message ||
-            "We could not deliver your project brief right now. Please try again or email brandsorhq@gmail.com directly."
+            "We could not deliver your project brief right now. Please try again or email hello@brandsor.xyz directly."
         );
         return;
       }
@@ -158,7 +158,7 @@ export default function ContactForm() {
       setSubmitted(true);
     } catch {
       setServerError(
-        "Network error while sending your brief. Please check your connection or email brandsorhq@gmail.com."
+        "Network error while sending your brief. Please check your connection or email hello@brandsor.xyz."
       );
     } finally {
       setIsSubmitting(false);

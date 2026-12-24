@@ -24,7 +24,7 @@ export default function AdminDashboardPage() {
         !supabaseUrl.includes("placeholder.supabase.co") &&
         supabaseKey !== "placeholder-service-role-key"
     ),
-    adminEmail: (process.env.ADMIN_NOTIFICATION_EMAIL || "brandsorhq@gmail.com").trim(),
+    adminEmail: (process.env.ADMIN_NOTIFICATION_EMAIL || "hello@brandsor.xyz").trim(),
     indexNowKeyFile: `/${getIndexNowKey()}.txt`,
   };
 

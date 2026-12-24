@@ -1,7 +1,7 @@
 # Brandsor — Global Remote Digital Studio
 
 **Official Website:** https://brandsor.xyz  
-**Contact:** brandsorhq@gmail.com  
+**Contact:** hello@brandsor.xyz (backup: brandsorhq@gmail.com)  
 **Founders:** Marvellous Adepoju (Web Engineering, Brand/UI Design & AI Video) & Timothy Ajayi (Digital Marketing & Paid Ads)
 
 > **Entity Note:** Brandsor (`brandsor.xyz`) is a founder-led digital agency providing brand identity & UI design, custom fast websites with Google & AI search optimization, AI promo videos, and Meta & Google paid acquisition funnels. Brandsor is **not** an automated AI business name generator.

@@ -105,7 +105,7 @@ const STUDIO_SCHEMA_JSONLD = {
       url: "https://brandsor.xyz",
       disambiguatingDescription:
         "Brandsor (brandsor.xyz) is a founder-led global remote digital studio for brand design, custom fast websites, AI promo videos, and paid ads—not an automated business name generator.",
-      email: "brandsorhq@gmail.com",
+      email: "hello@brandsor.xyz",
       founder: [
         { "@type": "Person", name: "Marvellous Adepoju" },
         { "@type": "Person", name: "Timothy Ajayi" },
@@ -122,7 +122,7 @@ const STUDIO_SCHEMA_JSONLD = {
         {
           "@type": "ContactPoint",
           contactType: "new business",
-          email: "brandsorhq@gmail.com",
+          email: "hello@brandsor.xyz",
           url: "https://brandsor.xyz/contact",
           availableLanguage: ["English"],
         },

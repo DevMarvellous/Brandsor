@@ -102,7 +102,7 @@ export default function TeardownForm() {
       if (!res.ok || !payload?.success) {
         setServerError(
           payload?.message ||
-            "We could not submit your teardown request right now. Please try again or email brandsorhq@gmail.com."
+            "We could not submit your teardown request right now. Please try again or email hello@brandsor.xyz."
         );
         return;
       }

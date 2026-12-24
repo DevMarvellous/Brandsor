@@ -78,7 +78,7 @@ How we work with businesses worldwide:
 
 Want an honest look at where your current site or ads are losing buyers? Request a free 3-minute video teardown recorded by both founders at https://brandsor.xyz/teardown.
 
-Email: brandsorhq@gmail.com`,
+Email: hello@brandsor.xyz`,
   },
   {
     id: "bio-instagram",
@@ -113,7 +113,7 @@ Work with us:
 - Free 3-Minute Website or Ad Teardown: https://brandsor.xyz/teardown
 - Start a Project Brief: https://brandsor.xyz/contact
 - View Our Craft: https://brandsor.xyz/work
-- Email: brandsorhq@gmail.com`,
+- Email: hello@brandsor.xyz`,
   },
   {
     id: "bio-facebook",
@@ -270,7 +270,7 @@ DAY 7 (Alternate angle):
 Hi [Name], in case a website review is lower priority right now, we also put together free 15-second AI promo video samples for Instagram and Meta ads. You can also drop your link anytime at https://brandsor.xyz/teardown whenever timing fits.
 
 DAY 14 (Clean close):
-Hey [Name], I will assume this is not a focus right now and stop following up. Wishing you a strong month with [Business Name]. Feel free to reach back out anytime at brandsorhq@gmail.com.`,
+Hey [Name], I will assume this is not a focus right now and stop following up. Wishing you a strong month with [Business Name]. Feel free to reach back out anytime at hello@brandsor.xyz.`,
   },
   {
     id: "followup-reply-handling",
@@ -587,7 +587,7 @@ export const DAY_ONE_CHECKLIST: LaunchChecklistItem[] = [
     id: "env-brevo",
     group: "Tech & Email",
     label: "Add free BREVO_API_KEY in Vercel & test /contact form",
-    hint: "300 free emails/day delivered straight to brandsorhq@gmail.com.",
+    hint: "300 free emails/day delivered straight to hello@brandsor.xyz (or backup brandsorhq@gmail.com).",
   },
   {
     id: "seo-gsc-bing",

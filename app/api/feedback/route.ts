@@ -17,7 +17,8 @@ const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 4000;
 
-const DEFAULT_ADMIN_EMAIL = "brandsorhq@gmail.com";
+// Primary studio inbox (backup Gmail: brandsorhq@gmail.com — override anytime via ADMIN_NOTIFICATION_EMAIL)
+const DEFAULT_ADMIN_EMAIL = "hello@brandsor.xyz";
 
 function escapeHtml(text: string): string {
   return text
@@ -244,7 +245,7 @@ export async function POST(req: Request) {
     if (!dbSaved && !emailSent) {
       return errorResponse(
         "UPSTREAM_ERROR",
-        "We could not deliver your inquiry right now. Please email brandsorhq@gmail.com directly.",
+        "We could not deliver your inquiry right now. Please email hello@brandsor.xyz directly.",
         503
       );
     }
