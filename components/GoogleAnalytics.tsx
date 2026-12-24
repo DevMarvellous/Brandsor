@@ -1,11 +1,13 @@
 import Script from "next/script";
 
+const DEFAULT_GA_ID = "G-WZWE5KGXGL";
+
 /**
- * Zero-overhead Google Analytics 4 loader.
- * Renders 0 KB until NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXXXXX) is added in Vercel Environment Variables.
+ * Google Analytics 4 loader. The measurement ID is public by design.
+ * Override anytime with NEXT_PUBLIC_GA_ID in Vercel.
  */
 export default function GoogleAnalytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const gaId = (process.env.NEXT_PUBLIC_GA_ID || DEFAULT_GA_ID).trim();
   if (!gaId) return null;
 
   return (
