@@ -43,9 +43,9 @@ export default function HomePage() {
           {/* Main Hero Editorial Block */}
           <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-12 sm:pb-16 flex-1 flex flex-col justify-end">
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-md mb-6">
-                <span className="h-2 w-2 rounded-full bg-[#30D158]" />
-                <span className="font-mono text-xs text-zinc-200">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#F2A900]/35 bg-[#F2A900]/10 px-3.5 py-1.5 backdrop-blur-md mb-6">
+                <span className="h-2 w-2 rounded-full bg-[#F2A900]" />
+                <span className="font-mono text-xs text-zinc-100">
                   Booking new sprints · Global Remote
                 </span>
               </div>
@@ -54,7 +54,8 @@ export default function HomePage() {
                 className="font-display font-extrabold tracking-[-0.035em] leading-[1.02] text-white"
                 style={{ fontSize: "clamp(2.35rem, 6.2vw, 4.75rem)" }}
               >
-                Brands, websites &amp; video ads that actually sell.
+                Brands, websites &amp; video ads{" "}
+                <span className="text-[#F2A900]">that actually sell.</span>
               </h1>
 
               <p className="mt-6 text-base sm:text-xl leading-relaxed text-zinc-300 max-w-2xl">
@@ -66,7 +67,7 @@ export default function HomePage() {
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
                 <Link
                   href="/contact"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-7 py-3.5 text-base font-bold transition-colors"
+                  className="group apple-btn-signal min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
                 >
                   Start a Project
                   <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -74,10 +75,10 @@ export default function HomePage() {
 
                 <Link
                   href="/#capabilities"
-                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md text-white px-7 py-3.5 text-base font-semibold transition-colors"
+                  className="apple-btn-glass-dark min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold"
                 >
                   Explore Capabilities
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <ArrowRight className="w-4 h-4 shrink-0 text-[#F2A900]" />
                 </Link>
               </div>
             </div>
@@ -213,7 +214,7 @@ export default function HomePage() {
                           {sprint.tag}
                         </span>
                         {isFeatured && (
-                          <span className="rounded-full bg-[#1D1D1F] text-white px-2.5 py-0.5 font-mono text-[11px] font-bold">
+                          <span className="rounded-full bg-[#F2A900] text-[#09090B] px-3 py-0.5 font-mono text-[11px] font-extrabold">
                             {sprint.badge}
                           </span>
                         )}
@@ -237,7 +238,7 @@ export default function HomePage() {
                             key={item}
                             className="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-[#1D1D1F]"
                           >
-                            <span className="w-5 h-5 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-5 h-5 rounded-full bg-[#09090B] text-[#F2A900] flex items-center justify-center shrink-0 mt-0.5">
                               <Check className="w-3 h-3" />
                             </span>
                             <span>{item}</span>
@@ -248,10 +249,10 @@ export default function HomePage() {
                       <div className="flex flex-wrap items-center gap-4 pt-2">
                         <Link
                           href={sprint.ctaHref}
-                          className={`min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold transition-colors ${
+                          className={`min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold ${
                             isFeatured
-                              ? "bg-[#1D1D1F] hover:bg-zinc-800 text-white"
-                              : "bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] border border-black/10"
+                              ? "apple-btn-signal"
+                              : "apple-btn-soft-light"
                           }`}
                         >
                           {sprint.ctaLabel}
@@ -283,7 +284,7 @@ export default function HomePage() {
               {STUDIO_PROCESS.map((item, idx) => (
                 <div key={item.step} className="p-6 sm:p-7 space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold tabular-nums text-[#1D1D1F]">Step {idx + 1}</span>
+                    <span className="font-bold tabular-nums text-[#B45309]">Step {idx + 1}</span>
                     <span className="text-[#6E6E73] tabular-nums">{item.phase}</span>
                   </div>
                   <h3 className="font-display font-bold text-xl tracking-tight text-[#1D1D1F]">
@@ -348,16 +349,16 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0">
                 <Link
                   href="/contact"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-8 py-3.5 text-base font-bold transition-colors whitespace-nowrap"
+                  className="group apple-btn-signal min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-bold whitespace-nowrap"
                 >
                   Start a Project
                   <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <a
                   href={`mailto:${STUDIO_CONTACT.email}`}
-                  className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white/50 text-white px-8 py-3.5 text-sm sm:text-base font-semibold transition-colors whitespace-nowrap"
+                  className="apple-btn-glass-dark min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold whitespace-nowrap"
                 >
-                  <Mail className="w-4 h-4 text-signal" />
+                  <Mail className="w-4 h-4 text-[#F2A900]" />
                   {STUDIO_CONTACT.email}
                 </a>
               </div>

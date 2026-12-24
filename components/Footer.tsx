@@ -26,9 +26,9 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={`mailto:${STUDIO_CONTACT.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white hover:border-white/40 transition-colors"
+                className="apple-btn-glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
               >
-                <Mail className="w-4 h-4 text-signal" />
+                <Mail className="w-4 h-4 text-[#F2A900]" />
                 {STUDIO_CONTACT.email}
               </a>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400">
@@ -72,7 +72,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-white hover:text-signal font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[#F2A900] hover:text-white font-semibold transition-colors"
                 >
                   Start a Project (60-Sec Brief)
                   <ArrowUpRight className="w-4 h-4" />

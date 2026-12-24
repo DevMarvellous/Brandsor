@@ -71,11 +71,11 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Solid-White Displace CTA */}
+          {/* Desktop Apple Tactile Brandsor CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-5 py-2.5 text-sm font-bold transition-colors duration-200"
+              className="group apple-btn-signal inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -86,7 +86,7 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1 rounded-full bg-white text-obsidian px-3.5 py-2 text-xs font-bold min-h-[38px]"
+              className="apple-btn-signal inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-bold min-h-[38px]"
             >
               Start
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-obsidian px-5 py-3 text-base font-bold"
+                className="apple-btn-signal w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold"
               >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />

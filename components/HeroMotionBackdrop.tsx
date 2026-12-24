@@ -25,26 +25,26 @@ export default function HeroMotionBackdrop() {
         }}
       />
 
-      {/* Warm tungsten architectural light ribbon (Displace cinema mood) */}
+      {/* Warm Brandsor amber-orange cinema light ribbon */}
       <div
-        className="absolute -top-36 right-[-12%] h-[540px] w-[760px] rounded-full blur-3xl brandsor-ribbon-a"
+        className="absolute -top-32 right-[-10%] h-[580px] w-[820px] rounded-full blur-3xl brandsor-ribbon-a"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(242,169,0,0.28) 0%, rgba(180,110,20,0.12) 45%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(255,154,0,0.42) 0%, rgba(242,169,0,0.22) 45%, transparent 72%)",
         }}
       />
 
-      {/* Cool silver-slate counter-beam for depth */}
+      {/* Secondary warm amber counter-glow on lower left */}
       <div
-        className="absolute bottom-[-24%] left-[-12%] h-[480px] w-[680px] rounded-full blur-3xl brandsor-ribbon-b"
+        className="absolute bottom-[-22%] left-[-10%] h-[480px] w-[680px] rounded-full blur-3xl brandsor-ribbon-b"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(228,228,231,0.16) 0%, rgba(113,113,122,0.08) 45%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(242,169,0,0.22) 0%, rgba(255,122,0,0.09) 48%, transparent 72%)",
         }}
       />
 
-      {/* Moving hairline specular sweep */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent brandsor-scan-x" />
+      {/* Moving hairline amber specular sweep */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2A900]/80 to-transparent brandsor-scan-x" />
 
       {/* Crisp bottom vignette grounding the bottom metadata strip */}
       <div

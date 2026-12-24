@@ -1,4 +1,4 @@
-"use client";
+okay push"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -125,12 +125,13 @@ export default function StudioCapabilityShowcase() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(cap.id)}
-                className={`min-h-[42px] rounded-full px-4 sm:px-5 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+                className={`min-h-[42px] rounded-full px-4 sm:px-5 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap inline-flex items-center gap-2 ${
                   active
-                    ? "bg-white text-obsidian shadow-sm"
+                    ? "bg-white text-obsidian shadow-[0_1px_3px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]"
                     : "text-zinc-600 hover:text-obsidian"
                 }`}
               >
+                {active && <span className="h-2 w-2 rounded-full bg-[#F2A900]" />}
                 {cap.shortLabel}
               </button>
             );
@@ -144,10 +145,9 @@ export default function StudioCapabilityShowcase() {
           {/* Left: Plain-English Outcome & CTA */}
           <div className="lg:col-span-7 p-6 sm:p-10 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs font-semibold text-zinc-500">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2A900]/15 px-3 py-1 font-mono text-xs font-bold text-[#A16207]">
                 {current.shortLabel}
               </span>
-              <span className="h-1 w-1 rounded-full bg-zinc-400" />
               <span className="font-mono text-xs font-semibold tabular-nums text-obsidian">
                 Typical delivery: {current.timeline}
               </span>
@@ -173,17 +173,17 @@ export default function StudioCapabilityShowcase() {
               ))}
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-5">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href={current.href}
-                className="group min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-obsidian hover:bg-zinc-800 text-white px-6 py-3 text-sm sm:text-base font-bold transition-colors"
+                className="group apple-btn-signal min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold"
               >
                 {current.ctaLabel}
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
                 href="/services"
-                className="text-sm font-semibold text-obsidian underline underline-offset-4 decoration-black/30 hover:decoration-obsidian transition-colors"
+                className="apple-btn-soft-light min-h-[48px] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
               >
                 See all services
               </Link>
@@ -202,7 +202,7 @@ export default function StudioCapabilityShowcase() {
                     key={item}
                     className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3 text-sm sm:text-base leading-relaxed text-obsidian"
                   >
-                    <span className="w-5 h-5 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#09090B] text-[#F2A900] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3" />
                     </span>
                     <span>{item}</span>
