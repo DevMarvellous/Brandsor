@@ -171,170 +171,170 @@ export const STUDIO_CONCEPTS: StudioConcept[] = [
   {
     slug: "kestrel-treasury",
     badge: "Studio Concept",
-    title: "Kestrel Treasury — B2B Liquidity Platform & Acquisition Funnel",
-    category: "Web Engineering + Brand UI + B2B Growth",
-    industry: "B2B Fintech & Treasury",
-    timeline: "4-Week Sprint Spec",
+    title: "Fast Business Websites & Web Apps",
+    category: "Web Design + Next.js + SEO",
+    industry: "Websites & Digital Products",
+    timeline: "2–4 Week Build",
     tagline:
-      "An institutional web presence and demo-qualification engine built for modern cross-border finance teams.",
+      "Clean, mobile-first websites that load in under a second and make it obvious how to buy or contact you.",
     summary:
-      "Designed and architected to demonstrate how high-trust B2B platforms replace dense feature tables with interactive product proof, crisp mobile speed, and frictionless demo qualification.",
+      "Most small business sites lose buyers on mobile data because they are slow, cluttered, and vague. We build fast custom websites with clear headlines, clean structure, and working Google & AI search setup.",
     challenge:
-      "B2B financial platforms routinely lose CFO and finance-lead buyers in the first ten seconds—either burying product value under abstract jargon or routing high-intent search clicks into bloated 12-field contact forms.",
+      "Visitors open your site on their phone, wait 6 seconds for heavy images to load, see vague buzzwords, and leave before ever clicking Contact.",
     approach:
-      "We paired restrained architectural dark-mode UI with live-feeling product telemetry above the fold, plain-English compliance cues, and a focused two-step demo booking flow aligned directly to LinkedIn and Search ad intent.",
+      "We strip out the clutter, write plain-English headlines that explain what you sell in 3 seconds, build in Next.js for instant loading, and wire direct lead forms and WhatsApp/email alerts.",
     disciplineBreakdown: {
       design:
-        "Dark architectural interface language with tabular monospace numerals, restrained gold action cues, and interactive dashboard framing that proves product maturity on sight.",
+        "High-contrast typography, real photography, zero template clutter, and comfortable 16px+ reading sizes on phones.",
       marketing:
-        "Segmented ad messaging for CFOs versus Operations leads, paired with a dedicated high-intent search landing page and objection-handling proof strips.",
+        "Clear offer messaging, proof right where buyers look, and simple inquiry flows built to turn visitors into real messages.",
       engineering:
-        "Static-first Next.js architecture with zero-layout-shift SVG charting, crisp sub-second first paint, and server-verified conversion event tracking.",
+        "Fast static-first Next.js builds, clean SEO metadata, structured schema, and zero bloated plugins.",
     },
     deliverables: [
-      "Institutional Visual Direction & Component System",
-      "Interactive Product Showcase & Marketing Site",
-      "LinkedIn & Search Ad Creative Angles",
-      "2-Step Demo Qualification & Event Tracking",
+      "Custom mobile-first website design",
+      "Fast Next.js build & hosting setup",
+      "Google SEO, schema & AI search (llms.txt)",
+      "Spam-protected contact & lead routing",
     ],
     metrics: [
-      { value: "99/100", label: "Target Lighthouse Performance" },
-      { value: "< 1.0s", label: "Mobile First Contentful Paint" },
-      { value: "2-Step", label: "Qualified Demo Booking Flow" },
-      { value: "3 Ad Angles", label: "CFO & Ops Paid Creative Variants" },
+      { value: "< 1.0s", label: "Target Mobile Load Time" },
+      { value: "100%", label: "Code & Domain Ownership" },
+      { value: "95+", label: "PageSpeed Target" },
+      { value: "2–4 Wks", label: "Typical Delivery" },
     ],
     mockupVariant: "fintech",
-    palette: ["#0A0F1A", "#141D2E", "#F2A900", "#F8FAFC"],
+    palette: ["#09090B", "#18181B", "#F2A900", "#FFFFFF"],
   },
   {
     slug: "atelier-solara",
     badge: "Studio Concept",
-    title: "Atelier Solara — Specialty Coffee D2C Flagship & Paid Social Kit",
-    category: "Brand Direction + Storefront UX + Paid Social",
-    industry: "Consumer Goods & Hospitality",
-    timeline: "3-Week Sprint Spec",
+    title: "Brand Identity, Logos & Social Kits",
+    category: "Brand Design + Visual Systems",
+    industry: "Identity & Design Systems",
+    timeline: "1–2 Week Sprint",
     tagline:
-      "Tactile packaging hierarchy, thumb-first mobile product storytelling, and cohesive Meta ad creative for modern D2C brands.",
+      "Sharp logos, color systems, banners, and promotional flyers that make your business look established from day one.",
     summary:
-      "A flagship consumer brand exploration aligning packaging typography, high-contrast mobile product cards, and scroll-stopping Reels creative into a single unified purchase journey.",
+      "If your logo looks blurry, your Instagram banners don't match your website, and your flyers look like reused Canva templates, people assume your service is average too. We fix your entire visual identity cleanly.",
     challenge:
-      "Direct-to-consumer brands frequently experience steep drop-offs between social ads and product pages when visual tone breaks, subscription benefits feel buried, and mobile product pages lag on cellular connections.",
+      "Businesses often piece together random logos, clashing colors, and unreadable text graphics that hurt trust before a customer even reads their offer.",
     approach:
-      "We designed a warm, high-contrast editorial system where the Meta ad visual language flows seamlessly into a fast mobile storefront—leading with clear tasting notes, transparent subscription savings, and one-thumb cart actions.",
+      "We design one crisp geometric brand mark, pair it with high-contrast colors and readable fonts, and hand over print-sharp PNGs, vector files, social banners, and flyer templates.",
     disciplineBreakdown: {
       design:
-        "Warm espresso and oat-alabaster palette, crisp editorial typography, custom tin/packaging visual hierarchy, and thumb-zone mobile commerce ergonomics.",
+        "Original logo mark, disciplined color system, crisp vector outlines (no blurry font fallbacks), and clean social banners.",
       marketing:
-        "Three distinct Meta Reels & Stories creative hooks (origin craft, freshness guarantee, subscription savings) mapped directly to matching landing copy.",
+        "Visual hierarchy built for real phone screens so your flyers and social profiles read clearly in 2 seconds.",
       engineering:
-        "Image-optimized storefront shell engineered for cellular speed, instant variant switching, and clean AddToCart + Purchase Conversions API instrumentation.",
+        "Proper favicons, 1200x630 social link previews (OG cards), and clean brand assets ready for web and print.",
     },
     deliverables: [
-      "Packaging & Editorial Brand System",
-      "Mobile-First Product & Subscription UX",
-      "Meta Reels & Carousel Ad Creative Kit",
-      "Conversions API & Checkout Event Spec",
+      "Original logo mark & wordmark (SVG + 4x PNG)",
+      "Color palette & typography guidelines",
+      "LinkedIn, X, Instagram & YouTube banners",
+      "Promotional flyers & social templates",
     ],
     metrics: [
-      { value: "98/100", label: "Mobile Storefront Speed Target" },
-      { value: "< 1.1s", label: "Cellular Product Page Load" },
-      { value: "WCAG AA+", label: "Contrast Across Light & Dark UI" },
-      { value: "4 Formats", label: "Unified Web, Packaging & Ad Kit" },
+      { value: "4x HD", label: "Crisp Vector & PNG Exports" },
+      { value: "1–2 Wks", label: "Full Identity Turnaround" },
+      { value: "All Sizes", label: "Social, Web & Print Ready" },
+      { value: "Zero", label: "Generic Recycled Templates" },
     ],
     mockupVariant: "commerce",
-    palette: ["#1B130F", "#FAF6F0", "#D96B27", "#786457"],
+    palette: ["#09090B", "#F2A900", "#FFFFFF", "#3F3F46"],
   },
   {
     slug: "meridian-health",
     badge: "Studio Concept",
-    title: "Meridian Health — Private Clinic Brand & Patient Booking Engine",
-    category: "UI/UX Design + Conversion Site + Local & AI Search",
-    industry: "Private Healthcare & Diagnostics",
-    timeline: "3-Week Sprint Spec",
+    title: "AI Product Commercials & Motion Video Ads",
+    category: "AI Video + Motion Graphics + Paid Ads",
+    industry: "Video Ads & Campaigns",
+    timeline: "72-Hour Turnaround",
     tagline:
-      "Calm clinical authority paired with a guided 3-step appointment booking experience and structured local discovery.",
+      "15-second studio-style product commercials and kinetic motion ads built to stop the scroll on Reels, TikTok, and Meta Ads.",
     summary:
-      "Built to illustrate how modern clinics and high-trust advisory practices replace cluttered directories and phone-only booking with serene visual clarity and measurable patient acquisition.",
+      "Traditional studio shoots cost thousands and take weeks. Using your existing product photos or app UI, we produce sharp AI commercials and clean motion-graphics reels with punchy hooks and tight sound design.",
     challenge:
-      "Private healthcare and specialist practices often rely on outdated websites that fail to reassure first-time patients, hide appointment availability, and miss high-intent Google and AI-assistant searches.",
+      "Running boring static product photos on Meta or TikTok burns your ad budget fast—people scroll straight past static ads in half a second.",
     approach:
-      "We combined serene botanical-slate visual restraint with an immediate 3-step booking intake right in the hero, transparent clinician cues, and clean structured data so both search engines and patients get answers instantly.",
+      "We pair strong 3-second opening hooks with cinematic product shots or crisp motion typography, master the audio cleanly, and deliver multiple hook variations ready to test in your ad campaigns.",
     disciplineBreakdown: {
       design:
-        "Calm porcelain and deep-slate palette with accessible typography, reassuring clinician profiles, and a zero-clutter patient intake card.",
+        "Cinematic lighting direction, clean kinetic typography overlaid cleanly (zero garbled AI text), and safe-zone mobile framing.",
       marketing:
-        "High-intent Google Search campaign structure targeting treatment-ready queries, paired with clear trust signals and fast callback expectations.",
+        "Three distinct scroll-stopping ad angles per offer so you can test which hook brings the cheapest clicks and leads.",
       engineering:
-        "Accessible, keyboard-navigable booking flow with structured MedicalClinic & FAQ schema, fast mobile performance, and verified lead-source attribution.",
+        "Delivered in 9:16 vertical (Reels/TikTok/Shorts) and 1:1 feed formats, mastered to -14 LUFS loudness standards.",
     },
     deliverables: [
-      "Calm Clinical Identity & Visual Hierarchy",
-      "3-Step Guided Patient Booking Interface",
-      "Google Search Campaign & Landing Architecture",
-      "Local SEO & AI Search Structured Schema",
+      "3 distinct 15s AI or Motion Video Ads",
+      "Multiple 3-second opening hook variations",
+      "9:16 vertical + 1:1 feed formats",
+      "Crisp captions & mastered sound design",
     ],
     metrics: [
-      { value: "99/100", label: "Accessibility & Speed Target" },
-      { value: "< 1.1s", label: "Mobile First Paint Target" },
-      { value: "3-Step", label: "Guided Appointment Intake Flow" },
-      { value: "100%", label: "Tracked Call & Form Attribution" },
+      { value: "72 Hrs", label: "Starter Pack Delivery" },
+      { value: "3 Hooks", label: "Scroll-Stopping Variations" },
+      { value: "9:16 + 1:1", label: "Reels, TikTok & Feed Ready" },
+      { value: "-14 LUFS", label: "Broadcast Audio Mastering" },
     ],
     mockupVariant: "clinic",
-    palette: ["#0E1715", "#F4F6F4", "#2A6F5B", "#C89B3C"],
+    palette: ["#09090B", "#18181B", "#F2A900", "#E4E4E7"],
   },
 ];
 
 export const STUDIO_PROCESS: StudioProcessStep[] = [
   {
     step: "01",
-    phase: "Days 1–4",
-    title: "Audit & Action Plan",
+    phase: "Days 1–2",
+    title: "Brief & Clear Plan",
     detail:
-      "Marvellous and Timothy review your brand, website speed, and ad funnel together—delivering one clear roadmap before any design, video, or code work begins.",
+      "You tell us what you need on our Contact page. Marvellous and Timothy reply within 24 hours with a fixed scope, clear price, and exact timeline.",
   },
   {
     step: "02",
-    phase: "Weeks 1–2",
-    title: "Brand, Copy & AI Promo Videos",
+    phase: "Week 1",
+    title: "Design, Copy & Video",
     detail:
-      "Both founders build your visual identity, plain-English offer copy, ad hooks, and AI promo videos in parallel so every customer touchpoint matches.",
+      "We design your visuals, write plain-English copy that sells clearly, and produce your AI or motion video ads so everything matches.",
   },
   {
     step: "03",
-    phase: "Weeks 2–4",
-    title: "Website, Tracking & Search",
+    phase: "Weeks 2–3",
+    title: "Build, Speed & Tracking",
     detail:
-      "We build your custom Next.js website or landing page, tune mobile speed, verify Meta and Google conversion tracking, and set up Google and AI search.",
+      "We build your fast website or landing page, test it on real mobile phones, and wire Google SEO, AI search, and ad tracking.",
   },
   {
     step: "04",
-    phase: "Launch & Scale",
-    title: "Go Live & Grow Leads",
+    phase: "Launch",
+    title: "Go Live & Full Handover",
     detail:
-      "We launch smoothly and hand over full ownership of every file—then optionally stay on to manage your paid ads, produce fresh AI promo videos, and lift conversion rates.",
+      "We launch cleanly and hand over 100% ownership of your code, design files, videos, and ad accounts—plus optional ongoing ad management.",
   },
 ];
 
 export const STUDIO_FAQS: StudioFaq[] = [
   {
-    q: "How is Brandsor different from a traditional agency or solo freelancers?",
-    a: "Instead of managing separate freelancers or paying for layers of account managers, you work directly with both founders: Marvellous Adepoju (Web Engineering, Brand/UI Design & AI Video) and Timothy Ajayi (Digital Marketing, Strategy & Paid Ads). Your brand, website, AI promo videos, and paid ads are built together from day one.",
+    q: "How is Brandsor different from hiring random freelancers?",
+    a: "You work directly with both founders—Marvellous Adepoju (Web Engineering, Brand Design & Video) and Timothy Ajayi (Digital Marketing & Paid Ads). Your website, brand look, video ads, and ad campaigns are built together so nothing clashes or gets delayed.",
   },
   {
-    q: "What do I actually get in the Free 3-Minute Video Teardown?",
-    a: "Send us your website, landing page, or active ad link. Within 48 hours, Marvellous and Timothy record a short, custom video walking through the top three design, messaging, video, or speed fixes that can lift buyer trust and leads—yours to keep with zero obligation.",
+    q: "How do I start a project with Brandsor?",
+    a: "Click 'Start a Project' and fill out the 60-second brief on our Contact page (or email hello@brandsor.xyz). We reply within 24 business hours with a clear plan, fixed price, and delivery timeline.",
   },
   {
-    q: "Do you work with businesses outside your time zone?",
-    a: "Yes. Brandsor is a global remote studio working with founders and teams across North America, the UK, Europe, and Africa. We share clear async video updates alongside scheduled calls that fit your calendar.",
+    q: "Do you work with clients outside Nigeria?",
+    a: "Yes. Brandsor is a global remote studio working with founders and brands across Nigeria, the UK, the US, Canada, and Europe—with clear Naira (₦), USD ($), and GBP (£) billing.",
   },
   {
-    q: "How are projects scoped and priced?",
-    a: "Because an AI Video & Paid Ads Kit has a very different scope from a full Brand & Website Sprint or ongoing Growth Partner plan, we quote fixed proposals after reviewing your goals. Share a quick brief on our Contact page and we will reply within 24 business hours with clear deliverables, timeline, and pricing.",
+    q: "How does payment work?",
+    a: "Simple 50 / 50 split: 50% upfront deposit locks your sprint slot and starts work, and the final 50% is paid upon final approval before full handover.",
   },
   {
-    q: "Do we keep full ownership of our website, videos, design files, and ad accounts?",
-    a: "Always. Once completed, 100% of your website source code, domain setup, brand design files, AI promo videos, and advertising accounts belong directly to your business.",
+    q: "Do we keep full ownership of everything you build?",
+    a: "Always. Once settled, 100% of your website code, domain setup, brand design files, video ads, and ad accounts belong directly to your business.",
   },
 ];
 

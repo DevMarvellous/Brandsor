@@ -19,8 +19,8 @@ export default function Footer() {
             </Link>
 
             <p className="text-base leading-relaxed text-zinc-300 max-w-sm">
-              A founder-led global remote digital studio uniting Brand &amp; UI Design, Custom Fast
-              Websites, AI Promo Videos, and Paid Ads under one roof.
+              A two-founder digital studio building brand identities, fast custom websites, AI &amp;
+              motion video ads, and paid campaigns.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -67,23 +67,23 @@ export default function Footer() {
 
           {/* Conversion Column */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="font-display text-base font-bold text-white">Start Here</h3>
+            <h3 className="font-display text-base font-bold text-white">Work With Us</h3>
             <ul className="space-y-3.5 text-base text-zinc-300">
               <li>
                 <Link
-                  href="/teardown"
+                  href="/contact"
                   className="inline-flex items-center gap-1.5 text-signal hover:text-white font-semibold transition-colors"
                 >
-                  Free 3-Min Video Teardown
+                  Start a Project (60-Sec Brief)
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/services"
                   className="inline-flex items-center gap-1.5 hover:text-signal transition-colors"
                 >
-                  Start a Project (60-Sec Brief)
+                  View All Services
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </li>

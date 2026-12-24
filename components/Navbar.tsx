@@ -57,10 +57,10 @@ export default function Navbar() {
           {/* Desktop Primary Conversion CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <Link
-              href="/teardown"
+              href="/contact"
               className="group inline-flex items-center gap-1.5 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
             >
-              Free 3-Min Teardown
+              Start a Project
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
@@ -108,11 +108,11 @@ export default function Navbar() {
 
             <div className="pt-5 mt-3 border-t border-white/10">
               <Link
-                href="/teardown"
+                href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-4 text-base font-bold transition-colors"
               >
-                Free 3-Min Teardown
+                Start a Project
                 <ArrowUpRight className="w-5 h-5" />
               </Link>
             </div>
