@@ -321,21 +321,20 @@ export default function ConceptDetailPage({
             <div className="rounded-[28px] border border-white/15 bg-surface-dark p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-3.5">
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white leading-tight">
-                  Start with a free 3-minute teardown or scope your sprint directly.
+                  Want this level of execution for your brand?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Whether you want Marvellous and Timothy to review your current website first or
-                  jump straight into a focused build, you get direct founder access from day one.
+                  Send a quick 60-second brief and the Brandsor team will reply within 24 hours
+                  with clear deliverables, timeline, and fixed pricing.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
-                  href="/teardown"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
+                  href="/contact"
+                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
                 >
-                  <PlayCircle className="w-4 h-4 shrink-0" />
-                  Request Free 3-Min Teardown
+                  Start a Project
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link

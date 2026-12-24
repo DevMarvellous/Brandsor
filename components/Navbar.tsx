@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import BrandMark from "./BrandMark";
@@ -9,31 +9,48 @@ import BrandMark from "./BrandMark";
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/#pod", label: "Founders" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#process", label: "Process" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   return (
     <>
-      <header className="w-full sticky top-0 z-50 border-b border-white/10 bg-obsidian">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-5xl mx-auto flex items-center justify-between gap-3 rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 liquid-glass-dark ${
+            scrolled ? "liquid-glass-dark-scrolled" : ""
+          }`}
+        >
+          {/* Brand */}
           <Link
             href="/"
-            className="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-xl"
+            className="flex items-center gap-2.5 shrink-0 group rounded-full pl-1 pr-2 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <BrandMark className="w-10 h-10 transition-transform duration-200 group-hover:scale-[1.04]" />
-            <span className="font-display font-extrabold text-xl tracking-tight text-white">
+            <BrandMark className="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:scale-[1.04]" />
+            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
               Brandsor
             </span>
           </Link>
 
-          {/* Desktop 4-Link Navigation */}
-          <nav className="hidden md:flex items-center gap-9" aria-label="Main navigation">
+          {/* Desktop Centered Links */}
+          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const isHash = item.href.startsWith("/#");
               const active =
@@ -44,8 +61,8 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-md px-1 py-0.5 ${
-                    active ? "text-signal font-semibold" : "text-zinc-200 hover:text-white"
+                  className={`text-sm font-medium transition-colors rounded-full px-2.5 py-1.5 ${
+                    active ? "text-white font-semibold bg-white/10" : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -54,25 +71,32 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Primary Conversion CTA */}
+          {/* Desktop Solid-White Displace CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-5 py-2.5 text-sm font-bold transition-colors duration-200"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
-          {/* Mobile Hamburger Trigger */}
-          <div className="flex md:hidden items-center">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1 rounded-full bg-white text-obsidian px-3.5 py-2 text-xs font-bold min-h-[38px]"
+            >
+              Start
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/15 bg-surface-dark text-white hover:border-signal/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-white/15 bg-white/10 text-white active:scale-95 transition-transform"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -80,10 +104,16 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Liquid Glass Sheet */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[73px] bottom-0 z-40 bg-obsidian border-t border-white/10 px-5 py-6 overflow-y-auto">
-          <div className="flex flex-col gap-2">
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-sm pt-20 px-4 pb-6 flex flex-col justify-between"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <div
+            className="rounded-3xl p-4 liquid-glass-dark space-y-1.5"
+            onClick={(e) => e.stopPropagation()}
+          >
             {NAV_LINKS.map((item) => {
               const isHash = item.href.startsWith("/#");
               const active =
@@ -94,26 +124,26 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`min-h-[52px] flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-semibold transition-colors ${
+                  className={`min-h-[50px] flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${
                     active
-                      ? "bg-signal/15 text-signal border border-signal/30"
-                      : "text-zinc-100 hover:bg-white/[0.06]"
+                      ? "bg-white/15 text-white"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight className="w-5 h-5 opacity-60" />
+                  <ArrowUpRight className="w-4 h-4 opacity-70" />
                 </Link>
               );
             })}
 
-            <div className="pt-5 mt-3 border-t border-white/10">
+            <div className="pt-3 mt-2 border-t border-white/12">
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-6 py-4 text-base font-bold transition-colors"
+                className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-obsidian px-5 py-3 text-base font-bold"
               >
                 Start a Project
-                <ArrowUpRight className="w-5 h-5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

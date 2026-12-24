@@ -16,14 +16,14 @@ import { STUDIO_CONTACT } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Share a 60-second project brief with Brandsor founders Marvellous Adepoju and Timothy Ajayi for brand design, custom websites, AI promo videos, paid ads, and Google & AI search.",
+    "Share a 60-second project brief with Brandsor for brand design, custom websites, AI & motion video ads, paid ads, and Google & AI search.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Start a Project | Brandsor",
     description:
-      "Scope your next brand, website, AI promo video, or paid ads project directly with Brandsor's co-founders.",
+      "Scope your next brand, website, video ad, or paid ads project directly with Brandsor.",
     url: "https://brandsor.xyz/contact",
     images: [
       {
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
 const NEXT_STEPS = [
   {
     step: "1",
-    title: "Both Founders Review Your Brief",
+    title: "Studio Review of Your Brief",
     detail:
-      "Marvellous and Timothy inspect your current brand, website, and acquisition goals together.",
+      "Our team inspects your current brand, website, and growth goals together.",
   },
   {
     step: "2",
@@ -71,7 +71,7 @@ export default function ContactPage() {
       <main className="flex-1">
         {/* 1. DARK OBSIDIAN HEADER */}
         <section className="bg-obsidian text-white border-b border-white/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-14 sm:pt-20 sm:pb-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-14 sm:pt-32 sm:pb-16">
             <div className="max-w-3xl space-y-5">
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] tracking-tight leading-[1.06] text-white">
                 Tell us what you are building.
@@ -79,8 +79,8 @@ export default function ContactPage() {
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
                 Pick what you need and drop a few lines about your goals. You will hear directly
-                from co-founders Marvellous Adepoju and Timothy Ajayi—never an outsourced sales
-                rep—{STUDIO_CONTACT.responseTime.toLowerCase()}.
+                from the Brandsor team—never an outsourced sales rep—
+                {STUDIO_CONTACT.responseTime.toLowerCase()}.
               </p>
             </div>
           </div>
@@ -106,8 +106,8 @@ export default function ContactPage() {
                       Prefer email over a form?
                     </h2>
                     <p className="text-base leading-relaxed text-zinc-300">
-                      Send your deck, URL, or Loom directly to our inbox and both founders will
-                      review it together.
+                      Send your deck, URL, or brief directly to our inbox and our team will review
+                      it right away.
                     </p>
                   </div>
 
@@ -153,7 +153,7 @@ export default function ContactPage() {
                         <div className="min-w-0">
                           <p className="text-sm text-zinc-400">Who replies</p>
                           <p className="text-base font-semibold text-white">
-                            Marvellous Adepoju &amp; Timothy Ajayi
+                            Brandsor Studio Team
                           </p>
                         </div>
                       </div>

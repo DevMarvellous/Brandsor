@@ -174,8 +174,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                 </p>
                 <div className="pt-4 border-t border-black/10 space-y-2 text-sm text-zinc-700">
                   <p>
-                    <strong className="text-obsidian">Founders executing:</strong> Marvellous
-                    Adepoju &amp; Timothy Ajayi
+                    <strong className="text-obsidian">Delivery team:</strong> Brandsor Digital Studio
                   </p>
                   <p>
                     <strong className="text-obsidian">Availability:</strong> Global Remote ·

@@ -290,7 +290,7 @@ export const STUDIO_PROCESS: StudioProcessStep[] = [
     phase: "Days 1–2",
     title: "Brief & Clear Plan",
     detail:
-      "You tell us what you need on our Contact page. Marvellous and Timothy reply within 24 hours with a fixed scope, clear price, and exact timeline.",
+      "You tell us what you need on our Contact page. The Brandsor team replies within 24 hours with a fixed scope, clear price, and exact timeline.",
   },
   {
     step: "02",
@@ -318,7 +318,7 @@ export const STUDIO_PROCESS: StudioProcessStep[] = [
 export const STUDIO_FAQS: StudioFaq[] = [
   {
     q: "How is Brandsor different from hiring random freelancers?",
-    a: "You work directly with both founders—Marvellous Adepoju (Web Engineering, Brand Design & Video) and Timothy Ajayi (Digital Marketing & Paid Ads). Your website, brand look, video ads, and ad campaigns are built together so nothing clashes or gets delayed.",
+    a: "You work directly with one cohesive studio team handling web engineering, brand design, AI & motion video ads, and paid campaigns together—so nothing clashes, gets lost in translation, or gets delayed.",
   },
   {
     q: "How do I start a project with Brandsor?",

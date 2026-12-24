@@ -195,7 +195,7 @@ export default function ContactForm() {
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
-          Marvellous and Timothy will review your scope (
+          The Brandsor team will review your scope (
           <span className="font-semibold text-obsidian">{selectedScopes.join(", ")}</span>) and
           reply to <span className="font-semibold text-obsidian">{email}</span> within 24 business
           hours with concrete next steps and a clear project plan.
@@ -493,7 +493,7 @@ export default function ContactForm() {
       </button>
 
       <p className="text-xs text-center text-zinc-600 leading-relaxed">
-        Direct reply from Marvellous &amp; Timothy within 24 business hours with a fixed-scope proposal.
+        Direct reply from Brandsor within 24 business hours with a fixed-scope proposal.
       </p>
     </form>
   );

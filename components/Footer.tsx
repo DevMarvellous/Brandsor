@@ -6,73 +6,73 @@ import { STUDIO_CONTACT } from "@/lib/agency-data";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-obsidian text-white border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+    <footer className="w-full bg-[#09090B] text-white border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-5 py-14 sm:px-8 sm:py-18">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
-          <div className="md:col-span-5 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3 group">
-              <BrandMark className="w-10 h-10" />
+          <div className="md:col-span-5 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <BrandMark className="w-9 h-9" />
               <span className="font-display font-extrabold text-xl tracking-tight text-white">
                 Brandsor
               </span>
             </Link>
 
-            <p className="text-base leading-relaxed text-zinc-300 max-w-sm">
-              A two-founder digital studio building brand identities, fast custom websites, AI &amp;
-              motion video ads, and paid campaigns.
+            <p className="text-sm sm:text-base leading-relaxed text-zinc-400 max-w-sm">
+              Digital studio building brand identities, fast custom websites, AI &amp; motion video
+              ads, and paid campaigns.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={`mailto:${STUDIO_CONTACT.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-surface-dark px-5 py-2.5 text-sm font-medium text-white hover:border-signal hover:text-signal transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white hover:border-white/40 transition-colors"
               >
                 <Mail className="w-4 h-4 text-signal" />
                 {STUDIO_CONTACT.email}
               </a>
-              <span className="inline-flex items-center gap-1.5 font-mono text-sm text-zinc-300">
-                <Globe className="w-4 h-4 text-zinc-400" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400">
+                <Globe className="w-3.5 h-3.5" />
                 Global Remote
               </span>
             </div>
           </div>
 
           {/* Studio Links */}
-          <div className="md:col-span-3 space-y-4">
-            <h3 className="font-display text-base font-bold text-white">Studio</h3>
-            <ul className="space-y-3.5 text-base text-zinc-300">
+          <div className="md:col-span-3 space-y-3.5">
+            <h3 className="font-display text-sm font-bold text-white">Studio</h3>
+            <ul className="space-y-3 text-sm sm:text-base text-zinc-400">
               <li>
-                <Link href="/services" className="hover:text-signal transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="hover:text-signal transition-colors">
-                  Selected Work
+                <Link href="/work" className="hover:text-white transition-colors">
+                  Work
                 </Link>
               </li>
               <li>
-                <Link href="/#pod" className="hover:text-signal transition-colors">
-                  Founders
+                <Link href="/#process" className="hover:text-white transition-colors">
+                  Process
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-signal transition-colors">
-                  Questions
+                <Link href="/#faq" className="hover:text-white transition-colors">
+                  FAQ
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Conversion Column */}
-          <div className="md:col-span-4 space-y-4">
-            <h3 className="font-display text-base font-bold text-white">Work With Us</h3>
-            <ul className="space-y-3.5 text-base text-zinc-300">
+          {/* Action Column */}
+          <div className="md:col-span-4 space-y-3.5">
+            <h3 className="font-display text-sm font-bold text-white">Work With Us</h3>
+            <ul className="space-y-3 text-sm sm:text-base text-zinc-300">
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-signal hover:text-white font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 text-white hover:text-signal font-semibold transition-colors"
                 >
                   Start a Project (60-Sec Brief)
                   <ArrowUpRight className="w-4 h-4" />
@@ -81,30 +81,27 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-1.5 hover:text-signal transition-colors"
+                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
-                  View All Services
+                  Explore All Services
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </li>
             </ul>
-            <p className="text-sm text-zinc-400 leading-relaxed pt-1">
-              Direct replies from founders Marvellous &amp; Timothy{" "}
-              {STUDIO_CONTACT.responseTime.toLowerCase()}.
+            <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed pt-1">
+              Direct studio replies {STUDIO_CONTACT.responseTime.toLowerCase()}.
             </p>
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-400">
-            <p>
-              © {new Date().getFullYear()} Brandsor ({STUDIO_CONTACT.domain}). All rights reserved.
-            </p>
+        <div className="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-zinc-500">
+            <p>© {new Date().getFullYear()} Brandsor. All rights reserved.</p>
             <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy Policy
+              Privacy
             </Link>
             <Link href="/terms" className="hover:text-white transition-colors">
-              Terms of Service
+              Terms
             </Link>
           </div>
           <SocialIcons />

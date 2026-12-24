@@ -17,14 +17,14 @@ import { STUDIO_CONCEPTS } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "Craft & Studio Concepts",
   description:
-    "Explore Brandsor's gallery of studio concepts, conversion interfaces, brand systems, and paid acquisition blueprints built by co-founders Marvellous Adepoju and Timothy Ajayi.",
+    "Explore Brandsor's selected work across fast websites, brand identity systems, AI & motion video ads, and paid campaigns.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
     title: "Craft & Studio Concepts | Brandsor",
     description:
-      "Interfaces, brand systems, and paid acquisition funnels engineered by Brandsor co-founders Marvellous Adepoju and Timothy Ajayi.",
+      "Fast websites, brand systems, video ads, and paid campaigns engineered by Brandsor.",
     url: "https://brandsor.xyz/work",
     images: [
       {
@@ -69,16 +69,15 @@ export default function WorkPage() {
       <main className="flex-1">
         {/* 1. EDITORIAL DARK HEADER */}
         <section className="bg-obsidian text-white border-b border-white/[0.08]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
             <div className="max-w-3xl space-y-5">
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06] text-white">
-                Craft &amp; Studio Concepts
+                Selected Work &amp; Capabilities
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
-                Interactive product surfaces, brand direction, and paid acquisition blueprints
-                demonstrating how Marvellous and Timothy build cohesive websites and growth systems
-                from the ground up.
+                Clean websites, brand identity systems, and AI &amp; motion video ad frameworks
+                built by Brandsor from the ground up.
               </p>
             </div>
 
@@ -217,22 +216,20 @@ export default function WorkPage() {
             <div className="rounded-[28px] border border-white/15 bg-surface-dark p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-4">
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-white">
-                  Want this level of clarity applied to your own site and funnel?
+                  Ready to build something sharp for your business?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Send us your website or active ad URL. Marvellous and Timothy will record a
-                  tailored 3-minute walkthrough pinpointing the highest-leverage design, messaging,
-                  video, and speed improvements to ship first.
+                  Share a 60-second brief on what you want to launch. Our team replies within 24
+                  hours with a clear scope, timeline, and fixed quote.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
-                  href="/teardown"
-                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-signal hover:bg-signal-hover text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+                  href="/contact"
+                  className="group min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-zinc-100 text-obsidian px-7 py-3.5 text-sm font-bold transition-colors duration-200 whitespace-nowrap"
                 >
-                  <PlayCircle className="w-4 h-4 shrink-0" />
-                  Request Free 3-Min Teardown
+                  Start a Project
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
