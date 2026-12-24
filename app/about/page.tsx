@@ -9,7 +9,7 @@ import { STUDIO_CONTACT, STUDIO_POD } from "@/lib/agency-data";
 export const metadata: Metadata = {
   title: "About & Team",
   description:
-    "Meet the team behind Brandsor — a two-founder global remote digital studio building brand identities, fast custom websites, AI & motion video ads, and paid campaigns.",
+    "Meet the two founders behind Brandsor, a remote studio for brand design, fast websites, AI and motion video ads, and paid campaigns.",
   alternates: {
     canonical: "/about",
   },

@@ -9,7 +9,7 @@ import { BRANDSOR_SERVICES } from "@/lib/services-seo";
 export const metadata: Metadata = {
   title: "Services — Custom Websites, Brand Design, AI Promo Videos & Paid Ads",
   description:
-    "Explore Brandsor's four core capabilities: custom fast websites & SEO, brand identity & UI design, AI promo videos, and Meta & Google paid acquisition funnels.",
+    "Four services in one studio: fast custom websites and SEO, brand and UI design, AI promo videos, and Meta and Google paid ads.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Brandsor Services — Websites, Brand Design, AI Video & Paid Ads",

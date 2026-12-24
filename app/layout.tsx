@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Brandsor",
   },
   description:
-    "Brandsor is a founder-led global remote digital studio uniting brand design, fast custom websites, AI promo video production, and Meta & Google paid ads under one roof.",
+    "Brandsor is a digital studio for brand design, fast custom websites, AI promo videos, and Meta and Google ads. One team, one plan, clear results.",
   keywords: [
     "Brandsor",
     "global remote digital studio",

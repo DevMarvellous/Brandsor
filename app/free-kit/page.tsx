@@ -7,7 +7,7 @@ import FreeKitClient from "@/components/FreeKitClient";
 export const metadata: Metadata = {
   title: "Free Ad & Website Leak Grader + 15 Video Ad Hooks",
   description:
-    "Grade your website and paid ads in 60 seconds with Brandsor's free interactive Leak Grader, and copy 15 proven 3-second video ad hooks for e-commerce, SaaS, and service brands.",
+    "Free tool: score your website and ads in 60 seconds, then copy 15 proven 3-second video ad hooks. No login needed.",
   alternates: { canonical: "/free-kit" },
   openGraph: {
     title: "Free Ad & Website Leak Grader + 15 Video Ad Hooks | Brandsor",
