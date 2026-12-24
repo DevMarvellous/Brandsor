@@ -115,7 +115,10 @@ export default function AboutPage() {
                 <span className="text-[#F2A900]">four disconnected freelancers.</span>
               </h1>
 
-              <p className="text-base sm:text-xl leading-relaxed text-zinc-300 max-w-2xl">
+              <p className="text-base leading-relaxed text-zinc-300 sm:hidden">
+                Brand design, fast websites, AI video ads, and paid ads under one team.
+              </p>
+              <p className="hidden sm:block text-base sm:text-lg lg:text-xl leading-relaxed text-zinc-300 max-w-2xl">
                 Most growing businesses hire one person for a logo, another for a website, another
                 for video ads, and a fourth for paid campaigns—and nothing matches. Brandsor brings
                 all four disciplines under one focused team.
@@ -134,7 +137,7 @@ export default function AboutPage() {
               >
                 Meet the team behind Brandsor.
               </h2>
-              <p className="mt-3 text-base sm:text-lg text-[#424245]">
+              <p className="mt-3 hidden sm:block text-base sm:text-lg text-[#424245]">
                 No account-manager middlemen. You work directly with the people designing your
                 brand, engineering your website, producing your video ads, and managing your
                 campaigns.

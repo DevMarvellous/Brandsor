@@ -29,8 +29,8 @@ export default function HeroMotionBackdrop() {
     let active = false;
 
     const animate = () => {
-      curX += (targetX - curX) * 0.1;
-      curY += (targetY - curY) * 0.1;
+      curX += (targetX - curX) * 0.55;
+      curY += (targetY - curY) * 0.55;
       spotlight.style.transform = `translate3d(${(curX - 280).toFixed(1)}px, ${(
         curY - 280
       ).toFixed(1)}px, 0)`;

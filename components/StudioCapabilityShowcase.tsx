@@ -156,7 +156,7 @@ export default function StudioCapabilityShowcase() {
               {current.headline}
             </h3>
 
-            <p className="text-base sm:text-lg leading-[1.7] text-[#424245]">
+            <p className="hidden sm:block text-base sm:text-lg leading-[1.7] text-[#424245]">
               {current.summary}
             </p>
 
@@ -182,7 +182,7 @@ export default function StudioCapabilityShowcase() {
               </Link>
               <Link
                 href="/services"
-                className="apple-btn-soft-light min-h-[48px] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
+                className="apple-btn-soft-light hidden sm:inline-flex min-h-[48px] items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
               >
                 See all services
               </Link>
@@ -210,7 +210,7 @@ export default function StudioCapabilityShowcase() {
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-black/[0.08] text-xs text-zinc-600 leading-relaxed">
+            <div className="hidden sm:block pt-4 border-t border-black/[0.08] text-xs text-zinc-600 leading-relaxed">
               Fixed scope upfront · 50% deposit to start · 100% ownership on delivery.
             </div>
           </div>

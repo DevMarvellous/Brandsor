@@ -79,7 +79,10 @@ export default function ServicesIndexPage() {
               Four core services built to work as{" "}
               <span className="text-[#F2A900]">one growth system.</span>
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-zinc-200 leading-relaxed max-w-2xl">
+            <p className="mt-4 text-base text-zinc-300 leading-relaxed sm:hidden">
+              Brand design, fast websites, AI promo videos, and paid ads under one studio.
+            </p>
+            <p className="mt-6 hidden sm:block text-lg sm:text-xl text-zinc-200 leading-relaxed max-w-2xl">
               Brandsor combines brand design, custom web engineering, AI &amp; motion promo videos,
               and paid ads inside one studio—so your brand looks sharp, loads fast, and brings in
               measurable leads.
@@ -109,7 +112,10 @@ export default function ServicesIndexPage() {
                       {service.shortTitle}
                     </h2>
 
-                    <p className="text-base text-zinc-600 leading-relaxed">
+                    <p className="text-sm text-zinc-600 leading-relaxed sm:hidden">
+                      {service.aeoAnswer.split(". ")[0]}.
+                    </p>
+                    <p className="hidden sm:block text-base text-zinc-600 leading-relaxed">
                       {service.aeoAnswer}
                     </p>
                   </div>

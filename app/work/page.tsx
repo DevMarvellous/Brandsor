@@ -76,7 +76,10 @@ export default function WorkPage() {
                 Selected Work &amp; <span className="text-[#F2A900]">Capabilities.</span>
               </h1>
 
-              <p className="text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
+              <p className="text-base leading-relaxed text-zinc-300 sm:hidden">
+                Websites, brand systems, and AI video ad frameworks built by Brandsor.
+              </p>
+              <p className="hidden sm:block text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
                 Clean websites, brand identity systems, and AI &amp; motion video ad frameworks
                 built by Brandsor from the ground up.
               </p>
@@ -149,13 +152,16 @@ export default function WorkPage() {
                           </Link>
                         </h2>
 
-                        <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+                        <p className="text-sm leading-relaxed text-zinc-600 sm:hidden">
+                          {concept.tagline}
+                        </p>
+                        <p className="hidden sm:block text-sm sm:text-[15px] leading-relaxed text-zinc-600">
                           {concept.summary}
                         </p>
                       </div>
 
-                      {/* Concrete Deliverables */}
-                      <div className="pt-5 border-t border-black/[0.08] space-y-3">
+                      {/* Concrete Deliverables (desktop/tablet; concise on mobile) */}
+                      <div className="hidden sm:block pt-5 border-t border-black/[0.08] space-y-3">
                         <p className="font-mono text-xs font-medium text-zinc-600">
                           Technical &amp; marketing deliverables
                         </p>

@@ -58,7 +58,11 @@ export default function HomePage() {
                 <span className="text-[#F2A900]">that actually sell.</span>
               </h1>
 
-              <p className="mt-6 text-base sm:text-xl leading-relaxed text-zinc-300 max-w-2xl">
+              {/* Concise mobile line vs full desktop intro */}
+              <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:hidden">
+                Brand design, fast websites, AI video ads, and paid campaigns—built under one roof.
+              </p>
+              <p className="mt-6 hidden sm:block sm:text-xl leading-relaxed text-zinc-300 max-w-2xl">
                 Stop juggling four disconnected freelancers. Brandsor designs your identity, builds
                 your fast website, produces scroll-stopping AI &amp; motion video ads, and runs
                 tracked paid campaigns under one roof.
@@ -84,10 +88,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* VERVE-Style Hairline 4-Column Studio Metadata Bar */}
+          {/* VERVE-Style Hairline Studio Metadata Bar (2 items on mobile, 4 on desktop) */}
           <div className="relative z-10 border-t border-[#F2A900]/25 bg-black/35 backdrop-blur-xl">
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-xs sm:text-sm">
-              <div>
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-xs sm:text-sm">
+              <div className="hidden lg:block">
                 <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Studio</p>
                 <p className="mt-0.5 font-semibold text-white">Brandsor</p>
               </div>
@@ -95,7 +99,7 @@ export default function HomePage() {
                 <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Practice</p>
                 <p className="mt-0.5 font-semibold text-white">Brand · Web · Video · Ads</p>
               </div>
-              <div>
+              <div className="hidden lg:block">
                 <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Turnaround</p>
                 <p className="mt-0.5 font-semibold text-white">72h Videos · 2–4w Sites</p>
               </div>
@@ -128,15 +132,19 @@ export default function HomePage() {
 
             {/* Asymmetric 35 / 65 Editorial Statement */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-              <div className="lg:col-span-4">
+              <div className="hidden lg:block lg:col-span-4">
                 <p className="text-sm leading-relaxed text-[#6E6E73] max-w-xs">
                   Built for modern businesses that want one cohesive team instead of mismatched
                   templates, slow websites, and tired static ads.
                 </p>
               </div>
-              <div className="lg:col-span-8 space-y-6">
+              <div className="lg:col-span-8 space-y-5 sm:space-y-6">
+                <p className="font-display font-semibold text-2xl tracking-[-0.025em] leading-[1.2] text-[#1D1D1F] sm:hidden">
+                  Your brand, website, video ads, and paid campaigns—built together so nothing leaks
+                  customers.
+                </p>
                 <p
-                  className="font-display font-semibold tracking-[-0.025em] leading-[1.22] text-[#1D1D1F]"
+                  className="hidden sm:block font-display font-semibold tracking-[-0.025em] leading-[1.22] text-[#1D1D1F]"
                   style={{ fontSize: "clamp(1.5rem, 3.1vw, 2.25rem)" }}
                 >
                   Everything your customer sees—your brand look, your website speed, your video ads,
@@ -166,7 +174,7 @@ export default function HomePage() {
               >
                 Four disciplines. One standard.
               </h2>
-              <p className="mt-3 text-base sm:text-lg text-[#424245]">
+              <p className="mt-3 hidden sm:block text-base sm:text-lg text-[#424245]">
                 Tap any discipline below to see exactly what we build and how fast it ships.
               </p>
             </div>
@@ -186,7 +194,7 @@ export default function HomePage() {
                 >
                   Clear packages. Fixed scope from day one.
                 </h2>
-                <p className="mt-3 text-base sm:text-lg text-[#424245]">
+                <p className="mt-3 hidden sm:block text-base sm:text-lg text-[#424245]">
                   Every project ships with clear deliverables, simple 50/50 payment terms, and full
                   ownership in your hands.
                 </p>
@@ -224,9 +232,11 @@ export default function HomePage() {
                         {sprint.name}
                       </h3>
 
-                      <p className="text-base leading-relaxed text-[#424245]">{sprint.summary}</p>
+                      <p className="hidden sm:block text-base leading-relaxed text-[#424245]">
+                        {sprint.summary}
+                      </p>
 
-                      <p className="text-sm text-[#6E6E73] pt-1">
+                      <p className="hidden sm:block text-sm text-[#6E6E73] pt-1">
                         <strong className="text-[#1D1D1F]">Best for:</strong> {sprint.idealFor}
                       </p>
                     </div>
@@ -292,7 +302,10 @@ export default function HomePage() {
                   <h3 className="font-display font-bold text-xl tracking-tight text-[#1D1D1F]">
                     {item.title}
                   </h3>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#424245]">
+                  <p className="text-sm leading-relaxed text-[#424245] sm:hidden">
+                    {item.detail.split(". ")[0]}.
+                  </p>
+                  <p className="hidden sm:block text-base leading-relaxed text-[#424245]">
                     {item.detail}
                   </p>
                 </div>
@@ -312,7 +325,7 @@ export default function HomePage() {
                 >
                   Straight answers before we start.
                 </h2>
-                <p className="text-base leading-relaxed text-[#424245]">
+                <p className="hidden sm:block text-base leading-relaxed text-[#424245]">
                   Have a specific question about deliverables, timeline, or pricing?
                 </p>
                 <Link
@@ -350,7 +363,10 @@ export default function HomePage() {
                 >
                   Ready to build something sharp?
                 </h2>
-                <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+                <p className="text-sm leading-relaxed text-zinc-300 sm:hidden">
+                  Send a 60-second brief and get a fixed quote within 24 hours.
+                </p>
+                <p className="hidden sm:block text-base sm:text-lg leading-relaxed text-zinc-300">
                   Send a 60-second brief on what you want to launch. The Brandsor team replies
                   within 24 hours with a clear plan, timeline, and fixed quote.
                 </p>
