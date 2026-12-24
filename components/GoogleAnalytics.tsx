@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-const DEFAULT_GA_ID = "G-WZWE5KGXGL";
+const DEFAULT_GA_ID = "G-PHKPJDS76P";
 
 /**
  * Google Analytics 4 loader. The measurement ID is public by design.
