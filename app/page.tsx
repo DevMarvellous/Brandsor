@@ -85,25 +85,25 @@ export default function HomePage() {
           </div>
 
           {/* VERVE-Style Hairline 4-Column Studio Metadata Bar */}
-          <div className="relative z-10 border-t border-white/12 bg-black/30 backdrop-blur-md">
+          <div className="relative z-10 border-t border-[#F2A900]/25 bg-black/35 backdrop-blur-xl">
             <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-xs sm:text-sm">
               <div>
-                <p className="font-mono text-[11px] text-zinc-400">Studio</p>
+                <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Studio</p>
                 <p className="mt-0.5 font-semibold text-white">Brandsor</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] text-zinc-400">Practice</p>
+                <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Practice</p>
                 <p className="mt-0.5 font-semibold text-white">Brand · Web · Video · Ads</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] text-zinc-400">Turnaround</p>
+                <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Turnaround</p>
                 <p className="mt-0.5 font-semibold text-white">72h Videos · 2–4w Sites</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] text-zinc-400">Direct Contact</p>
+                <p className="font-mono text-[11px] font-semibold text-[#F2A900]">Direct Contact</p>
                 <a
                   href={`mailto:${STUDIO_CONTACT.email}`}
-                  className="mt-0.5 block font-semibold text-signal hover:underline truncate"
+                  className="mt-0.5 block font-semibold text-white hover:text-[#F2A900] transition-colors truncate"
                 >
                   {STUDIO_CONTACT.email}
                 </a>
@@ -145,7 +145,7 @@ export default function HomePage() {
                 <div>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 text-base font-bold text-[#1D1D1F] border-b border-[#1D1D1F] pb-1 hover:opacity-70 transition-opacity"
+                    className="apple-btn-signal inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold"
                   >
                     Tell us what you are building
                     <ArrowUpRight className="w-4 h-4" />
@@ -284,7 +284,9 @@ export default function HomePage() {
               {STUDIO_PROCESS.map((item, idx) => (
                 <div key={item.step} className="p-6 sm:p-7 space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold tabular-nums text-[#B45309]">Step {idx + 1}</span>
+                    <span className="rounded-full bg-[#F2A900]/18 px-2.5 py-0.5 font-bold tabular-nums text-[#9A6700]">
+                      Step {idx + 1}
+                    </span>
                     <span className="text-[#6E6E73] tabular-nums">{item.phase}</span>
                   </div>
                   <h3 className="font-display font-bold text-xl tracking-tight text-[#1D1D1F]">
@@ -329,9 +331,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. FINAL DIRECT CTA BAND */}
-        <section className="bg-[#09090B] text-white border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-18 sm:py-24">
+        {/* 7. FINAL DIRECT CTA BAND WITH AMBER LIQUID GLASS GLOW */}
+        <section className="relative overflow-hidden bg-[#09090B] text-white border-t border-[#F2A900]/25">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[600px] rounded-full blur-3xl opacity-35 brandsor-ribbon-a"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(242,169,0,0.48) 0%, transparent 72%)",
+            }}
+          />
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-18 sm:py-24">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="max-w-2xl space-y-4">
                 <h2

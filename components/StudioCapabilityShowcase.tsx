@@ -1,4 +1,4 @@
-okay push"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -125,13 +125,12 @@ export default function StudioCapabilityShowcase() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(cap.id)}
-                className={`min-h-[42px] rounded-full px-4 sm:px-5 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap inline-flex items-center gap-2 ${
+                className={`min-h-[42px] rounded-full px-4 sm:px-5 py-2 text-sm font-bold transition-all duration-200 whitespace-nowrap inline-flex items-center gap-2 ${
                   active
-                    ? "bg-white text-obsidian shadow-[0_1px_3px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]"
-                    : "text-zinc-600 hover:text-obsidian"
+                    ? "apple-btn-signal"
+                    : "text-zinc-700 hover:text-obsidian"
                 }`}
               >
-                {active && <span className="h-2 w-2 rounded-full bg-[#F2A900]" />}
                 {cap.shortLabel}
               </button>
             );
