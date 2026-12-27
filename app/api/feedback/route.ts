@@ -136,6 +136,25 @@ async function tryNotifyViaResend(payload: NotificationPayload): Promise<boolean
   }
 }
 
+function getVisitorLocation(req: Request): string {
+  const country =
+    req.headers.get("x-vercel-ip-country") ||
+    req.headers.get("cf-ipcountry") ||
+    "";
+  const rawCity = req.headers.get("x-vercel-ip-city") || "";
+  let city = "";
+  if (rawCity) {
+    try {
+      city = decodeURIComponent(rawCity);
+    } catch {
+      city = rawCity;
+    }
+  }
+  const region = req.headers.get("x-vercel-ip-country-region") || "";
+  const parts = [city, region, country].filter((p) => p && p !== "unknown");
+  return parts.length > 0 ? parts.join(", ") : "Unknown (local or VPN)";
+}
+
 export async function POST(req: Request) {
   try {
     const limited = checkRateLimit(req, "feedback", RATE_MAX, RATE_WINDOW_MS);
@@ -193,8 +212,10 @@ export async function POST(req: Request) {
         ? `${Math.round(parsed.data.auditScore)}/100`
         : "";
 
+    const visitorLocation = getVisitorLocation(req);
     const metaLines: string[] = [];
     if (source) metaLines.push(`Source: ${source}`);
+    metaLines.push(`Location: ${visitorLocation}`);
     if (company) metaLines.push(`Company: ${company}`);
     if (whatsapp) metaLines.push(`WhatsApp: ${whatsapp}`);
     if (service) metaLines.push(`Service: ${service}`);
