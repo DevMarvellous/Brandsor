@@ -253,6 +253,27 @@ export async function POST(req: Request) {
     }
 
     // 2. Direct email notification (Brevo free tier preferred, Resend fallback)
+    const sheetsWebhook = process.env.GOOGLE_SHEETS_LEADS_WEBHOOK_URL?.trim();
+    if (sheetsWebhook) {
+      try {
+        await fetch(sheetsWebhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            brand: "Brandsor",
+            timestamp: new Date().toISOString(),
+            name,
+            email,
+            source: source || "Agency Inquiry",
+            location: visitorLocation,
+            note: rawMessage,
+          }),
+        });
+      } catch (sheetErr) {
+        console.warn("Google Sheets webhook sync skipped (non-fatal):", sheetErr);
+      }
+    }
+
     const emailPayload: NotificationPayload = {
       subject: `Brandsor ${source || "Agency Inquiry"} — ${name}${company ? ` (${company})` : ""}`,
       name,
