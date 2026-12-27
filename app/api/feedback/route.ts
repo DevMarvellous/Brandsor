@@ -250,6 +250,58 @@ export async function POST(req: Request) {
       );
     }
 
+    // 3. Clean, spam-safe scenario-aware confirmation email to the visitor via Resend
+    const resendKey = process.env.RESEND_API_KEY?.trim();
+    if (resendKey) {
+      try {
+        const srcLower = (source || "").toLowerCase();
+        const fromHeader = (process.env.EMAIL_FROM || "Brandsor <noreply@mail.brandsor.xyz>").trim();
+        const replyToAddr = (process.env.ADMIN_NOTIFICATION_EMAIL || DEFAULT_ADMIN_EMAIL).trim();
+
+        let autoSubject = "We received your Brandsor project brief";
+        let autoBody =
+          "Thanks for reaching out to Brandsor. Our team has received your project details and will reply within 24 business hours with a clear scope, timeline, and fixed quote.";
+
+        if (srcLower.includes("free gift")) {
+          autoSubject = "Your free Brandsor studio kit is unlocked";
+          autoBody =
+            "Thanks for grabbing our free Brandsor kit! You can revisit all studio downloads anytime at https://brandsor.xyz/free or try our interactive Leak Grader & 15 Video Hooks at https://brandsor.xyz/free-kit.";
+        } else if (srcLower.includes("hook kit") || srcLower.includes("free-kit")) {
+          autoSubject = "Got your Leak Grader score — custom hooks coming up";
+          autoBody =
+            "Thanks for running the Brandsor Ad & Website Leak Grader. Our studio team received your score and will send over 2 custom video hook ideas tailored to your brand within 24 business hours.";
+        } else if (srcLower.includes("teardown")) {
+          autoSubject = "We received your Brandsor teardown request";
+          autoBody =
+            "Thanks for sending your link. Our team will review your site/ads and send back clear, practical fixes within 48 business hours.";
+        }
+
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: fromHeader,
+            to: email,
+            reply_to: replyToAddr,
+            subject: autoSubject,
+            html: `
+              <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#09090B;line-height:1.6;">
+                <p style="margin:0 0 12px;">Hi ${escapeHtml(name)},</p>
+                <p style="margin:0 0 14px;">${autoBody}</p>
+                <p style="margin:0 0 16px;">If you want to add anything else, just hit Reply—it goes straight to our studio inbox.</p>
+                <p style="margin:0;color:#52525B;font-size:13px;">Best,<br/><strong>Brandsor Digital Studio</strong><br/><a href="https://brandsor.xyz" style="color:#09090B;">brandsor.xyz</a> · hello@brandsor.xyz</p>
+              </div>
+            `,
+          }),
+        });
+      } catch (confirmErr) {
+        console.warn("Brandsor visitor auto-confirmation skipped (non-fatal):", confirmErr);
+      }
+    }
+
     return NextResponse.json({ success: true, id: savedId });
   } catch (error) {
     console.error("Error saving agency inquiry:", error);
