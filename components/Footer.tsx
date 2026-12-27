@@ -89,6 +89,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/free"
+                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
+                >
+                  Free Studio Kits &amp; Checklists
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services"
                   className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >

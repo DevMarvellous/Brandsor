@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { STUDIO_CONCEPTS } from "@/lib/agency-data";
 import { BRANDSOR_SERVICES } from "@/lib/services-seo";
 import { STUDIO_GUIDES } from "@/lib/guides-data";
+import { BRANDSOR_FREE_GIFTS } from "@/lib/free-gifts-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://brandsor.xyz";
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/work`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/free-kit`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/free`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/teardown`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
@@ -34,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const giftRoutes: MetadataRoute.Sitemap = BRANDSOR_FREE_GIFTS.map((gift) => ({
+    url: `${baseUrl}/free/${gift.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const conceptRoutes: MetadataRoute.Sitemap = STUDIO_CONCEPTS.map((concept) => ({
     url: `${baseUrl}/work/${concept.slug}`,
     lastModified: now,
@@ -41,5 +50,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...guideRoutes, ...conceptRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...guideRoutes, ...giftRoutes, ...conceptRoutes];
 }

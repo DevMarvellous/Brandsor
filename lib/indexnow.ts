@@ -1,6 +1,7 @@
 import { STUDIO_CONCEPTS } from "./agency-data";
 import { BRANDSOR_SERVICES } from "./services-seo";
 import { STUDIO_GUIDES } from "./guides-data";
+import { BRANDSOR_FREE_GIFTS } from "./free-gifts-data";
 
 export const BRANDSOR_SITE_URL = "https://brandsor.xyz";
 export const BRANDSOR_HOST = "brandsor.xyz";
@@ -17,6 +18,7 @@ export function getBrandsorIndexUrls(): string[] {
     `${BRANDSOR_SITE_URL}/work`,
     `${BRANDSOR_SITE_URL}/guides`,
     `${BRANDSOR_SITE_URL}/free-kit`,
+    `${BRANDSOR_SITE_URL}/free`,
     `${BRANDSOR_SITE_URL}/about`,
     `${BRANDSOR_SITE_URL}/contact`,
     `${BRANDSOR_SITE_URL}/teardown`,
@@ -34,11 +36,15 @@ export function getBrandsorIndexUrls(): string[] {
     (guide) => `${BRANDSOR_SITE_URL}/guides/${guide.slug}`
   );
 
+  const giftUrls = BRANDSOR_FREE_GIFTS.map(
+    (gift) => `${BRANDSOR_SITE_URL}/free/${gift.slug}`
+  );
+
   const conceptUrls = STUDIO_CONCEPTS.map(
     (concept) => `${BRANDSOR_SITE_URL}/work/${concept.slug}`
   );
 
-  return [...staticUrls, ...serviceUrls, ...guideUrls, ...conceptUrls];
+  return [...staticUrls, ...serviceUrls, ...guideUrls, ...giftUrls, ...conceptUrls];
 }
 
 export interface IndexNowResult {
