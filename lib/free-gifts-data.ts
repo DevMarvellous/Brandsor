@@ -63,6 +63,23 @@ export const BRANDSOR_FREE_GIFTS: BrandsorFreeGift[] = [
       'Fastest visual upgrades to raise perceived brand authority immediately',
     ],
   },
+  {
+    slug: 'reels-safezone-overlay',
+    dmKeyword: 'SAFEZONE',
+    badge: 'DM Keyword: SAFEZONE',
+    title: 'Transparent 9:16 Reels, TikTok & Shorts Safe-Zone Overlay (PNG)',
+    shortDescription:
+      'A real pixel-accurate 1080×1920 transparent PNG overlay you drop directly onto your CapCut, Premiere, or DaVinci timeline so captions and icons never cover your ad copy.',
+    formatLabel: 'Transparent PNG (1080×1920)',
+    readTime: 'Instant use',
+    downloadUrl: '/free-gifts/brandsor-9x16-safezone-overlay-1080x1920.png',
+    downloadFilename: 'Brandsor-9x16-SafeZone-Overlay-1080x1920.png',
+    highlights: [
+      'Exact UI danger zones shaded cleanly: Top 240px, Bottom 420px & Right 160px',
+      'Crisp dashed amber safe-area border with center crosshair alignment mark',
+      'True transparent 32-bit PNG — delete the guide layer right before exporting',
+    ],
+  },
 ]
 
 export function getBrandsorGiftBySlug(slug: string): BrandsorFreeGift | undefined {
