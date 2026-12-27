@@ -258,7 +258,8 @@ export async function POST(req: Request) {
       try {
         await fetch(sheetsWebhook, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             brand: "Brandsor",
             timestamp: new Date().toISOString(),

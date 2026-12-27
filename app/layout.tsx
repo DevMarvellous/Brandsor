@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CursorAmbientGlow from "@/components/CursorAmbientGlow";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import BrandsorChatWidget from "@/components/BrandsorChatWidget";
 import "./globals.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -179,6 +180,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <CursorAmbientGlow />
         {children}
+        <BrandsorChatWidget />
       </body>
     </html>
   );
