@@ -2,7 +2,68 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MessageSquare, X, Send, Loader2, ArrowUpRight, RotateCcw } from "lucide-react";
+import { X, Send, Loader2, ArrowUpRight, RotateCcw } from "lucide-react";
+
+function GlowingBrandsorBulb({ size = 28 }: { size?: number }) {
+  return (
+    <span className="relative inline-flex items-center justify-center">
+      {/* Breathing warm amber glow behind the bulb */}
+      <span
+        className="pointer-events-none absolute inset-0 rounded-full bg-[#F2A900]/45 blur-md animate-pulse"
+        aria-hidden="true"
+      />
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="relative drop-shadow-[0_0_8px_rgba(242,169,0,0.85)]"
+      >
+        <defs>
+          <radialGradient id="brandsorBulbGlow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stopColor="#FFFBEB" />
+            <stop offset="48%" stopColor="#FCD34D" />
+            <stop offset="100%" stopColor="#F2A900" />
+          </radialGradient>
+        </defs>
+        {/* Subtle radiant rays */}
+        <g stroke="#F2A900" strokeWidth="1.8" strokeLinecap="round" className="opacity-80">
+          <line x1="16" y1="2.2" x2="16" y2="4.4" />
+          <line x1="6.4" y1="6.4" x2="8" y2="8" />
+          <line x1="25.6" y1="6.4" x2="24" y2="8" />
+          <line x1="3.4" y1="14.5" x2="5.6" y2="14.5" />
+          <line x1="26.4" y1="14.5" x2="28.6" y2="14.5" />
+        </g>
+        {/* Translucent glowing amber bulb glass */}
+        <path
+          d="M16 6.5C11.3 6.5 7.7 10.1 7.7 14.7C7.7 17.6 9.2 19.8 10.9 21.4C11.6 22.1 12 22.9 12.1 23.8H19.9C20 22.9 20.4 22.1 21.1 21.4C22.8 19.8 24.3 17.6 24.3 14.7C24.3 10.1 20.7 6.5 16 6.5Z"
+          fill="url(#brandsorBulbGlow)"
+        />
+        {/* Crisp Liquid Glass specular arc */}
+        <path
+          d="M11.3 11.4C12.1 9.9 13.7 8.9 15.5 8.8"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeOpacity="0.85"
+        />
+        {/* Inner glowing filament */}
+        <path
+          d="M14 23.5V17.4L16 15.2L18 17.4V23.5"
+          stroke="#78350F"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeOpacity="0.7"
+        />
+        {/* Obsidian & amber screw base */}
+        <rect x="12.4" y="25.2" width="7.2" height="1.9" rx="0.95" fill="#F2A900" fillOpacity="0.9" />
+        <rect x="13.5" y="27.9" width="5" height="1.7" rx="0.85" fill="#F2A900" fillOpacity="0.65" />
+      </svg>
+    </span>
+  );
+}
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -258,8 +319,8 @@ export default function BrandsorChatWidget() {
           <div className="flex items-center justify-between bg-[#09090B] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <div className="relative">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2A900] text-[#09090B] font-black text-sm">
-                  B
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F2A900]/45 bg-[#141418]">
+                  <GlowingBrandsorBulb size={22} />
                 </span>
                 <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#09090B] bg-emerald-400" />
               </div>
@@ -379,14 +440,23 @@ export default function BrandsorChatWidget() {
         </div>
       )}
 
-      {/* Floating Amber Liquid Glass Trigger */}
+      {/* Floating Animated Glowing Bulb Trigger */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close Brandsor AI chat" : "Open Brandsor AI chat"}
-        className="ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#F2A900]/60 bg-[#09090B] text-[#F2A900] shadow-[0_10px_30px_-6px_rgba(242,169,0,0.5)] transition-transform hover:scale-105 active:scale-95"
+        className="group relative ml-auto flex h-15 w-15 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#F2A900]/70 bg-[#09090B]/95 text-[#F2A900] shadow-[0_0_28px_-4px_rgba(242,169,0,0.65)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:shadow-[0_0_38px_-2px_rgba(242,169,0,0.85)] active:scale-95"
+        style={{ width: "60px", height: "60px" }}
       >
-        {open ? <X className="h-5 w-5" /> : <MessageSquare className="h-5 w-5" />}
+        {/* Subtle pulsing outer amber halo */}
+        {!open && (
+          <span
+            className="pointer-events-none absolute -inset-1 rounded-full border border-[#F2A900]/40 animate-ping"
+            style={{ animationDuration: "2.8s" }}
+            aria-hidden="true"
+          />
+        )}
+        {open ? <X className="h-5 w-5" /> : <GlowingBrandsorBulb size={30} />}
       </button>
     </div>
   );
