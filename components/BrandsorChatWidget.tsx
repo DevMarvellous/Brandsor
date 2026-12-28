@@ -121,21 +121,24 @@ export default function BrandsorChatWidget() {
                   }`}
                 >
                   <p className="whitespace-pre-wrap">
-                    {m.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
-                      part.match(/^https?:\/\//) ? (
-                        <a
-                          key={i}
-                          href={part}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309] break-all"
-                        >
-                          {part}
-                        </a>
-                      ) : (
-                        part
-                      )
-                    )}
+                    {m.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
+                      if (!part.match(/^https?:\/\//)) return part;
+                      const cleanUrl = part.replace(/[.,!?;:)\]]+$/, "");
+                      const trailing = part.slice(cleanUrl.length);
+                      return (
+                        <span key={i}>
+                          <a
+                            href={cleanUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309] break-all"
+                          >
+                            {cleanUrl}
+                          </a>
+                          {trailing}
+                        </span>
+                      );
+                    })}
                   </p>
                 </div>
               </div>
