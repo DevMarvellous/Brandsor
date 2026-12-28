@@ -120,26 +120,74 @@ export default function BrandsorChatWidget() {
                       : "border border-black/5 bg-white text-[#18181B] shadow-sm"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap">
-                    {m.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
-                      if (!part.match(/^https?:\/\//)) return part;
-                      const cleanUrl = part.replace(/[.,!?;:)\]]+$/, "");
-                      const trailing = part.slice(cleanUrl.length);
+                  <div className="space-y-1.5">
+                    {m.content.split(/\r?\n/).map((line, lineIdx) => {
+                      const trimmed = line.trim();
+                      if (!trimmed) return <div key={lineIdx} className="h-1" />;
+                      const tokenRe =
+                        /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\*\*[^*]+\*\*)/g;
                       return (
-                        <span key={i}>
-                          <a
-                            href={cleanUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309] break-all"
-                          >
-                            {cleanUrl}
-                          </a>
-                          {trailing}
-                        </span>
+                        <p key={lineIdx} className="leading-relaxed">
+                          {trimmed.split(tokenRe).map((part, i) => {
+                            if (!part) return null;
+                            const md = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+                            if (md) {
+                              const cleanUrl = md[2].replace(/[.,!?;:)\]]+$/, "");
+                              const label = md[1].replace(/\*\*/g, "");
+                              return (
+                                <a
+                                  key={i}
+                                  href={cleanUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-semibold underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309]"
+                                >
+                                  {label}
+                                </a>
+                              );
+                            }
+                            if (/^https?:\/\//i.test(part)) {
+                              const cleanUrl = part.replace(/[.,!?;:)\]]+$/, "");
+                              const trailing = part.slice(cleanUrl.length);
+                              const display = cleanUrl.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+                              return (
+                                <span key={i}>
+                                  <a
+                                    href={cleanUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-semibold underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309]"
+                                  >
+                                    {display}
+                                  </a>
+                                  {trailing}
+                                </span>
+                              );
+                            }
+                            if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(part)) {
+                              return (
+                                <a
+                                  key={i}
+                                  href={`mailto:${part}`}
+                                  className="font-semibold underline decoration-[#F2A900] underline-offset-2 hover:text-[#B45309]"
+                                >
+                                  {part}
+                                </a>
+                              );
+                            }
+                            if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+                              return (
+                                <strong key={i} className="font-semibold">
+                                  {part.slice(2, -2)}
+                                </strong>
+                              );
+                            }
+                            return <span key={i}>{part.replace(/\*\*/g, "")}</span>;
+                          })}
+                        </p>
                       );
                     })}
-                  </p>
+                  </div>
                 </div>
               </div>
             ))}
