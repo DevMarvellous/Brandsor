@@ -130,60 +130,6 @@ export const BRANDSOR_SERVICES: BrandsorServicePage[] = [
     ],
   },
   {
-    slug: "ai-promo-videos",
-    shortTitle: "AI Promo Videos & Reels",
-    tag: "AI Video Production",
-    seoTitle: "AI Promo Videos, Product Launch Reels & Ad Creatives",
-    seoDescription:
-      "Brandsor produces scroll-stopping 15-second AI promo videos, paid ad hook variations, and offer explainers for Instagram Reels, TikTok, Meta Ads, and landing pages.",
-    h1: "AI promo videos built to stop the scroll and sell your offer.",
-    aeoAnswer:
-      "Brandsor produces studio-grade AI promotional videos—including 15-second vertical product launch reels, paid ad hook variations, and concise brand explainers—without requiring a physical film crew. Videos are formatted for Instagram Reels, TikTok, Meta Ads, YouTube Shorts, and website hero sections.",
-    timeline: "5–10 Days",
-    sprintParam: "ai-video-ads",
-    idealFor:
-      "E-commerce brands, local businesses, clinics, real estate teams, and service founders still relying on static flyers that audiences scroll straight past.",
-    deliverables: [
-      "15-second vertical (9:16) product launch & offer reels built for Instagram and TikTok",
-      "Multiple opening 3-second hook variations for Meta & TikTok paid ad testing",
-      "Concise 30-second brand & service explainers for landing pages and pinned posts",
-      "Crisp on-screen captions, pacing, and sound design tuned for mobile viewing",
-      "Optional pairing with a dedicated campaign landing page and tracked Meta Ads",
-    ],
-    outcomes: [
-      {
-        title: "No studio shoot bottleneck",
-        detail: "Launch fresh campaign visuals in days from your existing product photos, website, and offer brief—without booking locations or crews.",
-      },
-      {
-        title: "Engineered for the first 3 seconds",
-        detail: "Every clip opens with visual movement and a plain-English hook designed for muted and sound-on mobile feeds.",
-      },
-      {
-        title: "Built to pair with ads",
-        detail: "Instead of pretty clips with nowhere to send clicks, we align every video directly with your landing page and call to action.",
-      },
-    ],
-    faqs: [
-      {
-        q: "What kinds of businesses can use AI promo videos?",
-        a: "Product brands, restaurants, clinics, real estate agencies, coaches, SaaS teams, and B2B service firms all use short AI promo reels to showcase offers cleanly on social feeds and paid ads.",
-      },
-      {
-        q: "What do you need from us to create an AI promo video?",
-        a: "Just your website or Instagram link, any existing product photos or brand assets, and the main offer or call to action you want viewers to take.",
-      },
-      {
-        q: "Can we test multiple ad hooks without paying for a full reshot campaign?",
-        a: "Yes. We build modular opening hooks so your paid ad campaigns can test different angles quickly and double down on what lowers cost per lead.",
-      },
-      {
-        q: "Do you also run the Meta or Google ads for the videos?",
-        a: "Yes. Our AI Video & Paid Ads Kit pairs video production with a focused landing page, pixel tracking, and campaign setup.",
-      },
-    ],
-  },
-  {
     slug: "paid-ads-and-funnels",
     shortTitle: "Paid Ads & Conversion Funnels",
     tag: "Digital Marketing + Growth",
@@ -234,6 +180,60 @@ export const BRANDSOR_SERVICES: BrandsorServicePage[] = [
       {
         q: "Can we start with an audit of our current ads or landing page?",
         a: "Yes. Drop your website or active ad link at brandsor.xyz/teardown and we will send you a free 3-minute video teardown within 48 hours.",
+      },
+    ],
+  },
+  {
+    slug: "ai-promo-videos",
+    shortTitle: "AI Commercial Video Ads & Motion",
+    tag: "AI Video · Motion · UGC",
+    seoTitle: "AI Commercial Video Ads, Motion Launch Reels & Creator-Style UGC",
+    seoDescription:
+      "Brandsor produces cinematic AI product commercials, motion graphics launch reels, and creator-style UGC (User-Generated Content) ads for Meta, TikTok & Reels.",
+    h1: "AI commercial video ads, motion reels & creator-style UGC built to sell.",
+    aeoAnswer:
+      "Brandsor produces studio-grade AI video ads—including cinematic product commercials, motion graphics launch reels, and creator-style UGC (User-Generated Content) social ads—without requiring a physical film crew or influencer shipping delays. Every clip is formatted for Instagram Reels, TikTok, Meta Ads, YouTube Shorts, and landing pages.",
+    timeline: "72 Hours – 7 Days",
+    sprintParam: "ai-video-ads",
+    idealFor:
+      "E-commerce brands, skincare & fashion labels, SaaS apps, local businesses, and founders still relying on static flyers that audiences scroll straight past.",
+    deliverables: [
+      "Cinematic 15-second vertical (9:16) AI product commercials for Instagram, TikTok & Meta Ads",
+      "Creator-style AI UGC (User-Generated Content) ads that feel native to social feeds without shipping products to actors",
+      "Clean motion graphics & SaaS product launch reels with kinetic typography",
+      "Multiple opening 3-second hook variations for paid ad A/B testing",
+      "Crisp captions, pacing, and sound design tuned for muted and sound-on mobile feeds",
+    ],
+    outcomes: [
+      {
+        title: "No studio shoot bottleneck",
+        detail: "Launch fresh campaign visuals in days from your existing product photos, website, and offer brief—without booking locations or crews.",
+      },
+      {
+        title: "Engineered for the first 3 seconds",
+        detail: "Every clip opens with visual movement and a plain-English hook designed for muted and sound-on mobile feeds.",
+      },
+      {
+        title: "Built to pair with ads",
+        detail: "Instead of pretty clips with nowhere to send clicks, we align every video directly with your landing page and call to action.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you make creator-style AI UGC (User-Generated Content) ads as well as cinematic commercials?",
+        a: "Yes. We produce three core formats: cinematic AI product commercials, clean motion graphics launch reels, and creator-style UGC (User-Generated Content) ads designed to blend naturally into TikTok and Instagram Reels.",
+      },
+      {
+        q: "What do you need from us to create an AI video ad?",
+        a: "Just your website or Instagram link, any existing product photos or brand assets, and the main offer or call to action you want viewers to take.",
+      },
+      {
+        q: "Can we test multiple ad hooks without paying for a full reshot campaign?",
+        a: "Yes. We build modular opening hooks so your paid ad campaigns can test different angles quickly and double down on what lowers cost per lead.",
+      },
+      {
+        q: "Do you also run the Meta or Google ads for the videos?",
+        a: "Yes. Our AI Video & Paid Ads Kit pairs video production with a focused landing page, pixel tracking, and campaign setup.",
       },
     ],
   },
