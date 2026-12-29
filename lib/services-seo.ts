@@ -125,7 +125,7 @@ export const BRANDSOR_SERVICES: BrandsorServicePage[] = [
       },
       {
         q: "How do we start a brand or UI sprint?",
-        a: "Request a free 3-minute video teardown at brandsor.xyz/teardown or send a quick brief at brandsor.xyz/contact and we will reply within 24 business hours.",
+        a: "Send a quick 60-second brief at brandsor.xyz/contact (or run our free Leak Grader at brandsor.xyz/free-kit) and we will reply within 24 business hours.",
       },
     ],
   },
@@ -179,7 +179,7 @@ export const BRANDSOR_SERVICES: BrandsorServicePage[] = [
       },
       {
         q: "Can we start with an audit of our current ads or landing page?",
-        a: "Yes. Drop your website or active ad link at brandsor.xyz/teardown and we will send you a free 3-minute video teardown within 48 hours.",
+        a: "Yes. Run our free interactive Leak Grader at brandsor.xyz/free-kit or send your link at brandsor.xyz/contact and we will reply with clear next steps within 24 business hours.",
       },
     ],
   },
