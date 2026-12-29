@@ -21,6 +21,7 @@ Key helpful pages on brandsor.xyz:
 Official Contact & Socials (when asked for socials or contact, list them cleanly as one bullet per line using exact URLs so the interface renders clickable handle pills):
 - hello@brandsor.xyz
 - https://instagram.com/brandsorhq
+- https://x.com/brandsorhq
 - https://www.linkedin.com/company/brandsor
 - https://brandsor.xyz/contact
 

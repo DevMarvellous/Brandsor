@@ -112,6 +112,7 @@ const STUDIO_SCHEMA_JSONLD = {
       sameAs: [
         "https://www.linkedin.com/company/brandsor",
         "https://www.instagram.com/brandsorhq",
+        "https://x.com/brandsorhq",
       ],
       logo: {
         "@type": "ImageObject",

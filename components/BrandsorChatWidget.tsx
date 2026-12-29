@@ -88,6 +88,9 @@ function formatBrandsorLink(rawUrl: string): { label: string; isPill: boolean } 
   if (lower.includes("instagram.com/brandsorhq")) {
     return { label: "Instagram · @brandsorhq", isPill: true };
   }
+  if (lower.includes("x.com/brandsorhq")) {
+    return { label: "X · @brandsorhq", isPill: true };
+  }
   if (lower.includes("linkedin.com/company/brandsor")) {
     return { label: "LinkedIn · Brandsor", isPill: true };
   }

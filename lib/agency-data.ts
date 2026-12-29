@@ -1,4 +1,4 @@
-export type MockupVariant = "fintech" | "commerce" | "clinic";
+ export type MockupVariant = "fintech" | "commerce" | "clinic";
 
 export interface PodMember {
   id: "marvellous" | "timothy";
@@ -66,6 +66,7 @@ export const STUDIO_CONTACT = {
   domain: "brandsor.xyz",
   linkedin: "https://www.linkedin.com/company/brandsor",
   instagram: "https://www.instagram.com/brandsorhq",
+  x: "https://x.com/brandsorhq",
   responseTime: "Within 24 business hours",
   location: "Global Remote · Worldwide",
 } as const;
